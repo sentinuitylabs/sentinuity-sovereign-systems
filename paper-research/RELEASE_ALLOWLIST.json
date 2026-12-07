@@ -1,0 +1,22 @@
+[
+ {
+  "file": "prototypes/installer_preflight/sentinuity_setup.py",
+  "category": "signer/order: signer library",
+  "reason": "Deny-list pattern definition inside the installer prototype's signer_scan (it detects this text; it does not use it). No signer or order code present."
+ },
+ {
+  "file": "prototypes/installer_preflight/sentinuity_setup.py",
+  "category": "signer/order: transaction submission",
+  "reason": "Deny-list pattern definition inside the installer prototype's signer_scan (it detects this text; it does not use it). No signer or order code present."
+ },
+ {
+  "file": "prototypes/installer_preflight/sentinuity_setup.py",
+  "category": "signer/order: live-enable flag",
+  "reason": "Deny-list pattern definition inside the installer prototype's signer_scan (it detects this text; it does not use it). No signer or order code present."
+ },
+ {
+  "file": "prototypes/installer_preflight/sentinuity_setup.py",
+  "category": "secret/identifier: home path",
+  "reason": "Generic Windows default-profile fallback used only when USERPROFILE is unset; not a personal path."
+ }
+]

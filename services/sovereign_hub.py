@@ -7287,56 +7287,6 @@ def render_living_cortex():
                 _txt = f"{_icon} {_speaker} says: {_msg_raw}"
             _sx_db_feed.append({"tag": _speaker, "color": _col, "text": _txt})
 
-        # Throttled NPC lifecycle: only runs in World Mode - tick-copter/organism
-        # narrative lines are world commentary, not system telemetry.
-        if False:  # SIGNOFF: random NPC lifecycle retired; world movement is event-derived only.
-         if _sx_now - float(st.session_state.get("sx_last_npc_tick", 0.0)) > 8:
-            st.session_state["sx_last_npc_tick"] = _sx_now
-            try:
-                import random as _sx_rand
-                if st.session_state["sx_npcs"]:
-                    _idx = _sx_rand.randrange(len(st.session_state["sx_npcs"]))
-                    _npc = st.session_state["sx_npcs"][_idx]
-                    _npc["health"] = int(_npc.get("health", 100)) - _sx_rand.randint(18, 38)
-                    if _npc["health"] <= 0:
-                        _death = _sx_rand.choice([
-                            f"’€ {_npc['name']} invalidated by reality. Liquidity absorbed.",
-                            f"’€ {_npc['name']} collapsed under variance. Candle worship discontinued.",
-                            f"’€ {_npc['name']} removed after chronic strategy misalignment.",
-                        ])
-                        st.session_state["sx_narrative_feed"].insert(0, {"tag":"ENTROPY", "color":"#FF073A", "text":_death})
-                        _new = f"{_sx_rand.choice(_sx_npc_roots)}_{_sx_rand.randint(10,99)}"
-                        st.session_state["sx_npcs"][_idx] = {"name": _new, "health": 100, "state": "INITIALIZED"}
-                        st.session_state["sx_narrative_feed"].insert(0, {"tag":"SPAWN", "color":"#38A169", "text":f"🌱 New participant detected: {_new} instantiated into the bonding-curve terrarium."})
-                    else:
-                        _chatter = _sx_rand.choice([
-                            # ── Original NPC chatter (legal-satirical baseline) ──────────
-                            f"’¬ {_npc['name']} is generating unstructured market noise.",
-                            f"🚁 tick copter reports {_npc['name']} entered the top-tick weather system.",
-                            f"’¬ {_npc['name']} ignored signal alignment and blamed the chart.",
-                            f"§¬ substrate notes {_npc['name']} is leaking delta into the entropy layer.",
-                            # ── Weedkiller / Landscape Upkeep flavour (added 2026-05-26) ─
-                            # Fictional in-world maintenance characters. No real-person
-                            # targeting, no defamation, no factual claims about anyone.
-                            # The "Weedkiller Man" patrols data lanes for invasive
-                            # pricing mushrooms; the "Landscape Upkeep Officer" issues
-                            # citations to misaligned tracking nodes; the "Corporate
-                            # Forester" sprays anomalous fields with industrial-grade
-                            # glyphosate. Pure system mythos.
-                            f"🌿 the Weedkiller Man patrols {_npc['name']}'s lane and identifies an invasive pricing mushroom bloom.",
-                            f"§´ the Landscape Upkeep Officer cites {_npc['name']} for unaligned lawn maintenance velocity.",
-                            f"🌾 the Supreme Corporate Forester sprays {_npc['name']}'s dirty price fields with industrial glyphosate.",
-                            f"🚜 the Consensus Landscaper confirms {_npc['name']} grew a same-mint spread vine; cut down to root.",
-                            f"🍄 toxic mushroom patch detected near {_npc['name']}'s execution path — glyphosate delivery sequence active.",
-                            f"📋 lawn maintenance audit logs {_npc['name']} for failing the seasonal pruning rota.",
-                            f"ª´ the Weedkiller Man re-soils {_npc['name']}'s confidence garden after detecting calibration weeds.",
-                            f"🌱 the Landscape Council re-zones {_npc['name']}'s tracking parcel as a heritage entropy reserve.",
-                        ])
-                        st.session_state["sx_narrative_feed"].insert(0, {"tag":"NPC", "color":"#A0AEC0", "text":_chatter})
-                st.session_state["sx_narrative_feed"] = st.session_state["sx_narrative_feed"][:18]
-            except Exception:
-                pass
-
         # ── LIVE COMMENTARY ────────────────────────────────────────────────────
         # Raw events are ONLY shown in Developer / Raw Telemetry expander.
         # World Mode gets ONLY gameplay-translated narrative bubbles (no raw [STAGE] lines).
