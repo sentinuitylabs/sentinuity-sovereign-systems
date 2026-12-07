@@ -1,0 +1,93 @@
+{
+ "python": "3.12.8",
+ "os": "Darwin",
+ "arch": "arm64",
+ "admin": false,
+ "browser": true,
+ "checks": {
+  "python_version": {
+   "status": "pass",
+   "detail": "3.12 (supported 3.10-3.14)"
+  },
+  "os_arch": {
+   "status": "warn",
+   "detail": "Darwin arm64 (untested platform)"
+  },
+  "module:sqlite3": {
+   "status": "pass",
+   "detail": "available"
+  },
+  "module:json": {
+   "status": "pass",
+   "detail": "available"
+  },
+  "module:venv": {
+   "status": "pass",
+   "detail": "available"
+  },
+  "sqlite_version": {
+   "status": "pass",
+   "detail": "3.53.1"
+  },
+  "install_location": {
+   "status": "pass",
+   "detail": "<TMP>/Sentinuity Labs \u00fc is writable (spaces and non-ASCII names OK)"
+  },
+  "free_space": {
+   "status": "pass",
+   "detail": "57607 MB free (need 500)"
+  },
+  "port:dashboard": {
+   "status": "pass",
+   "detail": "127.0.0.1:8501 free"
+  },
+  "port:hive": {
+   "status": "pass",
+   "detail": "127.0.0.1:8787 free"
+  },
+  "optional:streamlit": {
+   "status": "info",
+   "detail": "not installed"
+  },
+  "optional:requests": {
+   "status": "pass",
+   "detail": "installed"
+  },
+  "optional:dotenv": {
+   "status": "pass",
+   "detail": "installed"
+  },
+  "optional:pandas": {
+   "status": "pass",
+   "detail": "installed"
+  },
+  "optional:node": {
+   "status": "info",
+   "detail": "v22.23.5; OpenClaw stays optional"
+  },
+  "existing_install": {
+   "status": "info",
+   "detail": "none"
+  },
+  "network": {
+   "status": "info",
+   "detail": "not required; preflight made no network calls"
+  }
+ },
+ "supported_python": [
+  [
+   3,
+   10
+  ],
+  [
+   3,
+   14
+  ]
+ ],
+ "min_free_mb": 500,
+ "ports": {
+  "dashboard": 8501,
+  "hive": 8787
+ },
+ "fixture": "Windows 11 x64 profile (FIXTURE) / case mac_arm_untested (FIXTURE)"
+}

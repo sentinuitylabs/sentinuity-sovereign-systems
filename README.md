@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/brand/sentinuity-hero.svg" alt="Sentinuity — chaos filtered into verified authority" width="100%"></p>
+<p align="center"><img src="paper-evidence/docs/images/sentinuity-labs.png" alt="Sentinuity Labs gold SL mark" width="380"></p>
 
 # Sentinuity
 
@@ -6,13 +6,19 @@ Sentinuity is an experimental sovereign-intelligence and trading-research framew
 
 > **Current public safety posture:** paper and research modes first. Live-money operation is not represented as production-ready, profitable, risk-free or suitable for unattended deployment.
 
+## Paper Evidence Lab
+
+[Run the offline quickstart](paper-evidence/README.md) to follow one synthetic paper close through a database lock, a retry and a reconciliation check. The [Substrate fixture view](paper-evidence/README.md#what-to-look-for) shows how observation coverage, fresh price marks and sample counts affect what a strategy map can tell you. The lab runs without accounts, wallets, provider keys or an assistant.
+
+[See what changed in this update](paper-evidence/RELEASE_NOTES.md).
+
 ## Why this repository exists
 
 The project is being opened so developers, researchers and designers can inspect the architecture, reproduce findings, improve reliability and build new modules on top of the framework. Contributions should preserve the core hierarchy:
 
 **command truth → blockers → trade truth → gates → execution flow → post-exit evidence → council → copytrade → world state → diagnostics**
 
-## Current signed-off release
+## Earlier framework release
 
 This candidate retains the latest runner-aware oracle and executor behaviour while adding bounded SQLite-contention handling to the Forge intelligence orchestrator, macro channel and ingestion pipeline. The crystalline Sentinuity identity is integrated into the sovereign interface without removing matrix rain or changing trading authority.
 
@@ -22,6 +28,7 @@ See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) and [`docs/RUNTIME_SAFETY.md`](docs/R
 
 | Path | Purpose |
 |---|---|
+| `paper-evidence/` | Standalone synthetic evidence lab and Substrate fixture |
 | `core/` | Shared contracts, schema and identity primitives |
 | `services/` | Price truth, execution, intelligence, council and runtime services |
 | `ui/` | Sovereign interface modules and visual truth panels |

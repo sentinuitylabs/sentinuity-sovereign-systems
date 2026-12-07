@@ -1,0 +1,2 @@
+# The offline quickstart and tests use the Python standard library only (Python 3.10-3.14).
+# No third-party packages are required. Nothing is downloaded at run time.
