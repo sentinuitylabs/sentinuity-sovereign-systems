@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "generated": "2026-12-07",
+  "generated": "2026-12-12",
   "basis": "all Git-tracked files in the staged public release tree; manifest files are excluded from self-verification",
   "excluded": [
     "MANIFEST_SHA256.txt",
     "PUBLIC_RELEASE_MANIFEST.json"
   ],
-  "file_count": 540,
+  "file_count": 581,
   "files": [
     {
       "path": ".env.example",
@@ -14,9 +14,24 @@
       "bytes": 418
     },
     {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "f4986bb14aeee6a4ebf588227b11012ffa4192f6c55a4c2884ff94ea3d135e8d",
+      "bytes": 267
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/research-proposal.md",
+      "sha256": "95a3ddcdb56924655c67eedb7cb934000a4876113f22ee7bee72537f491044ba",
+      "bytes": 1101
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "sha256": "0182f4c5aca5a9e5c6b31ab7e860ee63ca8627b564d4dd06352a0e0679abea2a",
+      "bytes": 1151
+    },
+    {
       "path": ".github/workflows/verify.yml",
-      "sha256": "45243bdcff0a510a12a054fb42e7fded117428c82d1a9c7595a700e85a2d6c88",
-      "bytes": 1175
+      "sha256": "7938cdfe6ddf297d7d49e12079f09c89b9ce41cd2be0de94484535374258c5f5",
+      "bytes": 2961
     },
     {
       "path": ".gitignore",
@@ -24,14 +39,24 @@
       "bytes": 179
     },
     {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha256": "a64c2ba868df9a1adcb9b7bc7309d147c273145c9ce2fb6a4cb0f6b1eb1708ca",
+      "bytes": 1201
+    },
+    {
       "path": "CONTRIBUTING.md",
-      "sha256": "f14368280c753c9cc896877f885982e22915ad0a8531e08c4fda8da754ddb08f",
-      "bytes": 942
+      "sha256": "ead780e9a058d3930e36c5a907e29425b507451aee0cb470c85b48bca940db0d",
+      "bytes": 2862
     },
     {
       "path": "GITHUB_PUSH_PUBLIC_UPDATE.ps1",
       "sha256": "698d585b6190e8e0e25993e7ecba0a868680efcd9ac6e88bc3f5ce8ec31be202",
       "bytes": 1923
+    },
+    {
+      "path": "LEGACY_SCOPE.md",
+      "sha256": "593150b6fb8e5e9809324bde60f0b982c1a629e02325cae6bd1df063b30ad1ed",
+      "bytes": 1586
     },
     {
       "path": "LICENSE",
@@ -40,8 +65,8 @@
     },
     {
       "path": "PUBLIC_RELEASE_AUDIT.md",
-      "sha256": "7b8fb0f6d230a82f15dbae64ba4aefd0278f0277e0962c05df330c2d5b6b0614",
-      "bytes": 1204
+      "sha256": "be2bbe6ace4db5ed0b8a777b5eb79764b092a88810111bf6d7990272d8b085aa",
+      "bytes": 2160
     },
     {
       "path": "PUBLIC_RELEASE_NOTES_20260729.md",
@@ -50,8 +75,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "c61f904b81bd9f36ed444b456c83cc60b9a61c617523511e75a6468e9beccebf",
-      "bytes": 3547
+      "sha256": "eece991a5ed1c480c172eece0626c3caf299597f54230498efe3e7532938f7bc",
+      "bytes": 7045
     },
     {
       "path": "README_FIRST.txt",
@@ -70,8 +95,8 @@
     },
     {
       "path": "SECURITY.md",
-      "sha256": "fdba71422dd8a87941aa0090dfb1b0ff1dd5597ccd297af09f3e3a04a4f1950a",
-      "bytes": 415
+      "sha256": "2d7d2954ce7e5d121e8be59e53f4d12fe4439bda40c6256c8c7a0082dc24f7f4",
+      "bytes": 1463
     },
     {
       "path": "VERIFY_PUBLIC_GITHUB_SIGNOFF.py",
@@ -97,6 +122,21 @@
       "path": "assets/brand/sentinuity-mark.svg",
       "sha256": "6bd1972b305cf8bf81503c46afed95d3dd9206291378a81d8ba865fc19823863",
       "bytes": 1141
+    },
+    {
+      "path": "assets/release/sl100/README.md",
+      "sha256": "8b64a0b8d2606832675caa43387a528ccbc5f0e409b1469e389b4f5cf4d29104",
+      "bytes": 766
+    },
+    {
+      "path": "assets/release/sl100/research-loop.png",
+      "sha256": "8ddce5a31b49644852b94cc00478e8eeaaefa28399d3c7a728068edaf91b3e0e",
+      "bytes": 211210
+    },
+    {
+      "path": "assets/release/sl100/social-preview.png",
+      "sha256": "4e8eb0e7b71249fa7a6559bacd16068531caeb76bdda03063b41aa50fba6c60d",
+      "bytes": 424410
     },
     {
       "path": "baseline-strength/ARCHITECTURE.md",
@@ -294,14 +334,44 @@
       "bytes": 849
     },
     {
+      "path": "docs/RESEARCH_ARCHITECTURE.md",
+      "sha256": "519bceff988fbd885b29f3d362a2715772a3a015f34e62c5212be44c881a64ae",
+      "bytes": 2530
+    },
+    {
+      "path": "docs/RESEARCH_BOUNDARIES.md",
+      "sha256": "666712adf9de6bf4fc1dd526a45a18db7e69224068b37666519c83e5380ee153",
+      "bytes": 2290
+    },
+    {
+      "path": "docs/RULESET_RESEARCH.md",
+      "sha256": "8da8468686ace8f1ad6cdceb03bd4dfe9f4ef086037bd71d52be8b57904a02d4",
+      "bytes": 2822
+    },
+    {
       "path": "docs/RUNTIME_SAFETY.md",
       "sha256": "8f5bc397fee3de11e8916702fa1d03027dbf98098189c0850364ccb29ebf2dd0",
       "bytes": 649
     },
     {
       "path": "docs/SETUP.md",
-      "sha256": "669f92911ad2f9a865c572d32ecd49ecf6d8bbebcf06af57e8fdc7013487546b",
-      "bytes": 580
+      "sha256": "6351aa0960203797e1aa9e5fa391ddb03d46652c605026617c8068376998bac4",
+      "bytes": 868
+    },
+    {
+      "path": "docs/SL100_RELEASE_NOTES.md",
+      "sha256": "cbb7d51e0a953254f7d3498fc2fdf4d7247ceb11c8511a97f5d356ac6c0b10ee",
+      "bytes": 2330
+    },
+    {
+      "path": "docs/SL100_SETUP.md",
+      "sha256": "6fe02c01b6e3d287f969085f7bfd895d0c19392639549a51b021f77887669a53",
+      "bytes": 2257
+    },
+    {
+      "path": "docs/SL100_STATUS.md",
+      "sha256": "d0a9c85917892f7debac8d36b284566119433394980e0d444dc493ad0cb09ee5",
+      "bytes": 2796
     },
     {
       "path": "docs/SOVEREIGN_DOCTRINE.md",
@@ -430,8 +500,8 @@
     },
     {
       "path": "launch/README_FIRST.txt",
-      "sha256": "e7752959fd25ac8b45288b59240e3ae0060083217172554fe3fb8056d27c3ba5",
-      "bytes": 233
+      "sha256": "60f6d20c3716099fac7de9c3e5b79337b59411774e998ead9fd4e511d37507b1",
+      "bytes": 466
     },
     {
       "path": "launch/REFRESH_SOL_USD_BASIS.py",
@@ -1272,6 +1342,136 @@
       "path": "requirements.txt",
       "sha256": "938646900708f8c43735af0112deb69a79895b951d8169d1310d1c024d90e5f4",
       "bytes": 173
+    },
+    {
+      "path": "research-commons/README.md",
+      "sha256": "062f5a5b9e8730ed59d3375aaf7e506c4085126e26c2ceb0a5682d58aad542f0",
+      "bytes": 4684
+    },
+    {
+      "path": "research-commons/commons/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "research-commons/commons/__main__.py",
+      "sha256": "632c358c2f70f8c0cb785caebdf2bc7f90d6250bd05abc5b0478355f8694aac5",
+      "bytes": 4691
+    },
+    {
+      "path": "research-commons/commons/fixtures.py",
+      "sha256": "2d839b4ac39aa5e86dcd3ea6e796688204304836fe912c4018df43ca8fc9837d",
+      "bytes": 3881
+    },
+    {
+      "path": "research-commons/commons/guard.py",
+      "sha256": "ce80bc89fd30c49f0230aa95f3d948ad0a22231a9ceae4cbdea1ef9ac40c3ec6",
+      "bytes": 1181
+    },
+    {
+      "path": "research-commons/commons/replay.py",
+      "sha256": "230a8082fbadaf514f72ff48a1c6180f60cf922a4f16fb27d8998b2acdf49706",
+      "bytes": 8172
+    },
+    {
+      "path": "research-commons/commons/schema.py",
+      "sha256": "311ff148ae9e9e5918b12b4059bbee91ed4d23aa65c5d6ed84138bf059c89bd5",
+      "bytes": 5495
+    },
+    {
+      "path": "research-commons/findings/README.md",
+      "sha256": "ef36eee627eb29a4273c5472b833db39704f62ad2ea2506ec7009bedc3e96a9a",
+      "bytes": 207
+    },
+    {
+      "path": "research-commons/findings/TEMPLATE.md",
+      "sha256": "b1073704a2c387be8939f20c95cd4ba64699e91ed3ceeb672bd37bfc59cc2773",
+      "bytes": 1006
+    },
+    {
+      "path": "research-commons/fixtures/synthetic-v1/MANIFEST.json",
+      "sha256": "0b18f3268a4eaef39dbc19306ad15abbb2d780e6b8d6e8ec6345b56c73423884",
+      "bytes": 588
+    },
+    {
+      "path": "research-commons/fixtures/synthetic-v1/SYN-A.csv",
+      "sha256": "f9f7349e9b1f6d5a25331c910ae7033efcd2256a0ee37092cdf8a73bda4a45dd",
+      "bytes": 54703
+    },
+    {
+      "path": "research-commons/fixtures/synthetic-v1/SYN-B.csv",
+      "sha256": "cb2c1eb02aad60f822ba778b8db866ccaa6418240103f1f002bd0df285de504d",
+      "bytes": 53938
+    },
+    {
+      "path": "research-commons/fixtures/synthetic-v1/SYN-C.csv",
+      "sha256": "6215c6721f5c2965f23d919ba84e007e86a6aaa451d0f7ad5cd67d31591264b7",
+      "bytes": 53820
+    },
+    {
+      "path": "research-commons/fixtures/synthetic-v1/SYN-D.csv",
+      "sha256": "d022d910d03308a3cb06db598acef1d3a49eb111d894686cbb63002be0898422",
+      "bytes": 54249
+    },
+    {
+      "path": "research-commons/fixtures/synthetic-v1/SYN-E.csv",
+      "sha256": "7d7ff7d664cfc7b7f28ad8fee7d74a5fdb43bba156006055ed84cce1eba51bac",
+      "bytes": 54325
+    },
+    {
+      "path": "research-commons/fixtures/synthetic-v1/SYN-F.csv",
+      "sha256": "426ad1cd1861d110ff73dc58081e3464466ad3847f82b95269ef2373cf1d78a6",
+      "bytes": 55245
+    },
+    {
+      "path": "research-commons/results/community/README.md",
+      "sha256": "ded5e90b14c078083f77020f65f1ada034375f96766e5280ec92e94efb61836c",
+      "bytes": 264
+    },
+    {
+      "path": "research-commons/results/examples/dip-reversion-calm.result.json",
+      "sha256": "d9e6a0cff5049109d6c40f72a9f52ecbbdefa5b137d1d4592ff0f444bbdc339b",
+      "bytes": 31429
+    },
+    {
+      "path": "research-commons/results/examples/momentum-fresh-quotes.result.json",
+      "sha256": "e2f66f8b61825aa2050d077b5bcb109059818ab6ba619ab6a0e2661b8794148d",
+      "bytes": 32161
+    },
+    {
+      "path": "research-commons/results/examples/momentum-ignore-staleness.result.json",
+      "sha256": "2ad27dae87c53af3eadbb14043a5b54cd0d7f331ee8be3889ecee70564485050",
+      "bytes": 33794
+    },
+    {
+      "path": "research-commons/rulesets/community/README.md",
+      "sha256": "155d9f98f43f7999f655989182f9e03dc9b895a7abe2db603119aa169df0931e",
+      "bytes": 478
+    },
+    {
+      "path": "research-commons/rulesets/examples/dip-reversion-calm.json",
+      "sha256": "ad645d4575ac5f31b297fa19fd7eac5c11cb1539f34a5f26c8d5b456c38e83a6",
+      "bytes": 992
+    },
+    {
+      "path": "research-commons/rulesets/examples/momentum-fresh-quotes.json",
+      "sha256": "d86ded8b5784b76ec8756061a71a168d256471cd210417ea1ab795418788c2db",
+      "bytes": 1257
+    },
+    {
+      "path": "research-commons/rulesets/examples/momentum-ignore-staleness.json",
+      "sha256": "4d6d285b076274dd068fb344e62cea4b92257cffb86e3afaab029f0fc35256e4",
+      "bytes": 880
+    },
+    {
+      "path": "research-commons/tests/run_all.py",
+      "sha256": "d8fe6f15482cd56a0b499d7439626341c336ab3a57efee896e8aaa17c638727f",
+      "bytes": 465
+    },
+    {
+      "path": "research-commons/tests/test_commons.py",
+      "sha256": "c05cd60f5e855c82d4dcbbf819044c0f99f9d98510dad9ff4dd06a751e185fdd",
+      "bytes": 8162
     },
     {
       "path": "services/__init__.py",
@@ -2357,6 +2557,11 @@
       "path": "tools/apply_launch_safety_pins.py",
       "sha256": "4362837673ee82e06065b50278c00efcab7a70931a35a6a11a4487d470027bfc",
       "bytes": 3890
+    },
+    {
+      "path": "tools/public_boundary_check.py",
+      "sha256": "0c5d6e56cba4f561d099f1732adbb8675a253ec32683e8249f62630d729363ae",
+      "bytes": 5513
     },
     {
       "path": "tools/public_release_verify.py",

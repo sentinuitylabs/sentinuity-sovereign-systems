@@ -1,3 +1,5 @@
+> **Historical framework: not the way to get started.** These instructions belong to the unsupported Windows-era framework. Do not configure real credentials or private keys. To try Sentinuity, use the [SL100 research preview](SL100_SETUP.md). See [LEGACY_SCOPE.md](../LEGACY_SCOPE.md).
+
 # Safe local setup
 
 ## Requirements
