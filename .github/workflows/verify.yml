@@ -48,3 +48,58 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: python -B tools/public_release_verify.py
+
+  boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Paper-only boundary (live stub intact, preview has no signer/order/network code)
+        run: python -B tools/public_boundary_check.py
+
+  research-commons:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: research-commons
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Tests
+        run: python -B tests/run_all.py
+      - name: Validate every rule set
+        run: |
+          set -e
+          for f in $(find rulesets -name '*.json' | sort); do python -B -m commons validate "$f"; done
+      - name: Every committed result reproduces exactly
+        run: python -B -m commons verify-all
+      - name: Quickstart
+        run: python -B -m commons quickstart
+
+  paper-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: paper-research quickstart, tests and release check
+        working-directory: paper-research
+        run: |
+          python -B quickstart.py --out "$RUNNER_TEMP/pr_qs"
+          python -B tests/run_all.py
+          python -B release_check.py
+      - name: paper-evidence quickstart, tests and release check
+        working-directory: paper-evidence
+        run: |
+          python -B quickstart.py --out "$RUNNER_TEMP/pe_qs"
+          python -B tests/run_all.py
+          python -B release_check.py

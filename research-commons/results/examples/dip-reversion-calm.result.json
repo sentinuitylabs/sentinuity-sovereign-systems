@@ -1,0 +1,1532 @@
+{
+ "abstentions": {
+  "missing_data": 2012,
+  "no_fill_next_bar_missing": 3,
+  "warmup": 126
+ },
+ "baseline_random_entries": {
+  "max_drawdown_units": 89.194921,
+  "mean_return_pct": -0.308405,
+  "median_return_pct": 0.56446,
+  "total_pnl_units": -36.391762,
+  "trades": 118,
+  "win_rate": 0.508475,
+  "wins": 60
+ },
+ "dataset": {
+  "id": "synthetic-v1",
+  "manifest_sha256": "0b18f3268a4eaef39dbc19306ad15abbb2d780e6b8d6e8ec6345b56c73423884",
+  "split_bar": 1000
+ },
+ "digest": "65616cfb8ef5f23cf7613d55a145750e1aee6e840e213228598b52302da9fb59",
+ "disclaimer": "Synthetic-data paper simulation for software research. Hypothetical results; not real markets, not a recommendation, not evidence of future or real-world performance.",
+ "engine": "research-commons/1.0.0",
+ "mean_return_vs_baseline_pct": -2.888428,
+ "metrics": {
+  "all": {
+   "max_drawdown_units": 488.933343,
+   "mean_return_pct": -3.196833,
+   "median_return_pct": -6.943349,
+   "total_pnl_units": -469.934382,
+   "trades": 147,
+   "win_rate": 0.333333,
+   "wins": 49
+  },
+  "development": {
+   "max_drawdown_units": 417.935321,
+   "mean_return_pct": -3.938553,
+   "median_return_pct": -7.059814,
+   "total_pnl_units": -413.548081,
+   "trades": 105,
+   "win_rate": 0.285714,
+   "wins": 30
+  },
+  "evaluation": {
+   "max_drawdown_units": 75.385262,
+   "mean_return_pct": -1.342531,
+   "median_return_pct": -6.599884,
+   "total_pnl_units": -56.386301,
+   "trades": 42,
+   "win_rate": 0.452381,
+   "wins": 19
+  }
+ },
+ "ruleset": {
+  "id": "dip-reversion-calm",
+  "sha256": "4922a9b333fe3c8865c50cae2082e33637a7457245c35c056e4060a5b8eba574",
+  "version": "1.0.0"
+ },
+ "ruleset_path": "examples/dip-reversion-calm.json",
+ "trades": [
+  {
+   "entry_bar": 309,
+   "exit_bar": 329,
+   "exit_reason": "take_profit",
+   "market": "SYN-A",
+   "pnl_units": 6.637463,
+   "return_pct": 6.637463,
+   "signal_bar": 308,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 350,
+   "exit_bar": 367,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -6.669187,
+   "return_pct": -6.669187,
+   "signal_bar": 349,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 777,
+   "exit_bar": 788,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -7.047363,
+   "return_pct": -7.047363,
+   "signal_bar": 776,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 790,
+   "exit_bar": 801,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -6.775537,
+   "return_pct": -6.775537,
+   "signal_bar": 789,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 803,
+   "exit_bar": 810,
+   "exit_reason": "take_profit",
+   "market": "SYN-A",
+   "pnl_units": 4.652835,
+   "return_pct": 4.652835,
+   "signal_bar": 802,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 839,
+   "exit_bar": 858,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -8.048178,
+   "return_pct": -8.048178,
+   "signal_bar": 838,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 874,
+   "exit_bar": 886,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -6.712109,
+   "return_pct": -6.712109,
+   "signal_bar": 873,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 888,
+   "exit_bar": 892,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -7.718738,
+   "return_pct": -7.718738,
+   "signal_bar": 887,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 893,
+   "exit_bar": 899,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -8.880621,
+   "return_pct": -8.880621,
+   "signal_bar": 892,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 900,
+   "exit_bar": 910,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -6.913832,
+   "return_pct": -6.913832,
+   "signal_bar": 899,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 952,
+   "exit_bar": 969,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -7.059814,
+   "return_pct": -7.059814,
+   "signal_bar": 951,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 981,
+   "exit_bar": 984,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -6.675441,
+   "return_pct": -6.675441,
+   "signal_bar": 980,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 985,
+   "exit_bar": 993,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -7.240608,
+   "return_pct": -7.240608,
+   "signal_bar": 984,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 994,
+   "exit_bar": 999,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -7.351602,
+   "return_pct": -7.351602,
+   "signal_bar": 993,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1076,
+   "exit_bar": 1087,
+   "exit_reason": "take_profit",
+   "market": "SYN-A",
+   "pnl_units": 5.898181,
+   "return_pct": 5.898181,
+   "signal_bar": 1075,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1125,
+   "exit_bar": 1148,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -7.799009,
+   "return_pct": -7.799009,
+   "signal_bar": 1124,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1163,
+   "exit_bar": 1200,
+   "exit_reason": "take_profit",
+   "market": "SYN-A",
+   "pnl_units": 4.814747,
+   "return_pct": 4.814747,
+   "signal_bar": 1162,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 1266,
+   "exit_bar": 1270,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -7.604059,
+   "return_pct": -7.604059,
+   "signal_bar": 1265,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1271,
+   "exit_bar": 1285,
+   "exit_reason": "take_profit",
+   "market": "SYN-A",
+   "pnl_units": 6.365174,
+   "return_pct": 6.365174,
+   "signal_bar": 1270,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 1303,
+   "exit_bar": 1318,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -9.529207,
+   "return_pct": -9.529207,
+   "signal_bar": 1302,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1319,
+   "exit_bar": 1323,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -7.713221,
+   "return_pct": -7.713221,
+   "signal_bar": 1318,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1324,
+   "exit_bar": 1333,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -8.360345,
+   "return_pct": -8.360345,
+   "signal_bar": 1323,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1334,
+   "exit_bar": 1343,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -6.911871,
+   "return_pct": -6.911871,
+   "signal_bar": 1333,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1345,
+   "exit_bar": 1378,
+   "exit_reason": "stop_loss",
+   "market": "SYN-A",
+   "pnl_units": -6.850382,
+   "return_pct": -6.850382,
+   "signal_bar": 1344,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 1421,
+   "exit_bar": 1435,
+   "exit_reason": "take_profit",
+   "market": "SYN-A",
+   "pnl_units": 5.080769,
+   "return_pct": 5.080769,
+   "signal_bar": 1420,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 53,
+   "exit_bar": 56,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -9.606095,
+   "return_pct": -9.606095,
+   "signal_bar": 52,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 57,
+   "exit_bar": 59,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.761074,
+   "return_pct": -6.761074,
+   "signal_bar": 56,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 60,
+   "exit_bar": 64,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -10.403708,
+   "return_pct": -10.403708,
+   "signal_bar": 59,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 66,
+   "exit_bar": 93,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.475458,
+   "return_pct": -7.475458,
+   "signal_bar": 65,
+   "unmarked_bars": 2
+  },
+  {
+   "entry_bar": 101,
+   "exit_bar": 105,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -8.478856,
+   "return_pct": -8.478856,
+   "signal_bar": 100,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 106,
+   "exit_bar": 109,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.357803,
+   "return_pct": -7.357803,
+   "signal_bar": 105,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 129,
+   "exit_bar": 130,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.222246,
+   "return_pct": -7.222246,
+   "signal_bar": 128,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 131,
+   "exit_bar": 137,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -8.296753,
+   "return_pct": -8.296753,
+   "signal_bar": 130,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 138,
+   "exit_bar": 142,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.357211,
+   "return_pct": -7.357211,
+   "signal_bar": 137,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 144,
+   "exit_bar": 146,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 4.970109,
+   "return_pct": 4.970109,
+   "signal_bar": 143,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 151,
+   "exit_bar": 154,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -11.016814,
+   "return_pct": -11.016814,
+   "signal_bar": 150,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 155,
+   "exit_bar": 161,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.572346,
+   "return_pct": -7.572346,
+   "signal_bar": 154,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 162,
+   "exit_bar": 183,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.689671,
+   "return_pct": -6.689671,
+   "signal_bar": 161,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 315,
+   "exit_bar": 328,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -8.595614,
+   "return_pct": -8.595614,
+   "signal_bar": 314,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 341,
+   "exit_bar": 344,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.199145,
+   "return_pct": -7.199145,
+   "signal_bar": 340,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 392,
+   "exit_bar": 394,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.984816,
+   "return_pct": -7.984816,
+   "signal_bar": 391,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 395,
+   "exit_bar": 414,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -11.30719,
+   "return_pct": -11.30719,
+   "signal_bar": 394,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 415,
+   "exit_bar": 418,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.678064,
+   "return_pct": -6.678064,
+   "signal_bar": 414,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 419,
+   "exit_bar": 428,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.742547,
+   "return_pct": -6.742547,
+   "signal_bar": 418,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 432,
+   "exit_bar": 442,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 7.549353,
+   "return_pct": 7.549353,
+   "signal_bar": 431,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 449,
+   "exit_bar": 455,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -9.285303,
+   "return_pct": -9.285303,
+   "signal_bar": 448,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 456,
+   "exit_bar": 463,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.5857,
+   "return_pct": -6.5857,
+   "signal_bar": 455,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 464,
+   "exit_bar": 474,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.17892,
+   "return_pct": -7.17892,
+   "signal_bar": 463,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 529,
+   "exit_bar": 536,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 5.138065,
+   "return_pct": 5.138065,
+   "signal_bar": 528,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 627,
+   "exit_bar": 639,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 5.3889,
+   "return_pct": 5.3889,
+   "signal_bar": 626,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 662,
+   "exit_bar": 678,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 7.555438,
+   "return_pct": 7.555438,
+   "signal_bar": 661,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 717,
+   "exit_bar": 728,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.743441,
+   "return_pct": -6.743441,
+   "signal_bar": 716,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 809,
+   "exit_bar": 816,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 6.111474,
+   "return_pct": 6.111474,
+   "signal_bar": 808,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 830,
+   "exit_bar": 840,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.518611,
+   "return_pct": -7.518611,
+   "signal_bar": 829,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 862,
+   "exit_bar": 864,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 6.401772,
+   "return_pct": 6.401772,
+   "signal_bar": 861,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 872,
+   "exit_bar": 877,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 5.46494,
+   "return_pct": 5.46494,
+   "signal_bar": 871,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 960,
+   "exit_bar": 974,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -8.724895,
+   "return_pct": -8.724895,
+   "signal_bar": 959,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 977,
+   "exit_bar": 986,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.993612,
+   "return_pct": -7.993612,
+   "signal_bar": 976,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 988,
+   "exit_bar": 1000,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 4.38724,
+   "return_pct": 4.38724,
+   "signal_bar": 987,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1040,
+   "exit_bar": 1043,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.103536,
+   "return_pct": -7.103536,
+   "signal_bar": 1039,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1044,
+   "exit_bar": 1046,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.943349,
+   "return_pct": -6.943349,
+   "signal_bar": 1043,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1047,
+   "exit_bar": 1051,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -7.084961,
+   "return_pct": -7.084961,
+   "signal_bar": 1046,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1053,
+   "exit_bar": 1059,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.585187,
+   "return_pct": -6.585187,
+   "signal_bar": 1052,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1061,
+   "exit_bar": 1080,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 4.424375,
+   "return_pct": 4.424375,
+   "signal_bar": 1060,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1084,
+   "exit_bar": 1089,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -11.871665,
+   "return_pct": -11.871665,
+   "signal_bar": 1083,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 1219,
+   "exit_bar": 1225,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 9.234326,
+   "return_pct": 9.234326,
+   "signal_bar": 1218,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1265,
+   "exit_bar": 1275,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 6.915571,
+   "return_pct": 6.915571,
+   "signal_bar": 1264,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1281,
+   "exit_bar": 1285,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 5.708336,
+   "return_pct": 5.708336,
+   "signal_bar": 1280,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1335,
+   "exit_bar": 1337,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 6.731867,
+   "return_pct": 6.731867,
+   "signal_bar": 1334,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1343,
+   "exit_bar": 1361,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.790442,
+   "return_pct": -6.790442,
+   "signal_bar": 1342,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1395,
+   "exit_bar": 1399,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 6.855066,
+   "return_pct": 6.855066,
+   "signal_bar": 1394,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1454,
+   "exit_bar": 1461,
+   "exit_reason": "stop_loss",
+   "market": "SYN-B",
+   "pnl_units": -6.682563,
+   "return_pct": -6.682563,
+   "signal_bar": 1453,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1468,
+   "exit_bar": 1477,
+   "exit_reason": "take_profit",
+   "market": "SYN-B",
+   "pnl_units": 5.010509,
+   "return_pct": 5.010509,
+   "signal_bar": 1467,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 127,
+   "exit_bar": 150,
+   "exit_reason": "stop_loss",
+   "market": "SYN-C",
+   "pnl_units": -6.939572,
+   "return_pct": -6.939572,
+   "signal_bar": 126,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 152,
+   "exit_bar": 192,
+   "exit_reason": "time",
+   "market": "SYN-C",
+   "pnl_units": 1.170542,
+   "return_pct": 1.170542,
+   "signal_bar": 151,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 856,
+   "exit_bar": 868,
+   "exit_reason": "stop_loss",
+   "market": "SYN-C",
+   "pnl_units": -7.1115,
+   "return_pct": -7.1115,
+   "signal_bar": 855,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 924,
+   "exit_bar": 964,
+   "exit_reason": "time",
+   "market": "SYN-C",
+   "pnl_units": -3.89415,
+   "return_pct": -3.89415,
+   "signal_bar": 923,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1279,
+   "exit_bar": 1319,
+   "exit_reason": "time",
+   "market": "SYN-C",
+   "pnl_units": -2.438152,
+   "return_pct": -2.438152,
+   "signal_bar": 1278,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 50,
+   "exit_bar": 54,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -6.713163,
+   "return_pct": -6.713163,
+   "signal_bar": 49,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 80,
+   "exit_bar": 92,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.895286,
+   "return_pct": -8.895286,
+   "signal_bar": 79,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 116,
+   "exit_bar": 142,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.311593,
+   "return_pct": -8.311593,
+   "signal_bar": 115,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 148,
+   "exit_bar": 153,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -9.252358,
+   "return_pct": -9.252358,
+   "signal_bar": 147,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 154,
+   "exit_bar": 161,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.810332,
+   "return_pct": -7.810332,
+   "signal_bar": 153,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 163,
+   "exit_bar": 165,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -6.984308,
+   "return_pct": -6.984308,
+   "signal_bar": 162,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 166,
+   "exit_bar": 168,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.778328,
+   "return_pct": -8.778328,
+   "signal_bar": 165,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 169,
+   "exit_bar": 180,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.808686,
+   "return_pct": -7.808686,
+   "signal_bar": 168,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 182,
+   "exit_bar": 195,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.47969,
+   "return_pct": -8.47969,
+   "signal_bar": 181,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 196,
+   "exit_bar": 199,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -6.996763,
+   "return_pct": -6.996763,
+   "signal_bar": 195,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 201,
+   "exit_bar": 203,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.315704,
+   "return_pct": -7.315704,
+   "signal_bar": 200,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 204,
+   "exit_bar": 206,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -10.491587,
+   "return_pct": -10.491587,
+   "signal_bar": 203,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 208,
+   "exit_bar": 215,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -9.631064,
+   "return_pct": -9.631064,
+   "signal_bar": 207,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 216,
+   "exit_bar": 227,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.143216,
+   "return_pct": -8.143216,
+   "signal_bar": 215,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 230,
+   "exit_bar": 246,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -11.179603,
+   "return_pct": -11.179603,
+   "signal_bar": 229,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 247,
+   "exit_bar": 257,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -9.007702,
+   "return_pct": -9.007702,
+   "signal_bar": 246,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 258,
+   "exit_bar": 266,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 6.306988,
+   "return_pct": 6.306988,
+   "signal_bar": 257,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 299,
+   "exit_bar": 308,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.633125,
+   "return_pct": -7.633125,
+   "signal_bar": 298,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 356,
+   "exit_bar": 362,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 7.524739,
+   "return_pct": 7.524739,
+   "signal_bar": 355,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 416,
+   "exit_bar": 422,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.142909,
+   "return_pct": -7.142909,
+   "signal_bar": 415,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 455,
+   "exit_bar": 467,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 4.628707,
+   "return_pct": 4.628707,
+   "signal_bar": 454,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 480,
+   "exit_bar": 487,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.561776,
+   "return_pct": -7.561776,
+   "signal_bar": 479,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 489,
+   "exit_bar": 494,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.466449,
+   "return_pct": -7.466449,
+   "signal_bar": 488,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 496,
+   "exit_bar": 500,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.70303,
+   "return_pct": 5.70303,
+   "signal_bar": 495,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 563,
+   "exit_bar": 565,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 7.836318,
+   "return_pct": 7.836318,
+   "signal_bar": 562,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 668,
+   "exit_bar": 691,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.376139,
+   "return_pct": -7.376139,
+   "signal_bar": 667,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 693,
+   "exit_bar": 694,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.255511,
+   "return_pct": -7.255511,
+   "signal_bar": 692,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 695,
+   "exit_bar": 708,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -6.989613,
+   "return_pct": -6.989613,
+   "signal_bar": 694,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 710,
+   "exit_bar": 712,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.597608,
+   "return_pct": -8.597608,
+   "signal_bar": 709,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 713,
+   "exit_bar": 716,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 6.236987,
+   "return_pct": 6.236987,
+   "signal_bar": 712,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 724,
+   "exit_bar": 731,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.046379,
+   "return_pct": 5.046379,
+   "signal_bar": 723,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 738,
+   "exit_bar": 748,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.317896,
+   "return_pct": 5.317896,
+   "signal_bar": 737,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 755,
+   "exit_bar": 761,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.848187,
+   "return_pct": -8.848187,
+   "signal_bar": 754,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 796,
+   "exit_bar": 811,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.169531,
+   "return_pct": -7.169531,
+   "signal_bar": 795,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 812,
+   "exit_bar": 831,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.274854,
+   "return_pct": 5.274854,
+   "signal_bar": 811,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 839,
+   "exit_bar": 847,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.819511,
+   "return_pct": -7.819511,
+   "signal_bar": 838,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 850,
+   "exit_bar": 852,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.08433,
+   "return_pct": -7.08433,
+   "signal_bar": 849,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 853,
+   "exit_bar": 862,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.057173,
+   "return_pct": -8.057173,
+   "signal_bar": 852,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 863,
+   "exit_bar": 873,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 7.300538,
+   "return_pct": 7.300538,
+   "signal_bar": 862,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 908,
+   "exit_bar": 917,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 6.345599,
+   "return_pct": 6.345599,
+   "signal_bar": 907,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1076,
+   "exit_bar": 1089,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.369875,
+   "return_pct": -8.369875,
+   "signal_bar": 1075,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1090,
+   "exit_bar": 1096,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.484743,
+   "return_pct": -8.484743,
+   "signal_bar": 1089,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1097,
+   "exit_bar": 1099,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.303504,
+   "return_pct": -8.303504,
+   "signal_bar": 1096,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1100,
+   "exit_bar": 1107,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -7.728569,
+   "return_pct": -7.728569,
+   "signal_bar": 1099,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1131,
+   "exit_bar": 1139,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.035817,
+   "return_pct": 5.035817,
+   "signal_bar": 1130,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1148,
+   "exit_bar": 1155,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 6.721716,
+   "return_pct": 6.721716,
+   "signal_bar": 1147,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 1211,
+   "exit_bar": 1217,
+   "exit_reason": "stop_loss",
+   "market": "SYN-D",
+   "pnl_units": -8.129532,
+   "return_pct": -8.129532,
+   "signal_bar": 1210,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1240,
+   "exit_bar": 1257,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.726511,
+   "return_pct": 5.726511,
+   "signal_bar": 1239,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1295,
+   "exit_bar": 1297,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.61297,
+   "return_pct": 5.61297,
+   "signal_bar": 1294,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1306,
+   "exit_bar": 1318,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 6.931518,
+   "return_pct": 6.931518,
+   "signal_bar": 1305,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 1342,
+   "exit_bar": 1349,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.107421,
+   "return_pct": 5.107421,
+   "signal_bar": 1341,
+   "unmarked_bars": 1
+  },
+  {
+   "entry_bar": 1459,
+   "exit_bar": 1462,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 8.727811,
+   "return_pct": 8.727811,
+   "signal_bar": 1458,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1472,
+   "exit_bar": 1474,
+   "exit_reason": "take_profit",
+   "market": "SYN-D",
+   "pnl_units": 5.260641,
+   "return_pct": 5.260641,
+   "signal_bar": 1471,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 58,
+   "exit_bar": 98,
+   "exit_reason": "time",
+   "market": "SYN-E",
+   "pnl_units": -4.510844,
+   "return_pct": -4.510844,
+   "signal_bar": 57,
+   "unmarked_bars": 2
+  },
+  {
+   "entry_bar": 239,
+   "exit_bar": 279,
+   "exit_reason": "time",
+   "market": "SYN-E",
+   "pnl_units": -5.140297,
+   "return_pct": -5.140297,
+   "signal_bar": 238,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 644,
+   "exit_bar": 648,
+   "exit_reason": "take_profit",
+   "market": "SYN-E",
+   "pnl_units": 4.828413,
+   "return_pct": 4.828413,
+   "signal_bar": 643,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 744,
+   "exit_bar": 747,
+   "exit_reason": "stop_loss",
+   "market": "SYN-E",
+   "pnl_units": -8.538913,
+   "return_pct": -8.538913,
+   "signal_bar": 743,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 748,
+   "exit_bar": 788,
+   "exit_reason": "time",
+   "market": "SYN-E",
+   "pnl_units": 0.930111,
+   "return_pct": 0.930111,
+   "signal_bar": 747,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 899,
+   "exit_bar": 915,
+   "exit_reason": "take_profit",
+   "market": "SYN-E",
+   "pnl_units": 4.38913,
+   "return_pct": 4.38913,
+   "signal_bar": 898,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 924,
+   "exit_bar": 964,
+   "exit_reason": "time",
+   "market": "SYN-E",
+   "pnl_units": 0.984594,
+   "return_pct": 0.984594,
+   "signal_bar": 923,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1093,
+   "exit_bar": 1110,
+   "exit_reason": "stop_loss",
+   "market": "SYN-E",
+   "pnl_units": -6.61458,
+   "return_pct": -6.61458,
+   "signal_bar": 1092,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1362,
+   "exit_bar": 1377,
+   "exit_reason": "stop_loss",
+   "market": "SYN-E",
+   "pnl_units": -7.512205,
+   "return_pct": -7.512205,
+   "signal_bar": 1361,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 1415,
+   "exit_bar": 1442,
+   "exit_reason": "stop_loss",
+   "market": "SYN-E",
+   "pnl_units": -7.13867,
+   "return_pct": -7.13867,
+   "signal_bar": 1414,
+   "unmarked_bars": 2
+  },
+  {
+   "entry_bar": 217,
+   "exit_bar": 223,
+   "exit_reason": "stop_loss",
+   "market": "SYN-F",
+   "pnl_units": -7.610659,
+   "return_pct": -7.610659,
+   "signal_bar": 216,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 227,
+   "exit_bar": 236,
+   "exit_reason": "stop_loss",
+   "market": "SYN-F",
+   "pnl_units": -6.978006,
+   "return_pct": -6.978006,
+   "signal_bar": 226,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 330,
+   "exit_bar": 343,
+   "exit_reason": "take_profit",
+   "market": "SYN-F",
+   "pnl_units": 5.884728,
+   "return_pct": 5.884728,
+   "signal_bar": 329,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 680,
+   "exit_bar": 693,
+   "exit_reason": "take_profit",
+   "market": "SYN-F",
+   "pnl_units": 5.115759,
+   "return_pct": 5.115759,
+   "signal_bar": 679,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 728,
+   "exit_bar": 739,
+   "exit_reason": "take_profit",
+   "market": "SYN-F",
+   "pnl_units": 4.897611,
+   "return_pct": 4.897611,
+   "signal_bar": 727,
+   "unmarked_bars": 0
+  },
+  {
+   "entry_bar": 796,
+   "exit_bar": 836,
+   "exit_reason": "time",
+   "market": "SYN-F",
+   "pnl_units": -0.134484,
+   "return_pct": -0.134484,
+   "signal_bar": 795,
+   "unmarked_bars": 1
+  }
+ ]
+}

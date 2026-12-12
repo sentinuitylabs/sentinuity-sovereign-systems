@@ -1,0 +1,37 @@
+{
+  "schema": "sentinuity.research-commons.ruleset/1",
+  "id": "momentum-ignore-staleness",
+  "version": "1.0.0",
+  "author": "sentinuitylabs",
+  "licence": "Apache-2.0",
+  "hypothesis": "Control for momentum-fresh-quotes: the same momentum and volume rule with no quote-freshness or liquidity filter.",
+  "falsification": "This is a control. The comparison is the finding, not this rule on its own.",
+  "dataset": "synthetic-v1",
+  "entry": {
+    "all": [
+      {
+        "feature": "momentum_5",
+        "op": ">",
+        "value": 0.03
+      },
+      {
+        "feature": "volume_z_20",
+        "op": ">",
+        "value": 1.0
+      }
+    ]
+  },
+  "exit": {
+    "take_profit_pct": 8,
+    "stop_loss_pct": 4,
+    "max_hold_bars": 24
+  },
+  "costs": {
+    "fee_bps": 30,
+    "slippage_bps": 50
+  },
+  "sizing": {
+    "paper_units_per_trade": 100
+  },
+  "max_open_positions": 1
+}

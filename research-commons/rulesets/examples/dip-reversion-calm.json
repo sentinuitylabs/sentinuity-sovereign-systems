@@ -1,0 +1,42 @@
+{
+  "schema": "sentinuity.research-commons.ruleset/1",
+  "id": "dip-reversion-calm",
+  "version": "1.0.0",
+  "author": "sentinuitylabs",
+  "licence": "Apache-2.0",
+  "hypothesis": "A sharp five-bar dip in an otherwise calm series partly reverts.",
+  "falsification": "Rejected if the evaluation-sample mean return is at or below the random-entry baseline. A negative result is a valid finding and should be published.",
+  "dataset": "synthetic-v1",
+  "entry": {
+    "all": [
+      {
+        "feature": "momentum_5",
+        "op": "<",
+        "value": -0.06
+      },
+      {
+        "feature": "volatility_20",
+        "op": "<",
+        "value": 0.03
+      },
+      {
+        "feature": "quote_age_s",
+        "op": "<=",
+        "value": 5
+      }
+    ]
+  },
+  "exit": {
+    "take_profit_pct": 5,
+    "stop_loss_pct": 6,
+    "max_hold_bars": 40
+  },
+  "costs": {
+    "fee_bps": 30,
+    "slippage_bps": 50
+  },
+  "sizing": {
+    "paper_units_per_trade": 100
+  },
+  "max_open_positions": 1
+}

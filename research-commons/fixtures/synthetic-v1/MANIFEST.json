@@ -1,0 +1,14 @@
+{
+ "bars": 1500,
+ "dataset": "synthetic-v1",
+ "markets": {
+  "SYN-A": "f9f7349e9b1f6d5a25331c910ae7033efcd2256a0ee37092cdf8a73bda4a45dd",
+  "SYN-B": "cb2c1eb02aad60f822ba778b8db866ccaa6418240103f1f002bd0df285de504d",
+  "SYN-C": "6215c6721f5c2965f23d919ba84e007e86a6aaa451d0f7ad5cd67d31591264b7",
+  "SYN-D": "d022d910d03308a3cb06db598acef1d3a49eb111d894686cbb63002be0898422",
+  "SYN-E": "7d7ff7d664cfc7b7f28ad8fee7d74a5fdb43bba156006055ed84cce1eba51bac",
+  "SYN-F": "426ad1cd1861d110ff73dc58081e3464466ad3847f82b95269ef2373cf1d78a6"
+ },
+ "note": "synthetic data only",
+ "seed": 20261212
+}

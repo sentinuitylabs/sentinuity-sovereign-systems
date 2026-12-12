@@ -1,0 +1,48 @@
+{
+  "schema": "sentinuity.research-commons.ruleset/1",
+  "id": "momentum-fresh-quotes",
+  "version": "1.0.0",
+  "author": "sentinuitylabs",
+  "licence": "Apache-2.0",
+  "hypothesis": "Short-term momentum with a volume surge continues for a few bars, but only when the quote is fresh and the pool is deep enough to fill.",
+  "falsification": "Rejected if the evaluation-sample mean return is not above the random-entry baseline, or if development and evaluation disagree in sign.",
+  "dataset": "synthetic-v1",
+  "entry": {
+    "all": [
+      {
+        "feature": "momentum_5",
+        "op": ">",
+        "value": 0.03
+      },
+      {
+        "feature": "volume_z_20",
+        "op": ">",
+        "value": 1.0
+      },
+      {
+        "feature": "quote_age_s",
+        "op": "<=",
+        "value": 5
+      },
+      {
+        "feature": "liquidity_usd",
+        "op": ">=",
+        "value": 25000
+      }
+    ]
+  },
+  "exit": {
+    "take_profit_pct": 8,
+    "stop_loss_pct": 4,
+    "max_hold_bars": 24
+  },
+  "costs": {
+    "fee_bps": 30,
+    "slippage_bps": 50
+  },
+  "sizing": {
+    "paper_units_per_trade": 100
+  },
+  "max_open_positions": 1,
+  "notes": "Paired with momentum-ignore-staleness to measure what the freshness and liquidity filters change."
+}
