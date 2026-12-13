@@ -1,0 +1,10 @@
+[Unit]
+Description=Sentinuity research scouts (one bounded run; yields nothing to trading)
+[Service]
+Type=oneshot
+ExecStart=@BIN@ scouts --interfaces github,arxiv,codebase --tree @HOME@/Sentinuity-Labs/trading-bot/r3_paper_run_SL67/services --limit 12
+Nice=19
+CPUQuota=20%
+MemoryMax=300M
+IOWeight=10
+NoNewPrivileges=yes

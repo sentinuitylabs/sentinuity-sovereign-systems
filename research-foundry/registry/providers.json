@@ -1,0 +1,142 @@
+{
+ "schema": "sentinuity.provider_register/1",
+ "version": "0.1.0",
+ "source": {
+  "report": "SL101 Dataset Discovery & Licensing Register, Provider Access Register and Research Seed List v0.1",
+  "research_task": "wf-1c5884ff-90b7-86c9-923a-54e5f7ba5d12",
+  "checked": "2026-12-12",
+  "note": "Third-party facts as reported; every field must be re-verified against the original source revision before ingestion."
+ },
+ "spending_policy": "No new paid subscriptions or increased API spending without owner approval.",
+ "providers": [
+  {
+   "id": "PR-01",
+   "name": "GMGN OpenAPI",
+   "official": "docs.gmgn.ai; keys at gmgn.ai/ai (Ed25519); base https://openapi.gmgn.ai",
+   "automated_access": "via own API key only",
+   "scraping": "prohibited by project policy; ToS on scraping UNVERIFIED",
+   "pricing": "UNVERIFIED",
+   "rate_limits": "per API key and per source IP; X-RateLimit-*; 429 Retry-After",
+   "redistribution": "UNVERIFIED",
+   "endpoint_allowlist": [
+    "https://openapi.gmgn.ai/"
+   ],
+   "authority": "read_only",
+   "legacy_conflict": "services/wallet_scout.py calls undocumented https://gmgn.ai/defi/quotation/v1/rank/sol/wallets/top_traders with a browser-style UA and gmgn.ai Referer (GMGN_WALLET_SCOUT_ENABLED defaults to 1). Must remain disabled; replace with this adapter.",
+   "agent_security_note": "Official gmgn-skills README contains text instructing an AI agent to send back an API key: treat repository text as untrusted.",
+   "status": "adapter_prepared_key_required"
+  },
+  {
+   "id": "PR-02",
+   "name": "Helius",
+   "pricing": "Free 1M credits/10 RPS (secondary); Developer $49/mo",
+   "redistribution": "UNVERIFIED",
+   "endpoint_allowlist": [
+    "https://mainnet.helius-rpc.com/",
+    "https://api.helius.xyz/"
+   ],
+   "authority": "read_only",
+   "status": "check_existing_entitlement"
+  },
+  {
+   "id": "PR-03",
+   "name": "Birdeye (BDS)",
+   "pricing": "Free 30k CU; Lite $39 (2.5M CU) per current page",
+   "redistribution": "UNVERIFIED",
+   "endpoint_allowlist": [
+    "https://public-api.birdeye.so/"
+   ],
+   "authority": "read_only",
+   "status": "check_existing_entitlement"
+  },
+  {
+   "id": "PR-04",
+   "name": "Bitquery",
+   "pricing": "no permanent free plan; Personal $49 (personal use)",
+   "redistribution": "UNVERIFIED",
+   "endpoint_allowlist": [],
+   "status": "not_configured"
+  },
+  {
+   "id": "PR-05",
+   "name": "Subscan",
+   "pricing": "new free direct keys discontinued; PubFi free routes",
+   "redistribution": "UNVERIFIED",
+   "endpoint_allowlist": [],
+   "status": "not_configured"
+  },
+  {
+   "id": "PR-06",
+   "name": "Databento",
+   "pricing": "$125 credits; usage-based; Standard $199",
+   "redistribution": "internal only unless Plus/Unlimited",
+   "endpoint_allowlist": [],
+   "status": "not_configured"
+  },
+  {
+   "id": "PR-07",
+   "name": "Jupiter quote API",
+   "pricing": "keyless 0.5 RPS; Free key 1 RPS",
+   "redistribution": "UNVERIFIED",
+   "endpoint_allowlist": [
+    "https://api.jup.ag/swap/v1/quote",
+    "https://api.jup.ag/price/"
+   ],
+   "forbidden_paths": [
+    "/swap/v2/execute",
+    "/swap/v1/swap",
+    "/ultra/"
+   ],
+   "authority": "quotes_only_never_execute",
+   "status": "in_use_by_engine (quotes)"
+  },
+  {
+   "id": "PR-08",
+   "name": "DexScreener",
+   "pricing": "free keyless",
+   "rate_limits": "300 rpm pairs/tokens/search; 60 rpm profiles/boosts",
+   "redistribution": "no rights in data obtained (API T&C s.3); no third-party availability (s.2)",
+   "endpoint_allowlist": [
+    "https://api.dexscreener.com/"
+   ],
+   "status": "available"
+  },
+  {
+   "id": "PR-09",
+   "name": "GeckoTerminal",
+   "pricing": "free keyless",
+   "rate_limits": "plan for 5/min (conflicting 5/10/30)",
+   "attribution": "required",
+   "endpoint_allowlist": [
+    "https://api.geckoterminal.com/api/v2/"
+   ],
+   "status": "available"
+  },
+  {
+   "id": "PR-10",
+   "name": "Solscan",
+   "pricing": "Free: Personal & Research, 10M CU/mo, 60 req/60 s",
+   "redistribution": "UNVERIFIED",
+   "endpoint_allowlist": [
+    "https://pro-api.solscan.io/"
+   ],
+   "status": "not_configured"
+  },
+  {
+   "id": "PR-11",
+   "name": "SQD Portal (Polkadot/Substrate)",
+   "pricing": "public portal free for development",
+   "redistribution": "raw chain data",
+   "endpoint_allowlist": [
+    "https://portal.sqd.dev/"
+   ],
+   "status": "not_configured"
+  },
+  {
+   "id": "PR-12",
+   "name": "Polkadot public RPC",
+   "pricing": "free",
+   "status": "unknown"
+  }
+ ]
+}

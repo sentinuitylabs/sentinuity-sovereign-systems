@@ -8,6 +8,10 @@ Sentinuity is an experimental, local-first framework for market-research softwar
 
 > **Paper and research only.** This repository's supported releases contain no real-money execution, no custody, no pooled funds and no trade signals. No profitability is claimed. See [research boundaries](docs/RESEARCH_BOUNDARIES.md).
 
+## SL103 — Connected Architecture (developer preview)
+
+The 13 December 2026 source update adds experimental [Research Foundry R3](research-foundry/), [Hive Ops R1.1](hive-ops/) and the [Genesis development prototype](genesis/), alongside paid-provider opt-in safeguards in the historical framework. Read the [SL103 release notes](docs/SL103_RELEASE_NOTES.md) and [third-party notices](docs/SL103_THIRD_PARTY.md). Genesis installation steps are simulated; no cross-platform installer is available. The maintainer’s private launcher/dashboard integration and Multi-Market Terminal are not distributed here. No claim of unattended reliability or financial performance is made.
+
 ## SL100 research preview: start here
 
 The SL100 research preview is the supported, runnable part of this repository. It is three self-contained folders that need only Python 3.10 or newer: no installer, account, API key, wallet or network connection.

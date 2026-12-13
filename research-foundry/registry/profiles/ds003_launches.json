@@ -1,0 +1,17 @@
+{
+ "dataset_id": "DS-003",
+ "licence_id": "CC-BY-4.0",
+ "note": "Launch-level table. f10_*/f60_* window features are treated as derivable at t0+10 s / t0+60 s; graduated/rugged/peak/terminal fields are RECONSTRUCTED_EX_POST labels and are never exposed as features.",
+ "pit_class": "DERIVED_FROM_EVENT_TIME",
+ "fields": {
+  "mint":        {"required": true,  "candidates": ["mint"]},
+  "creator":     {"required": true,  "candidates": ["creator"]},
+  "event_time":  {"required": true,  "candidates": ["t0", "launched_at"]},
+  "dev_buy_sol": {"required": false, "candidates": ["dev_buy_sol"]},
+  "dev_share":   {"required": false, "candidates": ["dev_share"]},
+  "label_graduated": {"required": false, "candidates": ["graduated"]},
+  "label_rugged":    {"required": false, "candidates": ["rugged"]},
+  "label_migrate_dt_s": {"required": false, "candidates": ["migrate_dt_s"]}
+ },
+ "label_fields": ["label_graduated", "label_rugged", "label_migrate_dt_s"]
+}

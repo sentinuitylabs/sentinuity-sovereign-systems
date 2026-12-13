@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinuity Living Lattice</title>
+<style>
+:root{--bg:#050506;--panel:#0b0b12;--line:#1c1a2b;--text:#e8e6f0;--dim:#8f8ca3;--gold:#d4af6a;--violet:#8b5cf6;--cyan:#22d3ee;
+--healthy:#22d3ee;--stale:#f5b84a;--degraded:#fb923c;--blocked:#ef6b6b;--idle:#5b5675;--experimental:#d4af6a;--unavailable:#3a3848}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line)}
+header img{height:54px}header h1{font:600 18px/1.2 Cinzel,Georgia,serif;letter-spacing:.14em;color:var(--gold);margin:0}
+header .sub{color:var(--dim);font-size:12px}.sp{flex:1}
+.ctl{display:flex;gap:8px}.ctl button{background:#11101a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+.ctl button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+main{display:grid;grid-template-columns:minmax(520px,1.25fr) 1fr;gap:16px;padding:16px 22px}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+.card h2{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+#lattice{width:100%;height:560px;display:block}
+.mesh{position:absolute;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--dim);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:500}.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 7px;font-size:11px;letter-spacing:.04em}
+.ok{color:var(--healthy)}.warn{color:var(--stale)}.bad{color:var(--blocked)}.mut{color:var(--dim)}
+.stack{display:grid;gap:16px}.note{color:var(--dim);font-size:12px;margin-top:8px}
+#wallet{width:100%;height:260px}
+footer{padding:10px 22px 22px;color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <img src="/mark.png" alt="Sentinuity Labs official master lockup">
+  <div><h1>LIVING LATTICE</h1><div class="sub">Read-only research telemetry · paper only · pulses appear only when real events occur</div></div>
+  <div class="sp"></div>
+  <div class="ctl">
+    <button id="bMotion" aria-pressed="false" title="Disable moving pulses">Reduced motion</button>
+    <button id="bLow" aria-pressed="false" title="Poll every 20 s, no glow">Low resource</button>
+  </div>
+</header>
+<nav id="snav" aria-label="Sentinuity platform" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;font:600 12px ui-monospace,monospace"></nav>
+<script>
+// SL103 unified navigation: remote names only when this page is itself opened through the owner's Access hostnames.
+(function(){const R=false/* public build: local links only */;const S=[['Sovereign Hub','dash-preview',8501],['Hive Ops R1','hive',8765],['Living Lattice / Foundry','lattice',8792],['Multi-Market Terminal',null,8766]];
+const n=document.getElementById('snav');const st='border:1px solid rgba(126,150,153,.35);border-radius:999px;padding:3px 10px;color:#E6EEEE;text-decoration:none';
+const add=(t,href)=>{const a=document.createElement(href?'a':'span');a.textContent=t;a.setAttribute('style',st);if(href)a.href=href;n.append(a)};
+add('PLATFORM',null);for(const [name,host,port] of S){if(port===8792){add(name+' · here','/');continue}
+if(R&&host)add(name,'/');else if(R)add(name+' · HP only',null);else add(name,'http://127.0.0.1:'+port+'/')}})();
+</script>
+<main>
+  <section class="card">
+    <svg class="mesh" aria-hidden="true"><defs><pattern id="fol" width="56" height="48.5" patternUnits="userSpaceOnUse">
+      <circle cx="28" cy="24" r="28" fill="none" stroke="#8b5cf6" stroke-width="1"/><circle cx="0" cy="0" r="28" fill="none" stroke="#22d3ee" stroke-width="1"/>
+      <circle cx="56" cy="0" r="28" fill="none" stroke="#22d3ee" stroke-width="1"/><circle cx="0" cy="48.5" r="28" fill="none" stroke="#22d3ee" stroke-width="1"/>
+      <circle cx="56" cy="48.5" r="28" fill="none" stroke="#22d3ee" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#fol)"/></svg>
+    <h2>Research infrastructure</h2>
+    <svg id="lattice" viewBox="0 0 900 560" role="img" aria-label="Lattice of Sentinuity components and data flows">
+      <defs>
+        <linearGradient id="vc" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g id="edges"></g><g id="pulses"></g><g id="nodes"></g>
+    </svg>
+    <div class="legend" id="legend"></div>
+    <div class="note" id="tele"></div>
+  </section>
+  <div class="stack">
+    <section class="card"><h2>Research Foundry</h2><div id="foundry" class="mut">Waiting for data…</div></section>
+    <section class="card"><h2>Council Chamber</h2><div id="council" class="mut">No reviews yet.</div></section>
+  </div>
+  <section class="card" style="grid-column:1/-1"><h2>Operations (read-only)</h2><div id="ops" class="mut">Waiting for data…</div></section>
+  <section class="card"><h2>Dataset gate</h2><div id="gates"></div></section>
+  <div class="stack">
+    <section class="card"><h2>Research scouts</h2><div id="scouts" class="mut">No scout runs yet.</div></section>
+    <section class="card"><h2>Smart Money · wallet relationships</h2><svg id="wallet" viewBox="0 0 520 260" role="img" aria-label="Wallet co-trading graph"></svg><div class="note" id="walletNote">No approved wallet evidence yet.</div></section>
+  </div>
+</main>
+<footer>Simulated, research-only infrastructure. No live trading. Figures come only from local, gate-approved evidence; unavailable data is shown as unavailable.</footer>
+<script>
+"use strict";
+const POS={market:[90,120],observation:[250,70],telemetry:[420,60],datasets:[90,300],gate:[250,250],evidence:[420,300],arena:[590,250],
+wallets:[590,430],scouts:[250,440],foundry:[420,470],council:[760,300],owner:[810,140],jobs:[590,90],substrate:[760,470],equities:[860,410]};
+const LABEL={healthy:"healthy",stale:"stale",degraded:"degraded",blocked:"blocked",idle:"idle",experimental:"experimental",unavailable:"unavailable"};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let motionOff=reduce, low=false, state=null, pulses=[], last=0, timer=null;
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(x,d=2){return x==null?"–":(+x).toFixed(d)}
+$("bMotion").setAttribute("aria-pressed",motionOff);
+$("bMotion").onclick=()=>{motionOff=!motionOff;$("bMotion").setAttribute("aria-pressed",motionOff);draw()};
+$("bLow").onclick=()=>{low=!low;$("bLow").setAttribute("aria-pressed",low);schedule();draw()};
+$("legend").innerHTML=Object.keys(LABEL).map(k=>`<span style="--c:var(--${k})">${k}</span>`).join("")+`<span style="--c:url(#vc);--c:#8b5cf6">connection (pulses = real events in last 60 s)</span>`;
+function draw(){
+  if(!state)return; const E=$("edges"),N=$("nodes"),P=$("pulses"); E.innerHTML="";N.innerHTML="";P.innerHTML=""; pulses=[];
+  for(const [k,e] of Object.entries(state.edges)){
+    const a=POS[e.from],b=POS[e.to]; if(!a||!b)continue;
+    const act=e.state==="active", op=act?0.95:(e.state==="idle"?0.35:(e.state==="stale"?0.3:0.12));
+    const line=el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:e.state==="stale"?"var(--stale)":"url(#vc)","stroke-width":act?2.4:1.3,opacity:op,"stroke-dasharray":e.state==="never"?"3 5":""},E);
+    el("title",{},line).textContent=`${k}: ${e.state}; ${e.events_60s} event(s) in last 60 s${e.source?" ("+e.source+")":""}`;
+    if(act&&!motionOff&&!low){for(let i=0;i<e.pulses;i++)pulses.push({a,b,t:i/e.pulses,dot:el("circle",{r:3.2,fill:"#fff",filter:"url(#glow)"},P)})}
+  }
+  for(const [k,n] of Object.entries(state.nodes)){
+    const p=POS[k]; if(!p)continue; const c=`var(--${n.state})`, g=el("g",{},N);
+    el("polygon",{points:hex(p[0],p[1],26),fill:"#0b0b12",stroke:c,"stroke-width":n.state==="experimental"?1.6:2,"stroke-dasharray":n.state==="experimental"?"4 3":"",filter:low?"":(n.state==="healthy"?"url(#glow)":"")},g);
+    el("polygon",{points:hex(p[0],p[1],15),fill:c,opacity:n.state==="unavailable"?0.25:0.55},g);
+    const t=el("text",{x:p[0],y:p[1]+44,"text-anchor":"middle",fill:"#e8e6f0","font-size":12},g); t.textContent=n.label;
+    const s=el("text",{x:p[0],y:p[1]+58,"text-anchor":"middle",fill:c,"font-size":10.5,"letter-spacing":".06em"},g); s.textContent=LABEL[n.state].toUpperCase();
+    if(n.detail){el("title",{},g).textContent=n.detail}
+  }
+  const tl=state.telemetry; $("tele").textContent=`Engine telemetry snapshot: ${tl.snapshot_age_s==null?"not available on this computer":"age "+tl.snapshot_age_s+" s, "+(tl.data_class||"")} · updated ${new Date(state.at*1000).toLocaleTimeString()} · ${state.rule}`;
+  panels(state.panels); ops(state.operations);
+}
+function hex(x,y,r){let s=[];for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;s.push((x+r*Math.cos(a)).toFixed(1)+","+(y+r*Math.sin(a)).toFixed(1))}return s.join(" ")}
+function tick(ts){
+  const dt=Math.min(0.05,(ts-last)/1000||0); last=ts;
+  for(const p of pulses){p.t=(p.t+dt*0.45)%1; p.dot.setAttribute("cx",p.a[0]+(p.b[0]-p.a[0])*p.t); p.dot.setAttribute("cy",p.a[1]+(p.b[1]-p.a[1])*p.t)}
+  if(pulses.length)requestAnimationFrame(tick); else requestAnimationFrame(t=>{last=t;setTimeout(()=>requestAnimationFrame(tick),500)});
+}
+function ops(O){if(!O){return}
+ const cls={"ONLINE":"ok","DATA REQUIRED":"warn","NOT CONNECTED":"mut","STANDBY":"mut","DISABLED":"mut","UNVERIFIED":"warn"};
+ const t=x=>x?new Date(x*1000).toLocaleTimeString():"—";
+ const S=O.session||{}, rem=S.remaining_s!=null?`${Math.floor(S.remaining_s/3600)}h ${Math.floor(S.remaining_s%3600/60)}m left`:"no running session";
+ $("ops").innerHTML=`<div class="note"><b>Session</b> ${esc(S.mode||"—")} · ${esc(S.state||"none")} · ${esc(rem)} · segments ${S.segments??"—"}${S.end_reason?" · ended: "+esc(S.end_reason):""}
+ · <b>Provider</b> ${esc(O.provider.state)} · <b>Machine</b> ${O.machine.mem_available_mb} MB free, swap ${O.machine.swap_used_pct}% ${O.machine.yield?"(research yielding)":""}
+ · <b>Positions</b> opened ${O.positions.opened_reported??"not reported"}, open ${O.positions.open_now_reported??"not reported"}</div>
+ <div class="note"><b>Authority</b> research: ${esc(O.authority.research)} · paper execution: <span class="bad">${esc(O.authority.paper_execution)}</span> · live: <span class="bad">${esc(O.authority.live_execution)}</span></div>
+ <table>${O.items.map(i=>`<tr><td>${esc(i.label)}</td><td class="${cls[i.status]||"mut"}">${esc(i.status)}</td><td class="mut">${esc(i.detail)}</td><td class="mut">${t(i.evidence_at)}</td></tr>`).join("")}</table>
+ <div class="note">${Object.entries(O.links||{}).map(([k,v])=>`<a href="${esc(v)}" rel="noopener">${esc(k)}</a>`).join(" · ")||"no other local dashboards answering"}</div>`}
+function panels(P){
+  $("foundry").innerHTML=(P.campaigns||[]).length?P.campaigns.map(c=>`<div><b>${esc(c.campaign)}</b> <span class="pill ${/SYNTHETIC/.test(c.label)?"warn":"ok"}">${esc(c.label)}</span><div class="note">${c.eligible} eligible decisions · PBO ${c.pbo?fmt(c.pbo.pbo):"n/a"} · blocked: ${esc(c.blocked.join(", ")||"none")}</div>
+   <table><tr><th>strategy</th><th>n</th><th>mean %</th><th>BH q</th></tr>${Object.entries(c.strategies).map(([k,v])=>`<tr><td class="mono">${esc(k)}</td><td>${v.n}</td><td class="${v.mean>0?"ok":"bad"}">${fmt(v.mean)}</td><td>${fmt(v.q,3)}</td></tr>`).join("")}</table></div>`).join("")
+   :"No campaign results yet. The first real-data campaign waits for an owner-approved dataset.";
+  $("council").innerHTML=(P.council||[]).length?P.council.slice(-3).reverse().map(r=>`<div style="margin-bottom:10px"><b>${esc(r.subject.kind)} · ${esc(r.subject.id)}</b> <span class="pill ${r.verdict==="BLOCKED"||r.verdict==="REJECT"?"bad":(r.verdict==="INCONCLUSIVE"?"warn":"ok")}">${esc(r.verdict)}</span> <span class="mut">${esc(r.author)} · human approval required</span>
+   <div class="note">${esc(r.rationale)}</div><details><summary class="mut">${r.findings.length} findings · ${r.findings.filter(f=>f.s!=="info").length} concerns</summary><table>${r.findings.map(f=>`<tr><td class="mut">${esc(f.d)}</td><td class="${f.s==="blocking"?"bad":(f.s==="concern"?"warn":"mut")}">${esc(f.s)}</td><td>${esc(f.c)}</td></tr>`).join("")}</table></details></div>`).join(""):"No reviews yet.";
+  $("gates").innerHTML=`<table><tr><th>dataset</th><th>campaign use</th><th>reason</th></tr>${Object.entries(P.gates||{}).map(([k,g])=>`<tr><td class="mono">${k}</td><td class="${g.allowed?"ok":"bad"}">${g.allowed?"allowed":"denied"}</td><td class="mut">${esc(g.why)}</td></tr>`).join("")}</table><div class="note">Unknown or conflicting permissions fail closed.</div>`;
+  $("scouts").innerHTML=(P.scout_runs||[]).length?`<table><tr><th>when</th><th>where</th><th>topic</th><th>status</th><th>results</th></tr>${P.scout_runs.slice().reverse().map(r=>`<tr><td class="mut">${new Date(r.at*1000).toLocaleTimeString()}</td><td>${esc(r.interface)}</td><td class="mono">${esc(r.topic)}</td><td class="${r.status==="OK"?"ok":(r.status==="ERROR"?"bad":"warn")}">${esc(r.status)}</td><td>${r.results??"–"}</td></tr>`).join("")}</table>`:"No scout runs yet.";
+  wallet(P.wallet_graph);
+}
+function wallet(g){
+  const S=$("wallet"); S.innerHTML="";
+  if(!g||!g.edges||!g.edges.length){$("walletNote").textContent=g&&g.note?g.note:"No approved wallet evidence yet (needs an ingested, gate-approved trade dataset).";return}
+  const ids=[...new Set(g.edges.flatMap(e=>[e.a,e.b]))].slice(0,40), pos={};
+  ids.forEach((w,i)=>{const a=2*Math.PI*i/ids.length;pos[w]=[260+105*Math.cos(a)*(i%2?1:0.72),130+105*Math.sin(a)*(i%2?1:0.72)]});
+  for(const e of g.edges){if(!pos[e.a]||!pos[e.b])continue;el("line",{x1:pos[e.a][0],y1:pos[e.a][1],x2:pos[e.b][0],y2:pos[e.b][1],stroke:"url(#vc)","stroke-width":0.6+2*e.confidence,opacity:0.35+0.6*e.confidence},S)}
+  for(const w of ids){const c=el("circle",{cx:pos[w][0],cy:pos[w][1],r:4,fill:"#d4af6a"},S);el("title",{},c).textContent=w}
+  $("walletNote").textContent=`${g.edges.length} co-trading links (same mint within 10 s on ≥3 mints; line weight = confidence). Wallets abbreviated. Funding links: ${g.funding||"blocked"}. ${g.label||""}`;
+}
+async function poll(){try{const r=await fetch("/lattice.json",{cache:"no-store"});if(r.ok){state=await r.json();draw()}}catch(e){$("tele").textContent="Lattice service not reachable: nothing is animated."; pulses=[]; $("pulses").innerHTML=""}}
+function schedule(){clearInterval(timer);timer=setInterval(poll,low?20000:5000)}
+poll();schedule();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
