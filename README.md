@@ -8,6 +8,10 @@ Sentinuity is an experimental, local-first framework for market-research softwar
 
 > **Paper and research only.** This repository's supported releases contain no real-money execution, no custody, no pooled funds and no trade signals. No profitability is claimed. See [research boundaries](docs/RESEARCH_BOUNDARIES.md).
 
+## SL104 — Unified Research Ecosystem (offline developer preview)
+
+Explore the new Gold Path lifecycle model: select components, plan a zero-spend observation illustration, simulate a scout schedule and generate a deterministic report. [Try the offline preview and read what changed](docs/SL104_RELEASE_NOTES.md) · [Architecture](docs/SL104_UNIFIED_ARCHITECTURE.md). The installed private HP runtime is not distributed; the public preview generates synthetic events only. No operational qualification or unattended readiness is claimed.
+
 ## SL103 — Connected Architecture (developer preview)
 
 The 13 December 2026 source update adds experimental [Research Foundry R3](research-foundry/), [Hive Ops R1.1](hive-ops/) and the [Genesis development prototype](genesis/), alongside paid-provider opt-in safeguards in the historical framework. Read the [SL103 release notes](docs/SL103_RELEASE_NOTES.md) and [third-party notices](docs/SL103_THIRD_PARTY.md). Genesis installation steps are simulated; no cross-platform installer is available. The maintainer’s private launcher/dashboard integration and Multi-Market Terminal are not distributed here. No claim of unattended reliability or financial performance is made.
