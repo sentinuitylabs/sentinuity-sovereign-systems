@@ -1,0 +1,29 @@
+{
+ "schema": "sentinuity.config_registry.v1",
+ "note": "Canonical configuration registry. Names recovered from the reviewed runtime source (services/*.py). Values are never stored here. secret=true values live in the OS credential store.",
+ "variables": [
+  {"name": "HELIUS_RPC_URL", "provider": "helius", "kind": "rpc_url", "secret": true, "required_for": ["essential", "research", "intelligence", "complete"], "purpose": "primary Solana RPC (key embedded in URL)"},
+  {"name": "HELIUS_WSS_URL", "provider": "helius", "kind": "wss_url", "secret": true, "required_for": [], "purpose": "primary Solana WebSocket"},
+  {"name": "HELIUS_RPC_URL_BACKUP", "provider": "helius", "kind": "rpc_url", "secret": true, "required_for": [], "purpose": "second Helius key"},
+  {"name": "HELIUS_WSS_URL_BACKUP", "provider": "helius", "kind": "wss_url", "secret": true, "required_for": [], "purpose": "second Helius WebSocket"},
+  {"name": "SOLANA_RPC_URL", "provider": "solana", "kind": "rpc_url", "secret": true, "required_for": [], "purpose": "generic RPC override"},
+  {"name": "SOLANA_WSS_URL", "provider": "solana", "kind": "wss_url", "secret": true, "required_for": [], "purpose": "generic WebSocket override"},
+  {"name": "CHAINSTACK_RPC", "provider": "chainstack", "kind": "rpc_url", "secret": true, "required_for": [], "purpose": "independent fallback RPC"},
+  {"name": "CHAINSTACK_WSS", "provider": "chainstack", "kind": "wss_url", "secret": true, "required_for": [], "purpose": "fallback WebSocket"},
+  {"name": "QUICKNODE_RPC", "provider": "quicknode", "kind": "rpc_url", "secret": true, "required_for": [], "purpose": "optional RPC"},
+  {"name": "QUICKNODE_WSS", "provider": "quicknode", "kind": "wss_url", "secret": true, "required_for": [], "purpose": "optional WebSocket"},
+  {"name": "ALCHEMY_SOLANA_RPC", "provider": "alchemy", "kind": "rpc_url", "secret": true, "required_for": [], "purpose": "optional RPC"},
+  {"name": "JUPITER_API_KEY", "provider": "jupiter", "kind": "api_key", "secret": true, "required_for": [], "purpose": "executable quote cross-check (keyless works at a lower rate)"},
+  {"name": "JUPITER_PRICE_API_KEY", "provider": "jupiter", "kind": "api_key", "secret": true, "required_for": [], "purpose": "legacy price API key name"},
+  {"name": "BIRDEYE_API_KEY", "provider": "birdeye", "kind": "api_key", "secret": true, "required_for": [], "purpose": "optional token analytics"},
+  {"name": "NVIDIA_NIM_API_KEY", "provider": "nvidia", "kind": "api_key", "secret": true, "required_for": [], "purpose": "AI Council (NVIDIA unified)"},
+  {"name": "NVIDIA_NIM_BASE_URL", "provider": "nvidia", "kind": "url", "secret": false, "required_for": [], "purpose": "default https://integrate.api.nvidia.com/v1", "default": "https://integrate.api.nvidia.com/v1"},
+  {"name": "OPENAI_API_KEY", "provider": "openai", "kind": "api_key", "secret": true, "required_for": [], "purpose": "optional Council provider"},
+  {"name": "ANTHROPIC_API_KEY", "provider": "anthropic", "kind": "api_key", "secret": true, "required_for": [], "purpose": "optional Council provider"},
+  {"name": "XAI_API_KEY", "provider": "xai", "kind": "api_key", "secret": true, "required_for": [], "purpose": "optional Council provider"},
+  {"name": "SENTINUITY_COUNCIL_SPEND_USD_DAY", "provider": "council", "kind": "number", "secret": false, "required_for": [], "purpose": "daily AI spending limit", "default": "0"},
+  {"name": "SENTINUITY_COUNCIL_PAID_FALLBACK", "provider": "council", "kind": "bool", "secret": false, "required_for": [], "purpose": "automatic paid fallback (must stay 0 unless the owner approves)", "default": "0"}
+ ],
+ "excluded_from_public_builds": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_POLARIS_TOKEN", "TWITTER_BEARER_TOKEN", "GITHUB_TOKEN", "BRAVE_SEARCH_API_KEY", "DEXTOOLS_API_KEY"],
+ "never": ["wallet private keys", "seed phrases", "owner signing keys", "sudo passwords"]
+}

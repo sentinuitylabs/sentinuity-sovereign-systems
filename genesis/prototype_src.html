@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinuity Genesis · Development Preview</title>
+<meta name="claude:search" content="An interactive development preview of the Sentinuity Genesis installation wizard: twelve stages from choosing Windows, macOS or Ubuntu through privacy-first system checks, profiles, market data providers and an optional six-role AI Council to a simulated build and completion screen. Dark obsidian and gold installer interface with a crystalline progress lattice. Nothing is installed; simulated steps are labelled.">
+<style>
+:root{--ob:#060608;--gr:#0e0e13;--gr2:#14141b;--line:#24222f;--text:#ece9f4;--dim:#9a96ad;--gold:#d4af6a;--gold2:#f1d79b;--gold3:#9c7a3c;
+--vi:#8b5cf6;--cy:#22d3ee;--ok:#5fd4a6;--warn:#f2c15f;--bad:#ef6b6b;--rad:16px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 700px at 70% -10%,#1a1430 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#0d2027 0%,transparent 55%),var(--ob);
+color:var(--text);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.gold{background:linear-gradient(100deg,var(--gold3),var(--gold2) 35%,var(--gold) 55%,var(--gold3) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.serif{font-family:Cinzel,"Trajan Pro",Georgia,"Times New Roman",serif;letter-spacing:.12em}
+.app{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);background:linear-gradient(180deg,#0b0b10,#08080b);padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}.brand img{width:62px;height:auto;filter:drop-shadow(0 0 10px rgba(34,211,238,.25))}
+.brand b{display:block;font-size:15px}.brand small{color:var(--dim);font-size:11px;letter-spacing:.18em}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:10px;color:var(--dim);font-size:13.5px;cursor:default}
+.steps li .n{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;border:1px solid #3a3550;font:600 11px ui-monospace,monospace}
+.steps li.done{color:#cfcbe0;cursor:pointer}.steps li.done .n{border-color:var(--gold);color:var(--gold)}
+.steps li.cur{background:linear-gradient(90deg,rgba(212,175,106,.14),transparent);color:var(--text)}.steps li.cur .n{background:var(--gold);color:#120f08;border-color:var(--gold)}
+.prog{margin:16px 0 8px;font-size:12px;color:var(--dim)}.bar{height:4px;background:#1b1a24;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));width:0;transition:width .5s}
+.preview{margin-top:16px;border:1px dashed #5a4a2a;border-radius:12px;padding:10px 12px;font-size:12px;color:#e9d7ad;background:rgba(212,175,106,.05)}
+main{padding:26px 40px 120px;max-width:1180px;width:100%}
+.top{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font:600 11px ui-monospace,monospace;letter-spacing:.04em;color:var(--dim);background:#0c0c11}
+.chip.ok{color:var(--ok);border-color:rgba(95,212,166,.4)}.chip.warn{color:var(--warn);border-color:rgba(242,193,95,.4)}.chip.bad{color:var(--bad);border-color:rgba(239,107,107,.4)}
+.chip.gold{color:var(--gold);border-color:rgba(212,175,106,.45)}.chip.vi{color:#c4b5fd;border-color:rgba(139,92,246,.45)}.chip.sim{color:#f0abfc;border-color:rgba(240,171,252,.45)}
+h1{font-size:34px;line-height:1.15;margin:10px 0 6px;font-weight:600}h2{font-size:18px;margin:26px 0 10px;color:var(--gold)}
+.lead{color:#c9c5d8;max-width:760px;font-size:16px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:var(--rad);padding:16px 18px;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:var(--rad);padding:1px;background:linear-gradient(135deg,rgba(212,175,106,.35),transparent 40%,transparent 60%,rgba(34,211,238,.18));
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 40px rgba(212,175,106,.12)}
+.card.pick{cursor:pointer;transition:transform .15s,border-color .15s}.card.pick:hover{transform:translateY(-2px);border-color:#4a4260}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:4px 0;color:var(--dim);font-size:13.5px}
+.k{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--dim);font-weight:500;font-size:12px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
+input[type=text],input[type=password],input[type=number]{width:100%;background:#0a0a0f;border:1px solid #2c2a3a;color:var(--text);border-radius:10px;padding:9px 11px;font:13px ui-monospace,monospace}
+input:focus,button:focus-visible,.card.pick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.tg{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}label.tg input{margin-top:4px;accent-color:#d4af6a}
+.btn{border:1px solid #3a3550;background:#111018;color:var(--text);border-radius:12px;padding:10px 16px;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+.btn:hover{border-color:#5b5277}.btn.pri{background:linear-gradient(100deg,#b8913f,#f1d79b 45%,#c9a253);color:#140f05;border-color:#e3c27d;box-shadow:0 6px 30px rgba(212,175,106,.25)}
+.btn.big{font-size:16px;padding:14px 26px;letter-spacing:.14em}.btn.ghost{background:transparent}.btn[disabled]{opacity:.45;cursor:not-allowed}
+footer.nav{position:fixed;left:290px;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:14px 40px;background:linear-gradient(0deg,#060608 60%,rgba(6,6,8,0));z-index:5}
+footer.nav .sp{flex:1}.req{color:var(--gold)}.note{color:var(--dim);font-size:12.5px}.small{font-size:12.5px}
+.ring{width:190px;height:190px;margin:6px auto 4px;display:block}
+.os{display:flex;flex-direction:column;gap:8px;min-height:150px}.os .ic{font-size:28px}
+.check{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.dot{width:12px;height:12px;border-radius:50%;background:#2d2a3c}.dot.run{background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 1s infinite}.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}.dot.skip{background:#4a4660}
+@keyframes pulse{50%{opacity:.4}}
+.council{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.crys{width:100%;height:auto}
+.drawer{position:fixed;top:0;right:0;width:min(420px,92vw);height:100vh;background:#0b0b10;border-left:1px solid var(--line);padding:22px;transform:translateX(100%);transition:transform .25s;z-index:20;overflow:auto}
+.drawer.open{transform:none}.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:15;display:none}.scrim.on{display:block}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);background:#0d0c13;border:1px solid #3a3550;border-radius:18px;padding:22px;z-index:25;display:none}
+.modal.on{display:block}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#16141e;border:1px solid var(--gold3);padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:30;opacity:0;transition:opacity .3s}.toast.on{opacity:1}
+.arch{position:relative}.arch svg{width:100%;height:auto}
+.hero{text-align:center;padding-top:10px}.hero h1{font-size:44px}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:13.5px}.kv div:nth-child(odd){color:var(--dim)}
+.fade{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mob{display:none}
+@media (max-width:1100px){.app{grid-template-columns:1fr}aside{display:none}.mob{display:block;position:sticky;top:0;z-index:6;background:#08080b;border-bottom:1px solid var(--line);padding:12px 16px}
+main{padding:18px 18px 130px}footer.nav{left:0;padding:12px 14px;flex-wrap:wrap}footer.nav .note{display:none}.g2,.g3,.g4,.council{grid-template-columns:1fr}h1{font-size:28px}.hero h1{font-size:34px}.kv{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mob" id="mob"></div>
+<div class="app">
+<aside>
+  <div class="brand"><img src="data:image/webp;base64,@@LOGO@@" alt="Sentinuity Labs"><div><b class="gold serif">SENTINUITY</b><small>GENESIS</small></div></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="prog" id="progtxt"></div><div class="bar"><i id="progbar"></i></div>
+  <div class="preview"><b>DEVELOPMENT PREVIEW.</b> This is an interactive prototype. It installs nothing, reads nothing from your computer beyond what your browser already reports, sends no network requests and stores credentials nowhere. Simulated steps are labelled <span class="chip sim">SIMULATED</span>.</div>
+</aside>
+<main id="main" aria-live="polite"></main>
+</div>
+<footer class="nav" id="nav">
+  <button class="btn ghost" id="bCancel">Cancel</button><button class="btn ghost" id="bHelp">Help</button><button class="btn ghost" id="bSave">Save and exit</button>
+  <span class="sp"></span><span class="note" id="navnote"></span><button class="btn" id="bBack">Back</button><button class="btn pri" id="bNext">Continue</button>
+</footer>
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="help" role="dialog" aria-label="Help"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const STAGES=["Welcome","Privacy and compatibility","Discovering your system","Recommended profile","Installation location","Markets and modules",
+"Market data providers","AI Council","Safety, permissions and resources","Review your architecture","Building and verifying","Welcome to your architecture"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S={stage:0,done:[],os:null,consent:false,netcheck:false,gpucheck:false,disc:null,profile:null,loc:null,markets:{solana:true,substrate:false,equities:false},
+modules:{},prov:{},council:"disabled",nvKey:"",assign:null,multi:{},limits:{spend:0,rpm:40,daily:500,cycles:3,share:false,fallback:false},
+res:{mem:800,cpu:20,awake:false},build:null,failDemo:false,saved:null};
+const OS={win:{name:"Windows",ic:"⊞",arch:"x64 (arm64 not yet verified)",runtime:"Native Genesis window + dedicated WSL2 Ubuntu runtime for the research engine",
+status:["IN DEVELOPMENT","warn"],admin:"One administrator approval to enable Virtual Machine Platform; a restart may be needed, then Genesis resumes where it stopped.",
+paths:[["Application","%LOCALAPPDATA%\\Programs\\Sentinuity"],["Configuration","%APPDATA%\\Sentinuity"],["Research engine","WSL2 distribution 'Sentinuity' (its own ext4 disk; SQLite never on C:)"],["Data and evidence","inside the Sentinuity distribution: ~/.local/share/sentinuity"],["Caches","%LOCALAPPDATA%\\Sentinuity\\Cache"],["Credentials","Windows Credential Manager"]]},
+mac:{name:"macOS",ic:"",arch:"Apple silicon (Intel: macOS 26 only, if tested)",runtime:"Native Apple-silicon build; per-user LaunchAgent",
+status:["IN DEVELOPMENT","warn"],admin:"No administrator password; you approve Sentinuity once in System Settings › General › Login Items.",
+paths:[["Application","/Applications/Sentinuity.app"],["Configuration and data","~/Library/Application Support/Sentinuity"],["Caches","~/Library/Caches/Sentinuity"],["Logs","~/Library/Logs/Sentinuity"],["Credentials","macOS Keychain"],["Isolation","process-level only (no seccomp or network namespaces on macOS): stronger-isolation modules stay disabled"]]},
+lin:{name:"Ubuntu",ic:"◉",arch:"amd64 (arm64 not yet verified)",runtime:"Native: systemd user services, isolated Python environment",
+status:["REVIEWED STACK · INSTALLER IN DEVELOPMENT","ok"],admin:"Your password once to install the package; services run as your user.",
+paths:[["Application","/opt/sentinuity (package) or ~/.local/lib/sentinuity"],["Configuration","~/.config/sentinuity"],["Data and evidence","~/.local/share/sentinuity"],["State and logs","~/.local/state/sentinuity"],["Caches","~/.cache/sentinuity"],["Credentials","Secret Service (GNOME Keyring); encrypted file on headless systems"]]}};
+const PROFILES=[
+{id:"explore",n:"Explore",d:"Offline tour with clearly labelled synthetic demonstration data. No accounts, no API keys, no network.",disk:1.5,ram:1,needs:"none",mods:["app","hub","terminal_demo"]},
+{id:"essential",n:"Essential",d:"Solana market observation (no positions) and the core dashboards.",disk:4,ram:3,needs:"Helius (free key) · DEX Screener (keyless)",mods:["app","hub","hive","obs"]},
+{id:"research",n:"Research",d:"Observation, Research Foundry, Living Lattice and the evidence recorder.",disk:22,ram:6,needs:"as Essential; optional Jupiter key",mods:["app","hub","hive","obs","foundry","lattice","recorder","gate"]},
+{id:"intelligence",n:"Intelligence",d:"Research plus the optional AI Council (read-only reasoning, spending off until you set it).",disk:22,ram:6,needs:"as Research + one AI provider (e.g. NVIDIA)",mods:["app","hub","hive","obs","foundry","lattice","recorder","gate","council"]},
+{id:"complete",n:"Complete",d:"Every component that is compatible with this computer and verified.",disk:30,ram:8,needs:"as Intelligence; optional extra providers",mods:["app","hub","hive","obs","foundry","lattice","recorder","gate","council","terminal","scouts"]},
+{id:"custom",n:"Custom",d:"Choose modules yourself on the next screens.",disk:null,ram:null,needs:"depends on your choices",mods:[]}];
+const MODULES={app:["Launch Sentinuity","the existing desktop launch app (SL100)","REVIEWED","ok"],hub:["Sovereign Hub","premium dashboard: Home, SLO strip, Live Run, Intelligence, Debate Chamber, Golden Lattice, Labs, Safety, Archive","REVIEWED","ok"],
+hive:["Hive Ops R1","accountability ledger: shows only real, fed state transitions","REVIEWED","ok"],obs:["Solana market observation","continuous research, no positions; the engine refuses every entry","REVIEWED ON HP","ok"],
+foundry:["Research Foundry","dataset gate, evidence schema, strategy arena","REVIEWED","ok"],lattice:["Living Lattice","read-only operations view; pulses only on real events","REVIEWED","ok"],
+recorder:["Evidence recorder","bound to the real session deadline; never extends it","REVIEWED","ok"],gate:["Dataset Gatekeeper","unknown licences fail closed","REVIEWED","ok"],
+council:["AI Council","optional; read-only reasoning roles","OPTIONAL","vi"],terminal:["Multi-Market Terminal R1","Solana, Substrate and US equities views; fixtures are synthetic","SYNTHETIC FIXTURES","warn"],
+terminal_demo:["Multi-Market Terminal (demo)","offline demonstration data, labelled synthetic","SYNTHETIC","warn"],scouts:["Research scouts","GitHub / arXiv lead finding; untrusted content is never executed","OPTIONAL","vi"],
+smart:["Smart Money research","no verified wallet data yet; influence on research is off","DISABLED","bad"],arena:["Strategy Arena campaigns","needs an owner-approved dataset","DATA REQUIRED","warn"]};
+const PROVIDERS=[
+{id:"helius",n:"Helius",p:"Solana RPC + WebSocket (primary)",cred:"RPC URL with API key",env:"HELIUS_RPC_URL · HELIUS_WSS_URL",req:"essential",free:"Free plan published: 1M credits/month, 10 req/s",cost:"Paid plans from US$49/month",lic:"Helius terms of service",link:"https://dashboard.helius.dev",adapter:"existing runtime adapter"},
+{id:"dexs",n:"DEX Screener",p:"Pair discovery and market snapshots",cred:"none (keyless public API)",env:"—",req:"essential",free:"Keyless; published limits 300 req/min (pairs/search)",cost:"No paid API tier",lic:"API terms prohibit resale and redistribution",link:"https://docs.dexscreener.com",adapter:"existing runtime adapter",keyless:true},
+{id:"jup",n:"Jupiter",p:"Executable price quotes (cross-check)",cred:"x-api-key (optional)",env:"JUPITER_API_KEY",req:"recommended",free:"Keyless 0.5 req/s; free key 1 req/s (Developer Platform, Apr 2026)",cost:"Paid tiers available",lic:"Jupiter Developer Platform terms",link:"https://developers.jup.ag",adapter:"existing runtime adapter"},
+{id:"bird",n:"Birdeye",p:"Token analytics (optional)",cred:"X-API-KEY",env:"BIRDEYE_API_KEY",req:"optional",free:"Standard: 30,000 compute units/month, 1 req/s",cost:"Paid tiers vary (conflicting published figures)",lic:"Check Birdeye terms",link:"https://bds.birdeye.so",adapter:"existing runtime adapter (quota guard)"},
+{id:"cs",n:"Chainstack",p:"Alternative Solana RPC (independent fallback)",cred:"Endpoint URL",env:"CHAINSTACK_RPC · CHAINSTACK_WSS",req:"optional",free:"Free plan exists; limits per Chainstack pricing page",cost:"Paid plans available",lic:"Chainstack terms",link:"https://chainstack.com",adapter:"existing runtime adapter"},
+{id:"cg",n:"CoinGecko",p:"Market-wide reference prices",cred:"Demo API key",env:"(not yet mapped)",req:"optional",free:"Demo key: 10,000 calls/month",cost:"Paid from ~US$35/month",lic:"Demo plan requires attribution; not a commercial licence",link:"https://www.coingecko.com/en/api",adapter:"PLANNED (no verified adapter)",planned:true},
+{id:"sub",n:"Substrate RPC",p:"Substrate research",cred:"Endpoint URL",env:"—",req:"optional",free:"—",cost:"—",lic:"—",link:"",adapter:"DATA REQUIRED (no verified adapter)",planned:true},
+{id:"eq",n:"US equities data",p:"Equities research",cred:"API key",env:"—",req:"optional",free:"—",cost:"Exchange redistribution rules usually restrict free tiers",lic:"—",link:"",adapter:"DATA REQUIRED (no verified adapter)",planned:true}];
+const ROLES=[
+{id:"architect",n:"Architect",eng:"FORGE",r:"system reasoning and design proposals (read-only; autonomous building stays off)",fam:"coder-class (Qwen 3.5 / DeepSeek)"},
+{id:"analyst",n:"Analyst",eng:"FAST",r:"fast reading and triage of research evidence",fam:"small fast model (flash / nano class)"},
+{id:"strategist",n:"Strategist",eng:"POLARIS",r:"hypotheses, rebuttal and synthesis",fam:"DeepSeek / Qwen 3.5 / Mistral Large"},
+{id:"sentinel",n:"Sentinel",eng:"IVARIS",r:"adversarial critique and risk",fam:"Mistral Large / Nemotron (different family from Strategist)"},
+{id:"auditor",n:"Auditor",eng:"NUGGET",r:"independent audit of the other roles",fam:"Llama 3.3 70B / Nemotron (third family)"},
+{id:"visual",n:"Visual Analyst",eng:"VISION",r:"reads charts and screens as evidence",fam:"vision-language model (Llama 4 Maverick class)"}];
+const AIP=[["NVIDIA","NVIDIA_NIM_API_KEY","https://build.nvidia.com","runtime adapter exists (live catalogue + capability probe)","ok"],
+["OpenAI","OPENAI_API_KEY","https://platform.openai.com","runtime reads the key; Genesis test not built","warn"],
+["Anthropic","ANTHROPIC_API_KEY","https://console.anthropic.com","runtime reads the key; Genesis test not built","warn"],
+["xAI Grok","XAI_API_KEY","https://console.x.ai","runtime reads the key; Genesis test not built","warn"],
+["Google Gemini","—","https://aistudio.google.com","PLANNED (legacy code unused)","bad"],["Mistral","—","https://console.mistral.ai","PLANNED (reachable today via NVIDIA)","bad"],
+["DeepSeek","—","https://platform.deepseek.com","PLANNED","bad"],["Ollama (local)","—","https://ollama.com","PLANNED (local, no account)","bad"]];
+const TASKS=["Verify release integrity (SHA-256 manifest)","Prepare runtime","Install dependencies (hash-pinned)","Generate private configuration","Register credentials in the OS keychain",
+"Install research modules","Install dashboards","Set up local services (127.0.0.1 only)","Verify permissions and safety policy","Desktop integration","Run regression tests","Final system health check"];
+const HELP=["Genesis prepares your research environment step by step. Nothing happens until stage 10, where you review everything and press Install. You can leave at any time with Save and exit.",
+"Genesis lists every check before it runs it. It never reads documents, photos, browser history, other apps, wallets or other credentials, and it uploads nothing.",
+"In the real installer these values come from your operating system. In this preview, values your browser already reports are marked 'browser-reported'; the rest are SIMULATED.",
+"Profiles bundle modules. Storage and memory figures are planning estimates until clean-machine tests replace them with measured values.",
+"Application code, configuration, credentials, research data, evidence and caches are kept in separate places.",
+"Solana observation is available. Substrate and US equities show DATA REQUIRED until verified adapters and data exist.",
+"Basic Solana observation needs one Helius key (a free plan is published, and can change); DEX Screener needs no key. Everything else is optional. Links open the provider's own website so you can create a key and come back: your progress is kept.",
+"The Council is optional and read-only. It can analyse, debate and report; it can never trade, sign, install, change your system or grant itself authority. Spending starts at $0.",
+"These limits are enforced by the runtime itself, independently of any AI. Paper and live execution are not available in this release.",
+"Read every line. Install starts only when you press INSTALL SENTINUITY.",
+"Each step is a real task in the finished installer. Progress counts finished tasks; it is never estimated.",
+"Launch Sentinuity opens the existing desktop app. No session starts on its own."];
+const T=()=>Date.now();
+function chip(t,c){return `<span class="chip ${c||""}">${esc(t)}</span>`}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function render(){
+  const s=S.stage;
+  $("steps").innerHTML=STAGES.map((n,i)=>`<li class="${i===s?"cur":(S.done.includes(i)?"done":"")}" data-i="${i}"><span class="n">${S.done.includes(i)&&i!==s?"✓":String(i+1).padStart(2,"0")}</span>${esc(n)}</li>`).join("");
+  document.querySelectorAll(".steps li.done").forEach(li=>li.onclick=()=>{if(S.stage<10||S.stage===11&&false){S.stage=+li.dataset.i;render()}});
+  const pct=Math.round(100*S.done.length/STAGES.length);
+  $("progtxt").innerHTML=`Stage ${s+1} of ${STAGES.length} · ${S.done.length} completed`;$("progbar").style.width=pct+"%";
+  $("mob").innerHTML=`<div class="row"><b class="gold serif">GENESIS</b><span class="sp" style="flex:1"></span><span class="note">Stage ${s+1}/${STAGES.length} · ${S.done.length} done</span></div><div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>`;
+  $("main").innerHTML=`<div class="${render.last===s?"":"fade"}">${VIEWS[s]()}</div>`; const moved=render.last!==s; render.last=s; (BIND[s]||(()=>{}))();
+  $("bBack").disabled=s===0||s===10&&S.build&&!S.build.finished&&!S.build.failed||s===11;
+  const nx=NEXT[s]?NEXT[s]():{label:"Continue",ok:true};
+  $("bNext").textContent=nx.label;$("bNext").disabled=!nx.ok;$("navnote").textContent=nx.note||"";
+  $("bNext").style.display=s===11?"none":"";$("bSave").style.display=s>=10?"none":"";
+  if(moved)window.scrollTo({top:0});
+}
+function go(d){const s=S.stage;if(d>0&&!S.done.includes(s))S.done.push(s);S.stage=Math.max(0,Math.min(11,s+d));render()}
+const VIEWS={},BIND={},NEXT={};
+// 01 Welcome ---------------------------------------------------------------------------------
+VIEWS[0]=()=>`<div class="hero"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#9c7a3c"/><stop offset=".5" stop-color="#f1d79b"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient>
+<filter id="gl"><feGaussianBlur stdDeviation="3"/></filter></defs><circle cx="100" cy="100" r="62" fill="none" stroke="url(#gg)" stroke-width="3" filter="url(#gl)" opacity=".7"/><circle cx="100" cy="100" r="62" fill="none" stroke="url(#gg)" stroke-width="2.2"/></svg>
+<div class="top" style="justify-content:center">Sentinuity Labs</div><h1 class="serif gold">WELCOME TO SENTINUITY</h1>
+<p class="lead" style="margin:0 auto">Genesis builds your personal research architecture: market observation, research tools, evidence and optional AI reasoning, configured around this computer. You stay in control at every step.</p>
+<div class="row" style="justify-content:center;margin:14px 0">${chip("RESEARCH AND OBSERVATION ONLY","gold")}${chip("NO TRADING · NO WALLET KEYS","ok")}${chip("DEVELOPMENT PREVIEW","sim")}</div></div>
+<h2>Choose your system</h2><div class="grid g3">${Object.entries(OS).map(([k,o])=>`<div class="card pick os ${S.os===k?"sel":""}" tabindex="0" data-os="${k}"><div class="ic">${o.ic}</div><h3>${o.name}</h3><p>${esc(o.runtime)}</p><p class="small">${esc(o.arch)}</p><div>${chip(o.status[0],o.status[1])}</div></div>`).join("")}</div>
+<p class="note">Showing a platform here does not mean it is supported: Windows and macOS installers have not yet passed clean-machine testing.</p>`;
+BIND[0]=()=>document.querySelectorAll("[data-os]").forEach(c=>{c.onclick=c.onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;S.os=c.dataset.os;S.loc=null;render()}});
+NEXT[0]=()=>({label:"Begin",ok:!!S.os,note:S.os?"":"Choose your system to continue"});
+// 02 Privacy ---------------------------------------------------------------------------------
+VIEWS[1]=()=>`<div class="top">Stage 02</div><h1>Privacy and compatibility</h1><p class="lead">Before anything is checked, here is exactly what Genesis looks at, and what it never touches.</p>
+<div class="grid g2"><div class="card"><div class="k">Genesis checks</div><ul class="small">${["Operating system, version and CPU architecture","Processor features and core count","Installed and available memory, memory pressure","Free storage and file-system type at the install location","Required runtimes (Python) and system libraries","Service manager ("+({win:"WSL2 and virtualisation",mac:"launchd",lin:"systemd"}[S.os])+")","Whether local ports 8501, 8765, 8766 and 8792 are free","Power and sleep settings","An existing Sentinuity installation"].map(x=>`<li>${x}</li>`).join("")}</ul></div>
+<div class="card"><div class="k">Genesis never reads</div><ul class="small">${["Documents, photos or downloads","Browser history or accounts","Other applications or their settings","Wallets, seed phrases or private keys","Passwords or credentials of other software","Any folder outside the install location"].map(x=>`<li>${x}</li>`).join("")}</ul><p class="small">Nothing is uploaded. You can export a redacted compatibility report yourself.</p></div></div>
+<h2>Your choices</h2><div class="card"><label class="tg"><input type="checkbox" id="cConsent" ${S.consent?"checked":""}><span><b>Run the local compatibility checks listed above</b> <span class="req">required</span><br><span class="note">Read-only. Takes a few seconds.</span></span></label>
+<label class="tg"><input type="checkbox" id="cNet" ${S.netcheck?"checked":""}><span><b>Also test internet reachability</b> <span class="note">optional · one request each to the provider websites you choose later</span></span></label>
+<label class="tg"><input type="checkbox" id="cGpu" ${S.gpucheck?"checked":""}><span><b>Check the graphics card for local AI</b> <span class="note">optional · only needed for a Local Council</span></span></label></div>`;
+BIND[1]=()=>{$("cConsent").onchange=e=>{S.consent=e.target.checked;render()};$("cNet").onchange=e=>S.netcheck=e.target.checked;$("cGpu").onchange=e=>S.gpucheck=e.target.checked};
+NEXT[1]=()=>({label:"Run checks",ok:S.consent,note:S.consent?"":"Consent to the local checks is required"});
+// 03 Discovery -------------------------------------------------------------------------------
+function discover(){
+  const br=n=>({v:n,src:"browser-reported"}), sim=n=>({v:n,src:"SIMULATED"});
+  const cores=navigator.hardwareConcurrency, mem=navigator.deviceMemory;
+  const d=[["Operating system",sim({win:"Windows 11 24H2",mac:"macOS 27",lin:"Ubuntu 26.04 LTS"}[S.os]),"ok"],["CPU architecture",sim({win:"x64",mac:"arm64 (Apple silicon)",lin:"amd64"}[S.os]),"ok"],
+  ["Logical cores",cores?br(cores):sim(8),"ok"],["Installed memory",mem?br(`≥ ${mem} GB (browsers cap this value at 8)`):sim("16 GB"),"ok"],["Available memory",sim("9.4 GB"),"ok"],["Memory pressure",sim("low"),"ok"],
+  ["Free storage at install location",sim("212 GB · "+({win:"NTFS (engine data stays on WSL ext4)",mac:"APFS",lin:"ext4"}[S.os])),"ok"],["Python runtime",sim("bundled 3.12 (no system Python needed)"),"ok"],
+  ...(S.os==="win"?[["Hardware virtualisation",sim("enabled in firmware"),"ok"],["WSL2",sim("not installed: Genesis will enable it (one admin approval, may need a restart)"),"warn"]]:
+     S.os==="mac"?[["Login Item approval",sim("will be requested after install"),"warn"],["Rosetta",sim("not required (native build)"),"ok"]]:
+     [["systemd user services",sim("available"),"ok"],["AppArmor user namespaces",sim("restricted (Ubuntu 26.04): the ingestion sandbox uses seccomp instead"),"ok"]]),
+  ["Local ports 8501 · 8765 · 8766 · 8792",sim("free"),"ok"],["Sleep when plugged in",sim("on: unattended sessions would pause (you can choose keep-awake later)"),"warn"],
+  ["Existing Sentinuity installation",sim("none found"),"ok"],
+  ["Internet reachability",S.netcheck?sim("reachable (no provider contacted in this preview)"):{v:"skipped (not authorised)",src:"your choice"},S.netcheck?"ok":"skip"],
+  ["GPU for local AI",S.gpucheck?sim("integrated graphics: Local Council not recommended"):{v:"skipped (not requested)",src:"your choice"},S.gpucheck?"warn":"skip"]];
+  return d;
+}
+VIEWS[2]=()=>{const d=S.disc||discover();return `<div class="top">Stage 03</div><h1>Discovering your system</h1><p class="lead">Only the checks you approved. Values your browser already reports are marked; everything else in this preview is simulated.</p>
+<div class="card" id="disc">${d.map((r,i)=>`<div class="check"><span class="dot ${S.disc?r[2]:(i===0?"run":"")}" id="dd${i}"></span><span>${esc(r[0])}<br><span class="note mono" id="dv${i}">${S.disc?esc(r[1].v):"waiting"}</span></span><span>${S.disc?chip(r[1].src,r[1].src==="SIMULATED"?"sim":(r[1].src==="browser-reported"?"vi":"")):""}</span></div>`).join("")}</div>
+<div class="row" style="margin-top:12px"><button class="btn" id="bRep">View redacted report</button><span class="note">Stays on your computer. Contains no user names, paths or keys.</span></div>`};
+BIND[2]=()=>{if(!S.disc){const d=discover();let i=0;const step=()=>{if(S.stage!==2)return;if(i>0){$("dd"+(i-1)).className="dot "+d[i-1][2];$("dv"+(i-1)).textContent=d[i-1][1].v;
+  $("dd"+(i-1)).parentElement.lastElementChild.innerHTML=chip(d[i-1][1].src,d[i-1][1].src==="SIMULATED"?"sim":(d[i-1][1].src==="browser-reported"?"vi":""))}
+  if(i<d.length){$("dd"+i).className="dot run";i++;setTimeout(step,260)}else{S.disc=d;render()}};step()}
+  $("bRep").onclick=()=>{const d=S.disc||discover();const rep={schema:"sentinuity.compat_report.v1",preview:true,os:OS[S.os].name,checks:d.map(r=>({check:r[0],value:r[1].v,source:r[1].src}))};
+  showJson("Redacted compatibility report",rep,"Nothing was uploaded. Copy it if you want to share it.")}};
+NEXT[2]=()=>({label:"Continue",ok:!!S.disc,note:S.disc?"":"Checking…"});
+// 04 Profile ---------------------------------------------------------------------------------
+function recommended(){return "research"}
+VIEWS[3]=()=>{const rec=recommended();return `<div class="top">Stage 04</div><h1>Recommended installation profile</h1><p class="lead">Based on your checks, <b class="gold">Research</b> fits this computer. Nothing expensive or heavy is selected for you.</p>
+<div class="grid g3">${PROFILES.map(p=>`<div class="card pick ${S.profile===p.id?"sel":""}" tabindex="0" data-p="${p.id}"><div class="row"><h3>${p.n}</h3>${p.id===rec?chip("RECOMMENDED","gold"):""}</div><p>${esc(p.d)}</p>
+<div class="kv" style="grid-template-columns:90px 1fr;margin-top:8px"><div>Storage</div><div>${p.disk?`≈ ${p.disk} GB`:"—"}</div><div>Memory</div><div>${p.ram?`≈ ${p.ram} GB available`:"—"}</div><div>Providers</div><div>${esc(p.needs)}</div><div>Costs</div><div>${p.id==="intelligence"||p.id==="complete"?"none by default; AI spending stays at $0 until you set a limit":"none"}</div></div></div>`).join("")}</div>
+<p class="note">Storage and memory are planning estimates. Clean-machine tests will replace them with measured values before release.</p>`};
+BIND[3]=()=>document.querySelectorAll("[data-p]").forEach(c=>{c.onclick=c.onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;S.profile=c.dataset.p;
+  const p=PROFILES.find(x=>x.id===S.profile);S.modules={};(p.mods||[]).forEach(m=>S.modules[m]=true);if(S.profile==="intelligence"||S.profile==="complete"){if(S.council==="disabled")S.council="nvidia"}else S.council="disabled";render()}});
+NEXT[3]=()=>({label:"Continue",ok:!!S.profile,note:S.profile?"":"Choose a profile"});
+// 05 Location --------------------------------------------------------------------------------
+VIEWS[4]=()=>{const o=OS[S.os];return `<div class="top">Stage 05</div><h1>Installation location</h1><p class="lead">Each kind of file has its own place, so credentials never sit next to code and evidence is never mixed with caches.</p>
+<div class="card"><table>${o.paths.map(([k,v])=>`<tr><td style="width:220px" class="note">${esc(k)}</td><td class="mono">${esc(v)}</td></tr>`).join("")}</table></div>
+<details style="margin-top:12px"><summary class="note">Advanced: change the application folder</summary><div class="card" style="margin-top:8px"><input type="text" id="iLoc" value="${esc(S.loc||o.paths[0][1])}"><p class="note">Configuration, data and credentials keep their standard locations.</p></div></details>
+<p class="note">${esc(o.admin)}</p>`};
+BIND[4]=()=>{const i=$("iLoc");if(i)i.oninput=e=>S.loc=e.target.value};
+// 06 Markets & modules -----------------------------------------------------------------------
+VIEWS[5]=()=>`<div class="top">Stage 06</div><h1>Research markets and modules</h1><p class="lead">Choose what to research. Status labels say exactly what exists today.</p>
+<div class="grid g3">${[["solana","Solana","Continuous market observation; no positions are opened.","AVAILABLE","ok"],["substrate","Substrate","Module installed; needs a verified data adapter.","DATA REQUIRED","warn"],["equities","US equities","Module installed; needs a licensed data source.","DATA REQUIRED","warn"]]
+.map(([k,n,d,st,c])=>`<label class="card pick ${S.markets[k]?"sel":""}" style="display:block"><div class="row"><input type="checkbox" data-m="${k}" ${S.markets[k]?"checked":""} style="accent-color:#d4af6a"><h3>${n}</h3>${chip(st,c)}</div><p>${d}</p></label>`).join("")}</div>
+<h2>Modules${S.profile!=="custom"?` <span class="note">(from the ${esc(PROFILES.find(p=>p.id===S.profile).n)} profile; adjust if you wish)</span>`:""}</h2>
+<div class="card"><table>${Object.entries(MODULES).filter(([k])=>k!=="terminal_demo"||S.profile==="explore").map(([k,[n,d,st,c]])=>`<tr><td style="width:30px"><input type="checkbox" data-mod="${k}" ${S.modules[k]?"checked":""} ${c==="bad"?"disabled":""} style="accent-color:#d4af6a"></td><td><b>${esc(n)}</b><br><span class="note">${esc(d)}</span></td><td style="text-align:right">${chip(st,c)}</td></tr>`).join("")}</table></div>
+<p class="note">OpenClaw is not part of public builds. Smart Money stays disabled until verified wallet data exists.</p>`;
+BIND[5]=()=>{document.querySelectorAll("[data-m]").forEach(c=>c.onchange=e=>{S.markets[c.dataset.m]=e.target.checked;render()});document.querySelectorAll("[data-mod]").forEach(c=>c.onchange=e=>{S.modules[c.dataset.mod]=e.target.checked;if(c.dataset.mod==="council"&&!e.target.checked)S.council="disabled"})};
+NEXT[5]=()=>({label:"Continue",ok:Object.values(S.markets).some(Boolean)||S.profile==="explore",note:""});
+// 07 Market providers ------------------------------------------------------------------------
+function provState(p){return S.prov[p.id]||{}}
+VIEWS[6]=()=>{if(S.profile==="explore")return `<div class="top">Stage 07</div><h1>Market data providers</h1><p class="lead">Explore needs no accounts or keys: everything runs offline on labelled synthetic data. You can add providers later in <b>Configure Sentinuity</b>.</p><div class="card">${chip("NO PROVIDERS NEEDED","ok")}</div>`;
+const card=p=>{const st=provState(p);return `<div class="card"><div class="row"><h3>${esc(p.n)}</h3>${chip(p.req==="essential"?"ESSENTIAL":(p.req==="recommended"?"RECOMMENDED":"OPTIONAL"),p.req==="essential"?"gold":(p.req==="recommended"?"vi":""))}${p.planned?chip(p.adapter,"bad"):chip(p.adapter,"ok")}</div>
+<p>${esc(p.p)}</p><div class="kv" style="grid-template-columns:120px 1fr;font-size:12.5px;margin:8px 0"><div>Credential</div><div>${esc(p.cred)}</div><div>Variable</div><div class="mono">${esc(p.env)}</div><div>Free access</div><div>${esc(p.free)}</div><div>Costs</div><div>${esc(p.cost)}</div><div>Licence</div><div>${esc(p.lic)}</div></div>
+${p.planned?`<p class="note">Not available yet: no verified adapter.</p>`:p.keyless?`<div class="row">${chip("NO KEY NEEDED","ok")}<button class="btn" data-test="${p.id}">Test connection</button><span class="note" id="ts_${p.id}">${esc(st.test||"")}</span></div>`:
+`<div class="row" style="flex-wrap:nowrap"><input type="password" placeholder="paste your ${esc(p.cred)}" data-key="${p.id}" value="${esc(st.key||"")}" autocomplete="off"><button class="btn" data-test="${p.id}">Test</button></div>
+<div class="row" style="margin-top:6px"><a class="note" href="${p.link}" target="_blank" rel="noopener">Get a key at ${esc(p.link.replace("https://",""))} ↗</a><span class="sp" style="flex:1"></span><button class="btn ghost" data-later="${p.id}">${st.later?"✓ Configure later":"Configure later"}</button></div><div class="note" id="ts_${p.id}">${esc(st.test||"")}</div>`}</div>`};
+const core=PROVIDERS.filter(p=>p.req!=="optional"),adv=PROVIDERS.filter(p=>p.req==="optional");
+return `<div class="top">Stage 07</div><h1>Market data providers</h1><p class="lead">Basic Solana observation needs <b>one Helius key</b> (Helius publishes a free plan, which can change) plus DEX Screener, which needs no key. Everything else is optional and can be added later.</p>
+<div class="card" style="margin-bottom:14px"><div class="row">${chip("MINIMUM","gold")}<span class="small">Helius (RPC) + DEX Screener (keyless) · recommended: Jupiter key for independent quote cross-checks · fallback: Chainstack</span></div>
+<p class="note">Free tiers are as published by each provider in December 2026 and can change at any time. Connection tests are one read-only request and are never chargeable.</p></div>
+<div class="grid g2">${core.map(card).join("")}</div><details style="margin-top:14px"><summary class="note">Advanced and optional providers (${adv.length})</summary><div class="grid g2" style="margin-top:10px">${adv.map(card).join("")}</div></details>
+<p class="note">Wallet private keys are never requested. Keys go into ${S.os==="win"?"Windows Credential Manager":S.os==="mac"?"the macOS Keychain":"the Secret Service keyring"}, never into logs, receipts or screenshots.</p>`};
+BIND[6]=()=>{document.querySelectorAll("[data-key]").forEach(i=>i.oninput=e=>{(S.prov[i.dataset.key]=S.prov[i.dataset.key]||{}).key=e.target.value});
+document.querySelectorAll("[data-later]").forEach(b=>b.onclick=()=>{const s=S.prov[b.dataset.later]=S.prov[b.dataset.later]||{};s.later=!s.later;render()});
+document.querySelectorAll("[data-test]").forEach(b=>b.onclick=()=>{const id=b.dataset.test,p=PROVIDERS.find(x=>x.id===id),s=S.prov[id]=S.prov[id]||{};
+  if(!p.keyless&&!(s.key||"").trim()){s.test="Enter a key first, or choose Configure later.";render();return}
+  $("ts_"+id).textContent="Testing…";setTimeout(()=>{s.test=p.keyless?"SIMULATED: reachable (preview sends no request)":(/demo|test|sample/i.test(s.key)?"SIMULATED: key format accepted (preview sends no request)":"SIMULATED: key format accepted (preview sends no request)");s.ok=true;render()},700)})};
+NEXT[6]=()=>{if(S.profile==="explore")return {label:"Continue",ok:true};const h=provState(PROVIDERS[0]);const ok=h.ok||h.later;return {label:"Continue",ok:ok,note:ok?"":"Helius: test a key or choose Configure later"}};
+// 08 AI Council ------------------------------------------------------------------------------
+function crystal(){const cx=230,cy=210,R=150;const pts=ROLES.map((r,i)=>{const a=-Math.PI/2+i*Math.PI/3;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+const on=S.council!=="disabled";
+return `<svg class="crys" viewBox="0 0 460 420" role="img" aria-label="Six Council roles"><defs><radialGradient id="cg"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<linearGradient id="gl2" x1="0" x2="1"><stop offset="0" stop-color="#9c7a3c"/><stop offset=".5" stop-color="#f1d79b"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient></defs>
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#2a2638" stroke-width="1"/>${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${on?"rgba(139,92,246,.18)":"#1a1824"}" stroke-width="1"/>`).join("")}
+${pts.map(([x,y])=>`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${on?"url(#gl2)":"#2a2638"}" stroke-width="1.2" opacity=".7"/>`).join("")}
+<circle cx="${cx}" cy="${cy}" r="34" fill="url(#cg)"/><text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#d4af6a" font-size="10" letter-spacing="1.5">COORDINATOR</text><text x="${cx}" y="${cy+11}" text-anchor="middle" fill="#9a96ad" font-size="8.5">code · no model</text>
+${pts.map(([x,y],i)=>{const r=ROLES[i],m=(S.assign||{})[r.id];return `<g><polygon points="${[0,1,2,3,4,5].map(k=>{const a=Math.PI/3*k+Math.PI/6;return (x+40*Math.cos(a)).toFixed(1)+","+(y+40*Math.sin(a)).toFixed(1)}).join(" ")}" fill="#0b0a12" stroke="${on?"url(#gl2)":"#3a3550"}" stroke-width="1.6"/>
+<text x="${x}" y="${y-4}" text-anchor="middle" fill="${on?"#f1d79b":"#7c7891"}" font-size="12" font-weight="600">${r.n.toUpperCase()}</text><text x="${x}" y="${y+12}" text-anchor="middle" fill="#9a96ad" font-size="9.5">${esc(r.eng)}</text>
+<text x="${x}" y="${y+25}" text-anchor="middle" fill="${m?"#5fd4a6":"#6f6b83"}" font-size="9">${m?"assigned":(on?"unassigned":"off")}</text></g>`}).join("")}</svg>`}
+VIEWS[7]=()=>{const modes=[["disabled","Council disabled","No AI requests at all. Sentinuity works fully without it."],["nvidia","NVIDIA unified Council","One NVIDIA key; each of the six model roles gets its own model from NVIDIA's live catalogue."],
+["multi","Multi-provider Council","Different providers for different roles."],["local","Local Council","Models on this computer (Ollama). Planned."],["hybrid","Hybrid Council","Local and hosted together. Planned."],["custom","Custom Council","Manual model and role assignment for experts."]];
+const div=S.assign?new Set(Object.values(S.assign).filter(x=>x&&x!=="deterministic")).size:0;
+return `<div class="top">Stage 08 · optional</div><h1>The AI Council</h1><p class="lead">Six specialised model roles that analyse, debate and audit research, joined by a Coordinator that is plain, auditable code. Read-only: the Council cannot trade, sign, install, change your system or grant itself authority.</p>
+<div class="council"><div class="card">${crystal()}</div><div>
+<div class="grid">${modes.map(([k,n,d])=>`<div class="card pick ${S.council===k?"sel":""}" tabindex="0" data-c="${k}" style="padding:12px 14px"><div class="row"><b>${n}</b>${k==="local"||k==="hybrid"?chip("PLANNED","bad"):""}${k==="nvidia"?chip("RECOMMENDED","gold"):""}</div><p>${d}</p></div>`).join("")}</div></div></div>
+${S.council==="nvidia"?`<h2>NVIDIA: six specialised model roles, one provider connection</h2><div class="card"><div class="row" style="flex-wrap:nowrap"><input type="password" id="nvk" placeholder="nvapi-… (from build.nvidia.com)" value="${esc(S.nvKey)}"><button class="btn" id="bCat">Fetch catalogue and assign</button></div>
+<div class="row" style="margin-top:6px"><a class="note" href="https://build.nvidia.com" target="_blank" rel="noopener">Get a free NVIDIA key at build.nvidia.com ↗</a></div>
+<p class="note">The free NVIDIA access is for prototyping, research, development and testing only (NVIDIA's terms); production use needs an NVIDIA AI Enterprise licence. It is rate limited (published: up to 40 requests per minute), and can change.</p>
+${S.assign?`<table style="margin-top:8px"><tr><th>Role</th><th>Engine role</th><th>Responsibility</th><th>Assigned model family</th><th>Status</th></tr>${ROLES.map(r=>`<tr><td><b>${r.n}</b></td><td class="mono">${r.eng}</td><td class="note">${esc(r.r)}</td><td class="mono">${esc(r.fam)}</td><td>${chip("SIMULATED","sim")}</td></tr>`).join("")}<tr><td><b>Coordinator</b></td><td class="mono">quorum code</td><td class="note">routing, voting and the final record</td><td class="mono">no model (deterministic)</td><td>${chip("CODE","ok")}</td></tr></table>
+<div class="grid g4" style="margin-top:10px">${[["Role diversity","6 model roles + coded Coordinator","ok"],["Model diversity",`${div} distinct assignments`,"ok"],["Provider diversity","1 provider (NVIDIA)","warn"],["Independent evidence","none: models reason, evidence decides","warn"]].map(([a,b,c])=>`<div class="card" style="padding:10px"><div class="k">${a}</div><div>${chip(b,c)}</div></div>`).join("")}</div>
+<p class="note">In the installed product, assignment reuses Sentinuity's existing NVIDIA registry: it reads the live catalogue and keeps only models that actually answer a test request.</p>`:""}</div>`:""}
+${S.council==="multi"||S.council==="custom"?`<h2>Provider connections</h2><p class="note">A consumer chat subscription (ChatGPT Plus, Claude Pro, SuperGrok, Gemini apps) is not an API key and usually includes no API credit.</p><div class="grid g2">${AIP.map(([n,env,link,st,c])=>`<div class="card"><div class="row"><h3>${n}</h3>${chip(st.split(" (")[0].split(";")[0].toUpperCase(),c)}</div><p class="note">${esc(st)}</p><p class="mono small">${esc(env)}</p>
+${c!=="bad"?`<input type="password" placeholder="API key" data-ai="${n}" value="${esc(S.multi[n]||"")}">`:""}<div class="row" style="margin-top:6px"><a class="note" href="${link}" target="_blank" rel="noopener">${esc(link.replace("https://",""))} ↗</a></div></div>`).join("")}</div>`:""}
+${S.council!=="disabled"?`<h2>Spending and limits</h2><div class="card"><div class="grid g4">${[["spend","Spending allowed (US$/day)",0],["rpm","Requests per minute (all roles)",40],["daily","Requests per day",500],["cycles","Max reasoning rounds",3]].map(([k,l])=>`<div><div class="k">${l}</div><input type="number" min="0" data-lim="${k}" value="${S.limits[k]}"></div>`).join("")}</div>
+<label class="tg"><input type="checkbox" disabled><span><b>Automatic paid fallback</b> ${chip("OFF · LOCKED","ok")}<br><span class="note">If a free model fails, the role reports "unavailable". It never switches to a paid provider without your explicit approval.</span></span></label>
+<label class="tg"><input type="checkbox" id="cShare" ${S.limits.share?"checked":""}><span><b>Allow research summaries to be sent to hosted models</b><br><span class="note">Never credentials, wallet data, file paths or logs.</span></span></label></div>`:""}`};
+BIND[7]=()=>{document.querySelectorAll("[data-c]").forEach(c=>{c.onclick=c.onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;if(c.dataset.c==="local"||c.dataset.c==="hybrid"){toast("Planned: not available in this release");return}S.council=c.dataset.c;S.modules.council=S.council!=="disabled";render()}});
+const k=$("nvk");if(k)k.oninput=e=>S.nvKey=e.target.value;const b=$("bCat");if(b)b.onclick=()=>{if(!S.nvKey.trim()){toast("Enter an NVIDIA key first (a demo value works in this preview)");return}b.textContent="Reading catalogue…";
+setTimeout(()=>{S.assign={};ROLES.forEach(r=>S.assign[r.id]=r.fam);render()},900)};
+document.querySelectorAll("[data-lim]").forEach(i=>i.oninput=e=>S.limits[i.dataset.lim]=Math.max(0,+e.target.value||0));const sh=$("cShare");if(sh)sh.onchange=e=>S.limits.share=e.target.checked;
+document.querySelectorAll("[data-ai]").forEach(i=>i.oninput=e=>S.multi[i.dataset.ai]=e.target.value)};
+NEXT[7]=()=>({label:"Continue",ok:S.council!=="nvidia"||!!S.assign,note:S.council==="nvidia"&&!S.assign?"Assign models, or choose Council disabled":""});
+// 09 Safety ----------------------------------------------------------------------------------
+VIEWS[8]=()=>`<div class="top">Stage 09</div><h1>Safety, permissions and resources</h1><p class="lead">These rules are enforced by the runtime itself, independently of any AI or of this installer.</p>
+<div class="grid g2"><div class="card"><div class="k">Fixed in this release</div><table>${[["Live trading","NOT AVAILABLE"],["Paper execution","NOT AVAILABLE"],["Wallet keys and signing","NEVER REQUESTED"],["Dashboards","THIS COMPUTER ONLY (127.0.0.1)"],["Automatic restarts of sessions","OFF"],["Usage telemetry to Sentinuity Labs","NONE"],["Council authority","READ-ONLY"]].map(([a,b])=>`<tr><td>${a}</td><td style="text-align:right">${chip(b,"ok")}</td></tr>`).join("")}</table></div>
+<div class="card"><div class="k">Your resource policy</div><div style="margin:10px 0"><div class="note">Memory for research services (MB)</div><input type="number" id="rMem" value="${S.res.mem}" min="300"></div>
+<div style="margin:10px 0"><div class="note">CPU share for background research (%)</div><input type="number" id="rCpu" value="${S.res.cpu}" min="5" max="80"></div>
+<label class="tg"><input type="checkbox" id="rAwake" ${S.res.awake?"checked":""}><span><b>Keep this computer awake during sessions you start</b><br><span class="note">Only while a session you started is running. The screen may still turn off.</span></span></label>
+<p class="note">Research yields automatically when memory, CPU or disk pressure rises, or when a data provider starts refusing requests.</p></div></div>`;
+BIND[8]=()=>{$("rMem").oninput=e=>S.res.mem=+e.target.value;$("rCpu").oninput=e=>S.res.cpu=+e.target.value;$("rAwake").onchange=e=>S.res.awake=e.target.checked};
+// 10 Review ----------------------------------------------------------------------------------
+VIEWS[9]=()=>{const o=OS[S.os],p=PROFILES.find(x=>x.id===S.profile),mods=Object.keys(S.modules).filter(k=>S.modules[k]&&MODULES[k]).map(k=>MODULES[k][0]);
+const prov=PROVIDERS.filter(x=>!x.planned).map(x=>{const s=provState(x);return `${x.n}: ${x.keyless?"keyless":s.ok?"key tested (simulated)":s.later?"configure later":"not set"}`});
+const net=["Release download from GitHub (integrity-checked)",...PROVIDERS.filter(x=>!x.planned&&(provState(x).ok||x.keyless)).map(x=>x.n+" (market data, read-only)"),...(S.council!=="disabled"?["AI provider (only when the Council runs)"]:[])];
+return `<div class="top">Stage 10</div><h1 class="serif gold">REVIEW YOUR ARCHITECTURE</h1><p class="lead">Nothing has been installed yet. Check every line, then install.</p>
+<div class="grid g2"><div class="card"><div class="kv">${[["System",o.name+" · "+o.arch],["Profile",p.n],["Location",S.loc||o.paths[0][1]],["Markets",Object.entries(S.markets).filter(([,v])=>v).map(([k])=>({solana:"Solana",substrate:"Substrate (data required)",equities:"US equities (data required)"}[k])).join(", ")||"offline demo"],
+["Modules",mods.join(", ")||"—"],["Market providers",S.profile==="explore"?"none (offline)":prov.join(" · ")],["AI Council",S.council==="disabled"?"disabled":S.council==="nvidia"?"NVIDIA unified · 6 roles · spend US$"+S.limits.spend+"/day":S.council],
+["Resources","≤ "+S.res.mem+" MB · ≤ "+S.res.cpu+"% CPU · keep-awake "+(S.res.awake?"on during sessions":"off")]].map(([a,b])=>`<div>${a}</div><div>${esc(b)}</div>`).join("")}</div></div>
+<div class="card"><div class="kv">${[["Storage needed",p.disk?"≈ "+p.disk+" GB (estimate)":"depends"],["Downloads","release package + hash-pinned dependencies"],["Network requests",net.join("; ")],["Potential costs",S.council!=="disabled"&&S.limits.spend>0?"up to US$"+S.limits.spend+"/day (AI)":"none"],
+["Administrator actions",o.admin],["Desktop shortcuts","Launch Sentinuity · Configure Sentinuity · Sentinuity Diagnostics"],["Safety policy","research only; no trading; local dashboards"],["Not available",["Paper and live execution","Smart Money influence",...(S.markets.substrate?["Substrate data (adapter required)"]:[]),...(S.markets.equities?["US equities data (licensed source required)"]:[])].join(" · ")]].map(([a,b])=>`<div>${a}</div><div>${esc(b)}</div>`).join("")}</div></div></div>
+<div class="row" style="margin-top:18px"><button class="btn pri big" id="bInstall">INSTALL SENTINUITY</button><button class="btn" id="bEdit">Edit configuration</button><span class="note">No hidden changes to your operating system.</span></div>`};
+BIND[9]=()=>{$("bInstall").onclick=()=>{if(!S.done.includes(9))S.done.push(9);S.build={i:0,st:TASKS.map(()=>"pending"),finished:false,failed:false};S.stage=10;render()};$("bEdit").onclick=()=>{S.stage=5;render()}};
+NEXT[9]=()=>({label:"Install",ok:true});
+// 11 Build -----------------------------------------------------------------------------------
+function archSvg(st){const N=TASKS.length;const nodes=TASKS.map((t,i)=>{const ring=i<6?0:1;const k=ring?i-6:i;const a=-Math.PI/2+k*Math.PI/3+(ring?Math.PI/6:0);const r=ring?150:80;return [230+r*Math.cos(a),200+r*Math.sin(a)]});
+const col=s=>({pending:"#2a2638",installing:"#d4af6a",verified:"#5fd4a6",failed:"#ef6b6b",skipped:"#4a4660",unavailable:"#4a4660"}[s]);
+return `<svg viewBox="0 0 460 400" role="img" aria-label="Architecture assembling as tasks complete"><defs><filter id="bl"><feGaussianBlur stdDeviation="4"/></filter></defs>
+${nodes.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="56" fill="none" stroke="${st[i]==="verified"?"rgba(139,92,246,.28)":"#15141d"}"/>`).join("")}
+${nodes.map(([x,y],i)=>`<line x1="230" y1="200" x2="${x}" y2="${y}" stroke="${col(st[i])}" stroke-width="${st[i]==="verified"?1.6:1}" opacity=".8"/>`).join("")}
+<circle cx="230" cy="200" r="22" fill="none" stroke="#d4af6a" stroke-width="2"/>
+${nodes.map(([x,y],i)=>`<g>${st[i]==="installing"?`<circle cx="${x}" cy="${y}" r="16" fill="#d4af6a" filter="url(#bl)" opacity=".7"/>`:""}<polygon points="${[0,1,2,3,4,5].map(k=>{const a=Math.PI/3*k;return (x+13*Math.cos(a)).toFixed(1)+","+(y+13*Math.sin(a)).toFixed(1)}).join(" ")}" fill="#0b0a12" stroke="${col(st[i])}" stroke-width="2"/></g>`).join("")}</svg>`}
+VIEWS[10]=()=>{const b=S.build,done=b.st.filter(x=>x==="verified"||x==="skipped").length;return `<div class="top">Stage 11 · ${chip("SIMULATED","sim")}</div><h1>Building your architecture</h1>
+<p class="lead">${b.failed?"A step failed. Nothing after it ran, and what was installed so far can be rolled back.":b.finished?"Every step finished and was verified.":"Each step is a real task in the finished installer. In this preview the tasks are simulated."}</p>
+<div class="council"><div class="card arch" id="arch">${archSvg(b.st)}<div class="note" style="text-align:center">${done} of ${TASKS.length} tasks complete</div></div>
+<div class="card">${TASKS.map((t,i)=>`<div class="check"><span class="dot ${({pending:"",installing:"run",verified:"ok",failed:"bad",skipped:"skip"})[b.st[i]]}"></span><span>${esc(t)}</span><span>${chip(b.st[i].toUpperCase(),{verified:"ok",failed:"bad",installing:"gold"}[b.st[i]]||"")}</span></div>`).join("")}
+${b.failed?`<div style="margin-top:12px" class="card"><b class="req">Install dependencies failed</b><p>One package did not match its pinned SHA-256 hash, so it was not installed. This protects you from a tampered download.</p><div class="row"><button class="btn pri" id="bRetry">Retry</button><button class="btn" id="bRoll">Roll back</button><button class="btn ghost" id="bDiag">Open diagnostics</button></div></div>`:""}</div></div>`};
+BIND[10]=()=>{const b=S.build;const run=()=>{if(S.stage!==10||b.failed||b.finished)return;if(b.i>0&&b.st[b.i-1]==="installing")b.st[b.i-1]="verified";
+  if(b.i>=TASKS.length){b.finished=true;if(!S.done.includes(10))S.done.push(10);render();setTimeout(()=>{if(S.stage===10){S.stage=11;render()}},900);return}
+  if(S.failDemo&&b.i===2){b.st[2]="failed";b.failed=true;render();return}
+  b.st[b.i]="installing";b.i++;render()};
+  if(!b.finished&&!b.failed&&!b._t){b._t=setTimeout(()=>{b._t=null;run()},700)}
+  const r=$("bRetry");if(r)r.onclick=()=>{S.failDemo=false;b.failed=false;b.st[2]="pending";b.i=2;render()};const rb=$("bRoll");if(rb)rb.onclick=()=>{S.build=null;S.stage=9;toast("Rolled back: nothing remains installed");render()};
+  const d=$("bDiag");if(d)d.onclick=()=>toast("Diagnostics: dependency hash mismatch (simulated) · report saved locally")};
+NEXT[10]=()=>({label:"Continue",ok:S.build&&S.build.finished});
+// 12 Complete --------------------------------------------------------------------------------
+VIEWS[11]=()=>{const p=PROFILES.find(x=>x.id===S.profile),mods=Object.keys(S.modules).filter(k=>S.modules[k]&&MODULES[k]);
+return `<div class="hero"><img src="data:image/webp;base64,@@LOGO@@" alt="Sentinuity Labs" style="width:min(300px,70%);filter:drop-shadow(0 0 30px rgba(34,211,238,.25))">
+<h1 class="serif gold">WELCOME TO YOUR ARCHITECTURE</h1><p class="lead" style="margin:0 auto">${esc(p.n)} profile on ${esc(OS[S.os].name)} · ${mods.length} components verified ${chip("SIMULATED","sim")}</p>
+<div style="margin:22px 0"><button class="btn pri big" id="bLaunch">LAUNCH SENTINUITY</button></div></div>
+<div class="grid g3"><div class="card"><div class="k">Components</div>${mods.map(k=>`<div class="row" style="margin:5px 0"><span class="dot ok"></span>${esc(MODULES[k][0])}</div>`).join("")}</div>
+<div class="card"><div class="k">Readiness</div><div class="kv" style="grid-template-columns:130px 1fr;margin-top:6px"><div>Market data</div><div>${S.profile==="explore"?"offline demo":provState(PROVIDERS[0]).ok?"ready":"needs a Helius key"}</div><div>AI Council</div><div>${S.council==="disabled"?"disabled":S.assign?"6 roles assigned · spending US$"+S.limits.spend:"not configured"}</div>
+<div>Dashboards</div><div>this computer only</div><div>Safety policy</div><div>research only · no trading</div></div></div>
+<div class="card"><div class="k">Next</div><div class="grid" style="gap:8px;margin-top:8px"><button class="btn" id="bOff">Explore offline</button><button class="btn" id="bProv">Configure providers</button><button class="btn" id="bRec">View installation report</button><button class="btn ghost" id="bClose">Close installer</button></div></div></div>`};
+BIND[11]=()=>{$("bLaunch").onclick=()=>modal(`<h2 style="margin-top:0">Opening Launch Sentinuity</h2><p>In the installed product this button opens the existing <b>Launch Sentinuity</b> desktop app, which shows its own readiness checks. No research session starts on its own: you choose the mode and press Launch there.</p><p class="note">This development preview ends here.</p><div class="row"><button class="btn pri" id="mOk">Done</button></div>`);
+  $("bOff").onclick=()=>toast("Explore offline: opens the dashboards on labelled synthetic data");$("bProv").onclick=()=>{S.stage=6;render()};
+  $("bRec").onclick=()=>{const r={schema:"sentinuity.install_receipt.v1",preview:true,os:OS[S.os].name,profile:S.profile,modules:Object.keys(S.modules).filter(k=>S.modules[k]),
+   providers:Object.fromEntries(PROVIDERS.map(x=>[x.id,x.keyless?"keyless":provState(x).ok?"configured (key not shown)":"not configured"])),council:S.council,assignments:S.assign,limits:S.limits,credentials_included:false};
+   showJson("Installation report",r,"Contains no keys or personal paths.")};
+  $("bClose").onclick=()=>toast("Installer closed (preview)")};
+// chrome ------------------------------------------------------------------------------------
+function modal(h){$("modal").innerHTML=h;$("modal").classList.add("on");$("scrim").classList.add("on");const o=$("mOk");if(o)o.onclick=closeAll;const c=$("mCancel");if(c)c.onclick=closeAll}
+function showJson(t,o,n){const j=JSON.stringify(o,null,1);modal(`<h2 style="margin-top:0">${esc(t)}</h2><p class="note">${esc(n)}</p><pre class="mono" style="max-height:46vh;overflow:auto;background:#08080c;border:1px solid #24222f;border-radius:10px;padding:10px;font-size:11.5px">${esc(j)}</pre><div class="row"><button class="btn" id="mCopy">Copy</button><button class="btn pri" id="mOk">Done</button></div>`);
+ $("mCopy").onclick=async()=>{try{await navigator.clipboard.writeText(j);toast("Copied")}catch(e){toast("Copy not allowed here: select the text instead")}}}
+function closeAll(){$("modal").classList.remove("on");$("help").classList.remove("open");$("scrim").classList.remove("on")}
+$("scrim").onclick=closeAll;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+$("bNext").onclick=()=>{if(S.stage===9){$("bInstall").click();return}go(1)};$("bBack").onclick=()=>go(-1);
+$("bHelp").onclick=()=>{$("help").innerHTML=`<h2 style="margin-top:0">Help · ${esc(STAGES[S.stage])}</h2><p>${esc(HELP[S.stage])}</p><h2>Preview tools</h2><label class="tg"><input type="checkbox" id="hFail" ${S.failDemo?"checked":""}><span>Demonstrate a failed install step (to see recovery)</span></label><p class="note">Sentinuity Genesis · development preview · no data leaves this page.</p><button class="btn" id="hClose">Close</button>`;
+ $("help").classList.add("open");$("scrim").classList.add("on");$("hFail").onchange=e=>S.failDemo=e.target.checked;$("hClose").onclick=closeAll};
+$("bSave").onclick=()=>{const c=JSON.parse(JSON.stringify(S));c.prov=Object.fromEntries(Object.entries(c.prov).map(([k,v])=>[k,{...v,key:v.key?"(kept in keychain in the real installer)":""}]));c.nvKey="";c.multi={};c.build=null;
+ store("sentinuity_genesis_resume",{at:T(),state:c});modal(`<h2 style="margin-top:0">Saved</h2><p>Your progress is saved at stage ${S.stage+1}. Keys are not saved in this preview; the real installer keeps them in your operating system's keychain.</p><p class="note">Get your provider keys, then reopen Genesis and choose Resume.</p><div class="row"><button class="btn pri" id="mOk">OK</button></div>`)};
+$("bCancel").onclick=()=>modal(`<h2 style="margin-top:0">Cancel installation?</h2><p>${S.stage<10?"Nothing has been installed. Your answers will be discarded unless you save first.":"Installed parts will be rolled back."}</p><div class="row"><button class="btn" id="mCancel">Keep going</button><button class="btn pri" id="mQuit">Cancel installation</button></div>`)||($("mQuit").onclick=()=>{closeAll();Object.assign(S,{stage:0,done:[],build:null});render();toast("Cancelled. Nothing was installed.")});
+const saved=store("sentinuity_genesis_resume");
+render();
+if(saved&&saved.state&&saved.state.stage>0){modal(`<h2 style="margin-top:0">Resume where you left off?</h2><p>You saved at stage ${saved.state.stage+1} (${esc(STAGES[saved.state.stage])}) on ${new Date(saved.at).toLocaleString()}.</p><div class="row"><button class="btn" id="mCancel">Start again</button><button class="btn pri" id="mRes">Resume</button></div>`);
+ $("mRes").onclick=()=>{Object.assign(S,saved.state);closeAll();render();toast("Resumed")}}
+window.__genesis=S;
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+{
+ "schema": "sentinuity.arena.campaign/1",
+ "campaign_id": "C-001-ds004-curve-selection-v1",
+ "dataset_id": "DS-004",
+ "hypothesis_note": "Selection, not exits: on 2026-10-15 pump.fun bonding-curve launches, do measurable decision-time characteristics (curve progression, organic volume, holder independence, wallet consistency, executable liquidity, manipulation) beat random entry after reconstructed costs? Exits are held fixed and identical for every strategy so only selection varies.",
+ "curve_venues": [
+  "pumpfun_curve",
+  "pumpfun",
+  "pump_fun",
+  "curve",
+  "bonding_curve",
+  "pump"
+ ],
+ "decision": {
+  "min_trades": 12,
+  "max_age_s": 180
+ },
+ "latency": {
+  "propagation_s": 1.5,
+  "execution_s": 2.0,
+  "exit_check_s": 1.0
+ },
+ "costs": {
+  "notional_sol": 0.5,
+  "curve_fee_bps": 100,
+  "priority_tip_sol": 0.0005,
+  "network_fee_sol": 1e-05,
+  "landing_failure_scale": 0.5
+ },
+ "exit": {
+  "take_profit_pct": 25,
+  "stop_loss_pct": 15,
+  "max_hold_s": 300,
+  "stale_s": 120
+ },
+ "split": {
+  "dev_fraction": 0.6,
+  "embargo_s": 1800
+ },
+ "strategies": [
+  {
+   "id": "S00-random-control",
+   "kind": "random",
+   "p": 0.3,
+   "family": "control",
+   "hypothesis": "Control: random entry among eligible decisions.",
+   "falsification": "Control."
+  },
+  {
+   "id": "S01-sentinuity-proxy-control",
+   "kind": "rule",
+   "family": "control",
+   "hypothesis": "Approximation of the documented Sentinuity admission gates (young token, curve band, positive momentum, impact ceiling). It is a proxy, not the engine.",
+   "falsification": "Control for comparison; not itself tested for edge.",
+   "entry": {
+    "all": [
+     {
+      "feature": "age_s",
+      "op": "<=",
+      "value": 120
+     },
+     {
+      "feature": "curve_progress",
+      "op": ">=",
+      "value": 0.05
+     },
+     {
+      "feature": "curve_progress",
+      "op": "<=",
+      "value": 0.6
+     },
+     {
+      "feature": "momentum",
+      "op": ">",
+      "value": 0
+     },
+     {
+      "feature": "entry_impact_pct",
+      "op": "<=",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "S02-curve-progression",
+   "kind": "rule",
+   "family": "bonding_curve",
+   "hypothesis": "Launches already 25%+ along the curve with positive momentum continue.",
+   "falsification": "Rejected if evaluation-period mean return is not above the random-entry control at BH q < 0.10, or if dev walk-forward folds disagree in sign.",
+   "entry": {
+    "all": [
+     {
+      "feature": "curve_progress",
+      "op": ">=",
+      "value": 0.25
+     },
+     {
+      "feature": "momentum",
+      "op": ">",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "S03-organic-volume",
+   "kind": "rule",
+   "family": "organic_volume",
+   "hypothesis": "Many distinct buyers relative to buys indicates organic demand.",
+   "falsification": "Rejected if evaluation-period mean return is not above the random-entry control at BH q < 0.10, or if dev walk-forward folds disagree in sign.",
+   "entry": {
+    "all": [
+     {
+      "feature": "organic_ratio",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "feature": "n_buyers",
+      "op": ">=",
+      "value": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "S04-holder-independence",
+   "kind": "rule",
+   "family": "holder_independence",
+   "hypothesis": "Low buy concentration in the top three buyers predicts fewer coordinated dumps.",
+   "falsification": "Rejected if evaluation-period mean return is not above the random-entry control at BH q < 0.10, or if dev walk-forward folds disagree in sign.",
+   "entry": {
+    "all": [
+     {
+      "feature": "top3_buy_share",
+      "op": "<=",
+      "value": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "S05-wallet-consistency",
+   "kind": "rule",
+   "family": "wallet_consistency",
+   "hypothesis": "Presence of buyers with a consistent prior realised record (point-in-time) predicts better outcomes.",
+   "falsification": "Rejected if evaluation-period mean return is not above the random-entry control at BH q < 0.10, or if dev walk-forward folds disagree in sign.",
+   "entry": {
+    "all": [
+     {
+      "feature": "smart_wallets_in",
+      "op": ">=",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "S06-executable-liquidity",
+   "kind": "rule",
+   "family": "executable_liquidity",
+   "hypothesis": "Low entry impact (deeper curve) reduces round-trip loss enough to matter.",
+   "falsification": "Rejected if evaluation-period mean return is not above the random-entry control at BH q < 0.10, or if dev walk-forward folds disagree in sign.",
+   "entry": {
+    "all": [
+     {
+      "feature": "entry_impact_pct",
+      "op": "<=",
+      "value": 1.5
+     },
+     {
+      "feature": "curve_progress",
+      "op": ">=",
+      "value": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "S07-manipulation-adjusted",
+   "kind": "rule",
+   "family": "manipulation",
+   "hypothesis": "Avoiding wash-like volume and contested (high failed-trade) launches avoids manipulated tokens.",
+   "falsification": "Rejected if evaluation-period mean return is not above the random-entry control at BH q < 0.10, or if dev walk-forward folds disagree in sign.",
+   "entry": {
+    "all": [
+     {
+      "feature": "wash_share",
+      "op": "<=",
+      "value": 0.1
+     },
+     {
+      "feature": "failed_ratio",
+      "op": "<=",
+      "value": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "S08-combined",
+   "kind": "rule",
+   "family": "combined",
+   "hypothesis": "Organic, independent, unmanipulated, liquid launches together.",
+   "falsification": "Rejected if evaluation-period mean return is not above the random-entry control at BH q < 0.10, or if dev walk-forward folds disagree in sign.",
+   "entry": {
+    "all": [
+     {
+      "feature": "organic_ratio",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "feature": "top3_buy_share",
+      "op": "<=",
+      "value": 0.35
+     },
+     {
+      "feature": "wash_share",
+      "op": "<=",
+      "value": 0.1
+     },
+     {
+      "feature": "entry_impact_pct",
+      "op": "<=",
+      "value": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "S09-proxy-plus-wallet",
+   "kind": "rule",
+   "family": "wallet_observation_experiment",
+   "hypothesis": "Observation-only wallet influence: the Sentinuity proxy control plus at least one consistent wallet, compared against S01 on matched decisions.",
+   "falsification": "Rejected if not better than S01 on the evaluation period.",
+   "entry": {
+    "all": [
+     {
+      "feature": "age_s",
+      "op": "<=",
+      "value": 120
+     },
+     {
+      "feature": "curve_progress",
+      "op": ">=",
+      "value": 0.05
+     },
+     {
+      "feature": "curve_progress",
+      "op": "<=",
+      "value": 0.6
+     },
+     {
+      "feature": "momentum",
+      "op": ">",
+      "value": 0
+     },
+     {
+      "feature": "entry_impact_pct",
+      "op": "<=",
+      "value": 3
+     },
+     {
+      "feature": "smart_wallets_in",
+      "op": ">=",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "S10-creator-history",
+   "kind": "blocked",
+   "requires": "creator_history",
+   "family": "creator_history",
+   "hypothesis": "Creators with prior rugs launch worse tokens.",
+   "falsification": "Blocked until data exists."
+  },
+  {
+   "id": "S11-funding-diversity",
+   "kind": "blocked",
+   "requires": "funding_diversity",
+   "family": "funding_diversity",
+   "hypothesis": "Buyers funded from many independent sources indicate organic demand.",
+   "falsification": "Blocked until data exists."
+  }
+ ],
+ "notes": "Fixed exits isolate selection (prior internal evidence: entry selection and round-trip friction dominated losses more than exit parameters). Parameters pre-registered; not tuned on this data."
+}

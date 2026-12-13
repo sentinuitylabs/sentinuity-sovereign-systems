@@ -1,0 +1,13 @@
+[Unit]
+Description=Sentinuity Living Lattice (read-only research telemetry, 127.0.0.1:8792)
+[Service]
+ExecStart=@BIN@ lattice --port 8792
+Nice=15
+CPUQuota=15%
+MemoryMax=300M
+IOWeight=20
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+Restart=on-failure
+[Install]
+WantedBy=default.target

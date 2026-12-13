@@ -32,6 +32,19 @@ import urllib.request
 from pathlib import Path
 from typing import Optional
 
+
+try:  # SL103 paid-provider policy (default: no paid calls)
+    from services import paid_provider_policy as _ppp
+except ImportError:
+    try:
+        import paid_provider_policy as _ppp
+    except ImportError:
+        _ppp = None
+
+
+def _paid_ok(provider: str, fallback: bool = False) -> bool:
+    return bool(_ppp) and _ppp.allowed(provider, fallback)
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.append(str(BASE_DIR))
@@ -353,8 +366,8 @@ Output JSON: {{"summary": "...", "proposal_adjusted": true/false,
     system = "You are POLARIS — sovereign architect. Defend or adjust your proposal based on critique."
 
     raw = _try_nim(system, user_msg)
-    if not raw:
-        raw = _try_anthropic(system, user_msg)
+    # SL103: the automatic paid fallback here called an undefined _try_anthropic (a NameError at runtime) and would have
+    # been a paid request. Removed: when the free route fails, POLARIS reports unavailable instead of spending.
 
     if not raw:
         return None

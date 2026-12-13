@@ -1,0 +1,1443 @@
+{
+ "schema": "sentinuity.search_registry/1",
+ "version": "0.1.0",
+ "source": {
+  "report": "SL101 Dataset Discovery & Licensing Register, Provider Access Register and Research Seed List v0.1",
+  "research_task": "wf-1c5884ff-90b7-86c9-923a-54e5f7ba5d12",
+  "checked": "2026-12-12",
+  "note": "Third-party facts as reported; every field must be re-verified against the original source revision before ingestion."
+ },
+ "queries": [
+  {
+   "id": "Q-001",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "github",
+   "query": "yellowstone grpc pump.fun create event",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-002",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "x",
+   "query": "yellowstone grpc pump.fun create event",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-003",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "yellowstone grpc pump.fun create event",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-004",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "docs",
+   "query": "yellowstone grpc pump.fun create event",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-005",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "github",
+   "query": "pump.fun CreateEvent idl",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-006",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "x",
+   "query": "pump.fun CreateEvent idl",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-007",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "pump.fun CreateEvent idl",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-008",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "docs",
+   "query": "pump.fun CreateEvent idl",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-009",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "github",
+   "query": "Solana observation pipeline coverage launchpad",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-010",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "x",
+   "query": "Solana observation pipeline coverage launchpad",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-011",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "Solana observation pipeline coverage launchpad",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-012",
+   "topic": "solana_discovery_latency",
+   "scout": "market",
+   "interface": "docs",
+   "query": "Solana observation pipeline coverage launchpad",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-013",
+   "topic": "bonding_curve_progression",
+   "scout": "market",
+   "interface": "github",
+   "query": "bonding curve graduation probability pump.fun",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-014",
+   "topic": "bonding_curve_progression",
+   "scout": "market",
+   "interface": "x",
+   "query": "bonding curve graduation probability pump.fun",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-015",
+   "topic": "bonding_curve_progression",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "bonding curve graduation probability pump.fun",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-016",
+   "topic": "bonding_curve_progression",
+   "scout": "market",
+   "interface": "docs",
+   "query": "bonding curve graduation probability pump.fun",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-017",
+   "topic": "bonding_curve_progression",
+   "scout": "market",
+   "interface": "github",
+   "query": "pumpfun bonding curve virtual reserves",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-018",
+   "topic": "bonding_curve_progression",
+   "scout": "market",
+   "interface": "x",
+   "query": "pumpfun bonding curve virtual reserves",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-019",
+   "topic": "bonding_curve_progression",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "pumpfun bonding curve virtual reserves",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-020",
+   "topic": "bonding_curve_progression",
+   "scout": "market",
+   "interface": "docs",
+   "query": "pumpfun bonding curve virtual reserves",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-021",
+   "topic": "holder_independence_clustering",
+   "scout": "market",
+   "interface": "github",
+   "query": "address clustering heuristics Solana",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-022",
+   "topic": "holder_independence_clustering",
+   "scout": "market",
+   "interface": "x",
+   "query": "address clustering heuristics Solana",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-023",
+   "topic": "holder_independence_clustering",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "address clustering heuristics Solana",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-024",
+   "topic": "holder_independence_clustering",
+   "scout": "market",
+   "interface": "docs",
+   "query": "address clustering heuristics Solana",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-025",
+   "topic": "holder_independence_clustering",
+   "scout": "market",
+   "interface": "github",
+   "query": "bundled wallets pump.fun funding source",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-026",
+   "topic": "holder_independence_clustering",
+   "scout": "market",
+   "interface": "x",
+   "query": "bundled wallets pump.fun funding source",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-027",
+   "topic": "holder_independence_clustering",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "bundled wallets pump.fun funding source",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-028",
+   "topic": "holder_independence_clustering",
+   "scout": "market",
+   "interface": "docs",
+   "query": "bundled wallets pump.fun funding source",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-029",
+   "topic": "wash_trading",
+   "scout": "market",
+   "interface": "github",
+   "query": "wash trading decentralized exchange detection",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-030",
+   "topic": "wash_trading",
+   "scout": "market",
+   "interface": "x",
+   "query": "wash trading decentralized exchange detection",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-031",
+   "topic": "wash_trading",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "wash trading decentralized exchange detection",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-032",
+   "topic": "wash_trading",
+   "scout": "market",
+   "interface": "docs",
+   "query": "wash trading decentralized exchange detection",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-033",
+   "topic": "wash_trading",
+   "scout": "market",
+   "interface": "github",
+   "query": "wash trading detection uniswap",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-034",
+   "topic": "wash_trading",
+   "scout": "market",
+   "interface": "x",
+   "query": "wash trading detection uniswap",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-035",
+   "topic": "wash_trading",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "wash trading detection uniswap",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-036",
+   "topic": "wash_trading",
+   "scout": "market",
+   "interface": "docs",
+   "query": "wash trading detection uniswap",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-037",
+   "topic": "creator_history_rugs",
+   "scout": "market",
+   "interface": "github",
+   "query": "rug pull early prediction Solana memecoin",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-038",
+   "topic": "creator_history_rugs",
+   "scout": "market",
+   "interface": "x",
+   "query": "rug pull early prediction Solana memecoin",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-039",
+   "topic": "creator_history_rugs",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "rug pull early prediction Solana memecoin",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-040",
+   "topic": "creator_history_rugs",
+   "scout": "market",
+   "interface": "docs",
+   "query": "rug pull early prediction Solana memecoin",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-041",
+   "topic": "creator_history_rugs",
+   "scout": "market",
+   "interface": "github",
+   "query": "solana rug detection creator history",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-042",
+   "topic": "creator_history_rugs",
+   "scout": "market",
+   "interface": "x",
+   "query": "solana rug detection creator history",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-043",
+   "topic": "creator_history_rugs",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "solana rug detection creator history",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-044",
+   "topic": "creator_history_rugs",
+   "scout": "market",
+   "interface": "docs",
+   "query": "solana rug detection creator history",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-045",
+   "topic": "execution_realism_mev",
+   "scout": "market",
+   "interface": "github",
+   "query": "Solana sandwich measurement",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-046",
+   "topic": "execution_realism_mev",
+   "scout": "market",
+   "interface": "x",
+   "query": "Solana sandwich measurement",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-047",
+   "topic": "execution_realism_mev",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "Solana sandwich measurement",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-048",
+   "topic": "execution_realism_mev",
+   "scout": "market",
+   "interface": "docs",
+   "query": "Solana sandwich measurement",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-049",
+   "topic": "execution_realism_mev",
+   "scout": "market",
+   "interface": "github",
+   "query": "jupiter quote slippageBps priceImpactPct",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-050",
+   "topic": "execution_realism_mev",
+   "scout": "market",
+   "interface": "x",
+   "query": "jupiter quote slippageBps priceImpactPct",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-051",
+   "topic": "execution_realism_mev",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "jupiter quote slippageBps priceImpactPct",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-052",
+   "topic": "execution_realism_mev",
+   "scout": "market",
+   "interface": "docs",
+   "query": "jupiter quote slippageBps priceImpactPct",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-053",
+   "topic": "wallet_copyability",
+   "scout": "market",
+   "interface": "github",
+   "query": "copy trading latency decay crypto",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-054",
+   "topic": "wallet_copyability",
+   "scout": "market",
+   "interface": "x",
+   "query": "copy trading latency decay crypto",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-055",
+   "topic": "wallet_copyability",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "copy trading latency decay crypto",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-056",
+   "topic": "wallet_copyability",
+   "scout": "market",
+   "interface": "docs",
+   "query": "copy trading latency decay crypto",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-057",
+   "topic": "wallet_copyability",
+   "scout": "market",
+   "interface": "github",
+   "query": "solana copy trade backtest latency",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-058",
+   "topic": "wallet_copyability",
+   "scout": "market",
+   "interface": "x",
+   "query": "solana copy trade backtest latency",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-059",
+   "topic": "wallet_copyability",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "solana copy trade backtest latency",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-060",
+   "topic": "wallet_copyability",
+   "scout": "market",
+   "interface": "docs",
+   "query": "solana copy trade backtest latency",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-061",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "github",
+   "query": "pump.fun dataset parquet",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-062",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "x",
+   "query": "pump.fun dataset parquet",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-063",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "arxiv",
+   "query": "pump.fun dataset parquet",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-064",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "docs",
+   "query": "pump.fun dataset parquet",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-065",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "github",
+   "query": "solana memecoin trades dataset",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-066",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "x",
+   "query": "solana memecoin trades dataset",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-067",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "arxiv",
+   "query": "solana memecoin trades dataset",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-068",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "docs",
+   "query": "solana memecoin trades dataset",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-069",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "github",
+   "query": "polkadot extrinsics dataset",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-070",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "x",
+   "query": "polkadot extrinsics dataset",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-071",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "arxiv",
+   "query": "polkadot extrinsics dataset",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-072",
+   "topic": "historical_datasets",
+   "scout": "datasets",
+   "interface": "docs",
+   "query": "polkadot extrinsics dataset",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-073",
+   "topic": "negative_findings",
+   "scout": "market",
+   "interface": "github",
+   "query": "memecoin strategy fails after costs",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-074",
+   "topic": "negative_findings",
+   "scout": "market",
+   "interface": "x",
+   "query": "memecoin strategy fails after costs",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-075",
+   "topic": "negative_findings",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "memecoin strategy fails after costs",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-076",
+   "topic": "negative_findings",
+   "scout": "market",
+   "interface": "docs",
+   "query": "memecoin strategy fails after costs",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-077",
+   "topic": "negative_findings",
+   "scout": "market",
+   "interface": "github",
+   "query": "backtest overfitting crypto negative result",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-078",
+   "topic": "negative_findings",
+   "scout": "market",
+   "interface": "x",
+   "query": "backtest overfitting crypto negative result",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-079",
+   "topic": "negative_findings",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "backtest overfitting crypto negative result",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-080",
+   "topic": "negative_findings",
+   "scout": "market",
+   "interface": "docs",
+   "query": "backtest overfitting crypto negative result",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-081",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "github",
+   "query": "deflated sharpe ratio python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-082",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "x",
+   "query": "deflated sharpe ratio python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-083",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "deflated sharpe ratio python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-084",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "docs",
+   "query": "deflated sharpe ratio python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-085",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "github",
+   "query": "probability of backtest overfitting cscv",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-086",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "x",
+   "query": "probability of backtest overfitting cscv",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-087",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "probability of backtest overfitting cscv",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-088",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "docs",
+   "query": "probability of backtest overfitting cscv",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-089",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "github",
+   "query": "purged cross validation embargo",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-090",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "x",
+   "query": "purged cross validation embargo",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-091",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "purged cross validation embargo",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-092",
+   "topic": "walk_forward_multiple_testing",
+   "scout": "market",
+   "interface": "docs",
+   "query": "purged cross validation embargo",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-093",
+   "topic": "amm_microstructure",
+   "scout": "market",
+   "interface": "github",
+   "query": "constant function market maker price impact",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-094",
+   "topic": "amm_microstructure",
+   "scout": "market",
+   "interface": "x",
+   "query": "constant function market maker price impact",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-095",
+   "topic": "amm_microstructure",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "constant function market maker price impact",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-096",
+   "topic": "amm_microstructure",
+   "scout": "market",
+   "interface": "docs",
+   "query": "constant function market maker price impact",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-097",
+   "topic": "substrate_intelligence",
+   "scout": "datasets",
+   "interface": "github",
+   "query": "squid-sdk substrate processor",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-098",
+   "topic": "substrate_intelligence",
+   "scout": "datasets",
+   "interface": "x",
+   "query": "squid-sdk substrate processor",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-099",
+   "topic": "substrate_intelligence",
+   "scout": "datasets",
+   "interface": "arxiv",
+   "query": "squid-sdk substrate processor",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-100",
+   "topic": "substrate_intelligence",
+   "scout": "datasets",
+   "interface": "docs",
+   "query": "squid-sdk substrate processor",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-101",
+   "topic": "substrate_intelligence",
+   "scout": "datasets",
+   "interface": "github",
+   "query": "subscan api extrinsics events",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-102",
+   "topic": "substrate_intelligence",
+   "scout": "datasets",
+   "interface": "x",
+   "query": "subscan api extrinsics events",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-103",
+   "topic": "substrate_intelligence",
+   "scout": "datasets",
+   "interface": "arxiv",
+   "query": "subscan api extrinsics events",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-104",
+   "topic": "substrate_intelligence",
+   "scout": "datasets",
+   "interface": "docs",
+   "query": "subscan api extrinsics events",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-105",
+   "topic": "equities_event_studies",
+   "scout": "market",
+   "interface": "github",
+   "query": "ASX event study abnormal returns methodology",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-106",
+   "topic": "equities_event_studies",
+   "scout": "market",
+   "interface": "x",
+   "query": "ASX event study abnormal returns methodology",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-107",
+   "topic": "equities_event_studies",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "ASX event study abnormal returns methodology",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-108",
+   "topic": "equities_event_studies",
+   "scout": "market",
+   "interface": "docs",
+   "query": "ASX event study abnormal returns methodology",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-109",
+   "topic": "market_regimes",
+   "scout": "market",
+   "interface": "github",
+   "query": "hmm regime detection python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-110",
+   "topic": "market_regimes",
+   "scout": "market",
+   "interface": "x",
+   "query": "hmm regime detection python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-111",
+   "topic": "market_regimes",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "hmm regime detection python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-112",
+   "topic": "market_regimes",
+   "scout": "market",
+   "interface": "docs",
+   "query": "hmm regime detection python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-113",
+   "topic": "market_regimes",
+   "scout": "market",
+   "interface": "github",
+   "query": "regime detection crypto markets",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-114",
+   "topic": "market_regimes",
+   "scout": "market",
+   "interface": "x",
+   "query": "regime detection crypto markets",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-115",
+   "topic": "market_regimes",
+   "scout": "market",
+   "interface": "arxiv",
+   "query": "regime detection crypto markets",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-116",
+   "topic": "market_regimes",
+   "scout": "market",
+   "interface": "docs",
+   "query": "regime detection crypto markets",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-117",
+   "topic": "provider_resilience",
+   "scout": "reliability",
+   "interface": "github",
+   "query": "token bucket rate limiter asyncio",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-118",
+   "topic": "provider_resilience",
+   "scout": "reliability",
+   "interface": "x",
+   "query": "token bucket rate limiter asyncio",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-119",
+   "topic": "provider_resilience",
+   "scout": "reliability",
+   "interface": "arxiv",
+   "query": "token bucket rate limiter asyncio",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-120",
+   "topic": "provider_resilience",
+   "scout": "reliability",
+   "interface": "docs",
+   "query": "token bucket rate limiter asyncio",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-121",
+   "topic": "provider_resilience",
+   "scout": "reliability",
+   "interface": "github",
+   "query": "Retry-After header 429 handling",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-122",
+   "topic": "provider_resilience",
+   "scout": "reliability",
+   "interface": "x",
+   "query": "Retry-After header 429 handling",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-123",
+   "topic": "provider_resilience",
+   "scout": "reliability",
+   "interface": "arxiv",
+   "query": "Retry-After header 429 handling",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-124",
+   "topic": "provider_resilience",
+   "scout": "reliability",
+   "interface": "docs",
+   "query": "Retry-After header 429 handling",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-125",
+   "topic": "sqlite_wal_contention",
+   "scout": "reliability",
+   "interface": "github",
+   "query": "sqlite wal checkpoint starvation",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-126",
+   "topic": "sqlite_wal_contention",
+   "scout": "reliability",
+   "interface": "x",
+   "query": "sqlite wal checkpoint starvation",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-127",
+   "topic": "sqlite_wal_contention",
+   "scout": "reliability",
+   "interface": "arxiv",
+   "query": "sqlite wal checkpoint starvation",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-128",
+   "topic": "sqlite_wal_contention",
+   "scout": "reliability",
+   "interface": "docs",
+   "query": "sqlite wal checkpoint starvation",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-129",
+   "topic": "sqlite_wal_contention",
+   "scout": "reliability",
+   "interface": "github",
+   "query": "sqlite single writer pattern",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-130",
+   "topic": "sqlite_wal_contention",
+   "scout": "reliability",
+   "interface": "x",
+   "query": "sqlite single writer pattern",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-131",
+   "topic": "sqlite_wal_contention",
+   "scout": "reliability",
+   "interface": "arxiv",
+   "query": "sqlite single writer pattern",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-132",
+   "topic": "sqlite_wal_contention",
+   "scout": "reliability",
+   "interface": "docs",
+   "query": "sqlite single writer pattern",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-133",
+   "topic": "resource_isolation",
+   "scout": "reliability",
+   "interface": "github",
+   "query": "systemd slice memorymax python worker",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-134",
+   "topic": "resource_isolation",
+   "scout": "reliability",
+   "interface": "x",
+   "query": "systemd slice memorymax python worker",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-135",
+   "topic": "resource_isolation",
+   "scout": "reliability",
+   "interface": "arxiv",
+   "query": "systemd slice memorymax python worker",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-136",
+   "topic": "resource_isolation",
+   "scout": "reliability",
+   "interface": "docs",
+   "query": "systemd slice memorymax python worker",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-137",
+   "topic": "resource_isolation",
+   "scout": "reliability",
+   "interface": "github",
+   "query": "cgroup v2 io.max",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-138",
+   "topic": "resource_isolation",
+   "scout": "reliability",
+   "interface": "x",
+   "query": "cgroup v2 io.max",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-139",
+   "topic": "resource_isolation",
+   "scout": "reliability",
+   "interface": "arxiv",
+   "query": "cgroup v2 io.max",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-140",
+   "topic": "resource_isolation",
+   "scout": "reliability",
+   "interface": "docs",
+   "query": "cgroup v2 io.max",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-141",
+   "topic": "ai_agent_security",
+   "scout": "reliability",
+   "interface": "github",
+   "query": "indirect prompt injection tool use agents",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-142",
+   "topic": "ai_agent_security",
+   "scout": "reliability",
+   "interface": "x",
+   "query": "indirect prompt injection tool use agents",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-143",
+   "topic": "ai_agent_security",
+   "scout": "reliability",
+   "interface": "arxiv",
+   "query": "indirect prompt injection tool use agents",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-144",
+   "topic": "ai_agent_security",
+   "scout": "reliability",
+   "interface": "docs",
+   "query": "indirect prompt injection tool use agents",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-145",
+   "topic": "ai_agent_security",
+   "scout": "reliability",
+   "interface": "github",
+   "query": "agent tool permission allowlist",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-146",
+   "topic": "ai_agent_security",
+   "scout": "reliability",
+   "interface": "x",
+   "query": "agent tool permission allowlist",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-147",
+   "topic": "ai_agent_security",
+   "scout": "reliability",
+   "interface": "arxiv",
+   "query": "agent tool permission allowlist",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-148",
+   "topic": "ai_agent_security",
+   "scout": "reliability",
+   "interface": "docs",
+   "query": "agent tool permission allowlist",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-149",
+   "topic": "architecture_improvements",
+   "scout": "architecture",
+   "interface": "github",
+   "query": "event sourcing research pipeline python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-150",
+   "topic": "architecture_improvements",
+   "scout": "architecture",
+   "interface": "x",
+   "query": "event sourcing research pipeline python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-151",
+   "topic": "architecture_improvements",
+   "scout": "architecture",
+   "interface": "arxiv",
+   "query": "event sourcing research pipeline python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-152",
+   "topic": "architecture_improvements",
+   "scout": "architecture",
+   "interface": "docs",
+   "query": "event sourcing research pipeline python",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-153",
+   "topic": "architecture_improvements",
+   "scout": "architecture",
+   "interface": "github",
+   "query": "duckdb parquet partitioned research",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-154",
+   "topic": "architecture_improvements",
+   "scout": "architecture",
+   "interface": "x",
+   "query": "duckdb parquet partitioned research",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-155",
+   "topic": "architecture_improvements",
+   "scout": "architecture",
+   "interface": "arxiv",
+   "query": "duckdb parquet partitioned research",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-156",
+   "topic": "architecture_improvements",
+   "scout": "architecture",
+   "interface": "docs",
+   "query": "duckdb parquet partitioned research",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-157",
+   "topic": "own_codebase_weaknesses",
+   "scout": "codebase",
+   "interface": "codebase",
+   "query": "stale basis paper entry quote",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-158",
+   "topic": "own_codebase_weaknesses",
+   "scout": "codebase",
+   "interface": "codebase",
+   "query": "first executable quote latency",
+   "priority": 1.0,
+   "status": "registered"
+  },
+  {
+   "id": "Q-159",
+   "topic": "own_codebase_weaknesses",
+   "scout": "codebase",
+   "interface": "codebase",
+   "query": "health check reports healthy while stale",
+   "priority": 1.0,
+   "status": "registered"
+  }
+ ]
+}

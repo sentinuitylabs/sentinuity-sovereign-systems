@@ -1,0 +1,25 @@
+{
+ "dataset_id": "DS-004",
+ "licence_id": "CC-BY-4.0",
+ "note": "Column names from the dataset card as summarised in research report v0.1 (UNVERIFIED). Candidates are tried in order; a missing required field fails ingestion closed and lists the columns actually present.",
+ "pit_class": "DERIVED_FROM_EVENT_TIME",
+ "fields": {
+  "event_time":   {"required": true,  "candidates": ["block_time", "blockTime", "timestamp"]},
+  "slot":         {"required": false, "candidates": ["slot"]},
+  "tx_index":     {"required": false, "candidates": ["idx", "tx_index", "index"]},
+  "venue":        {"required": true,  "candidates": ["venue", "program", "dex"]},
+  "failed":       {"required": true,  "candidates": ["failed", "is_failed", "err_flag"]},
+  "mint":         {"required": true,  "candidates": ["mint", "token_mint", "base_mint"]},
+  "pool":         {"required": false, "candidates": ["pool", "pool_address"]},
+  "wallet":       {"required": true,  "candidates": ["wallet", "signer", "trader", "user"]},
+  "side":         {"required": true,  "candidates": ["side", "is_buy", "direction"]},
+  "sol_lamports": {"required": true,  "candidates": ["sol_lamports", "sol_amount_lamports", "quote_amount"]},
+  "token_amount": {"required": true,  "candidates": ["token_amount", "base_amount", "token_amount_raw"]},
+  "v_sol_reserves":   {"required": false, "candidates": ["virtual_sol_reserves", "post_virtual_sol_reserves", "sol_reserves", "quote_reserves", "reserves_sol"]},
+  "v_token_reserves": {"required": false, "candidates": ["virtual_token_reserves", "post_virtual_token_reserves", "token_reserves", "base_reserves", "reserves_token"]},
+  "fee_lamports": {"required": false, "candidates": ["fee_lamports", "fee"]},
+  "tip_lamports": {"required": false, "candidates": ["tip_lamports", "jito_tip_lamports", "tip"]},
+  "compute_units":{"required": false, "candidates": ["compute_units", "cu"]},
+  "error":        {"required": false, "candidates": ["error", "err"]}
+ }
+}

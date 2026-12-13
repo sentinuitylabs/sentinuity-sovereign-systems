@@ -1,0 +1,703 @@
+{
+ "schema": "sentinuity.dataset_register/1",
+ "version": "0.1.0",
+ "source": {
+  "report": "SL101 Dataset Discovery & Licensing Register, Provider Access Register and Research Seed List v0.1",
+  "research_task": "wf-1c5884ff-90b7-86c9-923a-54e5f7ba5d12",
+  "checked": "2026-12-12",
+  "note": "Third-party facts as reported; every field must be re-verified against the original source revision before ingestion."
+ },
+ "workflows": [
+  "discovery",
+  "download",
+  "internal_research",
+  "experiment_campaign",
+  "business_use",
+  "derived_private",
+  "publish_aggregates",
+  "redistribute_raw"
+ ],
+ "datasets": [
+  {
+   "id": "DS-001",
+   "name": "PumpFun Launch-to-Graduation Corpus (Jun-Jul 2026)",
+   "source": "huggingface",
+   "repo_id": "Slinky21/Pumpfun_Memecoin_Corpus",
+   "mirrors_rejected": [
+    "jocry/Pumpfun_Memecoin_Corpus"
+   ],
+   "publisher": "Slink Dev (slink21taken), HF user Slinky21",
+   "licence": {
+    "stated": "MIT (card metadata)",
+    "spdx": "MIT",
+    "conflict": "downstream card ProjectSpaice/pumpfun-sniper-model cites CC BY 4.0",
+    "licence_file_reviewed": false
+   },
+   "coverage": {
+    "start": "2026-06-05",
+    "end": "2026-07-14"
+   },
+   "size": {
+    "bytes_est": 6700000000.0,
+    "rows": 63734936
+   },
+   "formats": [
+    "parquet"
+   ],
+   "point_in_time": "partial",
+   "known_biases": [
+    "single 39-day window",
+    "graduation rows reconstructed: pool_address in {synthetic_graduation_queue, backfilled_from_pumpswap_trade}",
+    "migrated_at in +01:00 timezone",
+    "collector coverage unknown"
+   ],
+   "loading_script_required": false,
+   "data_class": "historical_transaction_records",
+   "permissions": {
+    "discovery": "allowed",
+    "download": "hold",
+    "internal_research": "hold",
+    "experiment_campaign": "hold",
+    "business_use": "hold",
+    "derived_private": "hold",
+    "publish_aggregates": "hold",
+    "redistribute_raw": "denied"
+   },
+   "hold_reason": "Licence conflict (MIT metadata vs CC BY 4.0 downstream citation) unresolved; owner directive: hold.",
+   "suitability": "suitable-with-limits",
+   "priority": "hold"
+  },
+  {
+   "id": "DS-002",
+   "name": "Trenches pump.fun Forward Capture 2026-08",
+   "source": "huggingface",
+   "repo_id": "Tr4m0ryp/trenches-pumpfun-forward-2026-08",
+   "mirrors_rejected": [
+    "hussxamg04/trenches-pumpfun-forward-2026-08"
+   ],
+   "publisher": "Moussa Ouallaf (HF Tr4m0ryp); licence names 'Copyright Keygraph, Inc.' (relationship UNVERIFIED)",
+   "licence": {
+    "stated": "PolyForm Noncommercial 1.0.0",
+    "spdx": "PolyForm-Noncommercial-1.0.0",
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "coverage": {
+    "start": "2026-08-06T22:40:47Z",
+    "end": "2026-08-13T01:07:50Z",
+    "observed_hours": 75.27,
+    "gaps": [
+     "2026-08-10T00:37:48Z..2026-08-12T21:43:12Z (69.09 h, not random w.r.t. time of day)",
+     "second gap 2.09 h"
+    ]
+   },
+   "size": {
+    "bytes_est": "UNVERIFIED",
+    "rows": 730850
+   },
+   "formats": [
+    "parquet",
+    "jsonl.gz",
+    "csv"
+   ],
+   "point_in_time": "yes",
+   "known_biases": [
+    "one week",
+    "69 h gap",
+    "vendor analytics fields (vendor unnamed; vendor terms may bind)",
+    "raw vendor payload withheld"
+   ],
+   "loading_script_required": false,
+   "data_class": "observational_point_in_time",
+   "permissions": {
+    "discovery": "allowed",
+    "download": "hold",
+    "internal_research": "hold",
+    "experiment_campaign": "hold",
+    "business_use": "denied",
+    "derived_private": "hold",
+    "publish_aggregates": "hold",
+    "redistribute_raw": "denied"
+   },
+   "hold_reason": "Non-commercial licence: Sentinuity Labs' intended use must be assessed separately before any use (owner directive). Paper-only does not by itself make use non-commercial.",
+   "suitability": "suitable-with-limits",
+   "priority": "after_noncommercial_assessment"
+  },
+  {
+   "id": "DS-003",
+   "name": "pump.fun launches (Yellowstone gRPC recorder)",
+   "source": "huggingface",
+   "repo_id": "loopholetape/pumpfun-launches",
+   "publisher": "loopholetape",
+   "licence": {
+    "stated": "CC-BY-4.0 (card metadata)",
+    "spdx": "CC-BY-4.0",
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "coverage": {
+    "start": "2026-08-31T04:03:25Z",
+    "end": "2026-09-24T23:59:56Z (card has grown since)"
+   },
+   "size": {
+    "bytes_est": "UNVERIFIED (1-3 GB est.)",
+    "rows": "launches 1.68M; features 5.08M; graduation_pools 44.2k; launches_legacy 859k (viewer)"
+   },
+   "formats": [
+    "parquet"
+   ],
+   "point_in_time": "partial",
+   "known_biases": [
+    "project-defined rug label (re-derive)",
+    "capture gaps",
+    "labels ex-post"
+   ],
+   "loading_script_required": false,
+   "data_class": "historical_transaction_records",
+   "attribution": "loopholetape, pump.fun launches dataset (Hugging Face), CC BY 4.0",
+   "permissions": {
+    "discovery": "allowed",
+    "download": "allowed",
+    "internal_research": "allowed_with_attribution",
+    "experiment_campaign": "allowed_with_attribution",
+    "business_use": "allowed_with_attribution",
+    "derived_private": "allowed_with_attribution",
+    "publish_aggregates": "allowed_with_attribution",
+    "redistribute_raw": "denied"
+   },
+   "suitability": "suitable-with-limits",
+   "priority": "first"
+  },
+  {
+   "id": "DS-004",
+   "name": "pump.fun trades sample (one UTC day, 2026-10-15)",
+   "source": "huggingface",
+   "repo_id": "pumpdatafun/pump-fun-trades-sample",
+   "publisher": "pumpdatafun (appears to be a commercial data seller; UNVERIFIED)",
+   "licence": {
+    "stated": "CC-BY-4.0 (card metadata)",
+    "spdx": "CC-BY-4.0",
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "coverage": {
+    "start": "2026-10-15T00:00:00Z",
+    "end": "2026-10-15T23:59:59Z"
+   },
+   "size": {
+    "bytes_est": 1210000000.0,
+    "rows": "landed 21,684,219 (curve 4,556,524; PumpSwap 17,127,695); failed 19,398,207; 3 shards"
+   },
+   "formats": [
+    "parquet"
+   ],
+   "point_in_time": "yes (block time per trade; observation latency not recorded)",
+   "known_biases": [
+    "one day only",
+    "free sample of a paid product",
+    "left-censored: tokens launched before 00:00 UTC"
+   ],
+   "loading_script_required": false,
+   "data_class": "historical_transaction_records",
+   "attribution": "pumpdatafun, pump-fun-trades-sample (Hugging Face), CC BY 4.0",
+   "permissions": {
+    "discovery": "allowed",
+    "download": "allowed",
+    "internal_research": "allowed_with_attribution",
+    "experiment_campaign": "allowed_with_attribution",
+    "business_use": "allowed_with_attribution",
+    "derived_private": "allowed_with_attribution",
+    "publish_aggregates": "allowed_with_attribution",
+    "redistribute_raw": "denied"
+   },
+   "suitability": "suitable-with-limits",
+   "priority": "first"
+  },
+  {
+   "id": "DS-005",
+   "name": "red-pump-2026 launch records",
+   "source": "huggingface",
+   "repo_id": "AratiKamat/red-pump-2026",
+   "publisher": "A. U. Kamat (arXiv 2607.02823)",
+   "licence": {
+    "stated": "CC-BY-4.0",
+    "spdx": "CC-BY-4.0",
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "coverage": {
+    "start": "2026-05-08T17:14Z",
+    "end": "2026-06-10T18:11Z"
+   },
+   "size": {
+    "bytes_est": "UNVERIFIED (<1 GB)",
+    "rows": 860213
+   },
+   "formats": [
+    "json"
+   ],
+   "point_in_time": "seenAt only; labels collector-generated",
+   "known_biases": [
+    "labels from 60 s polling of a top-50 newest feed: measurement artefacts (arXiv 2607.02823)"
+   ],
+   "loading_script_required": false,
+   "data_class": "observational_collector_labels",
+   "attribution": "A. U. Kamat, red-pump-2026 (Hugging Face), CC BY 4.0",
+   "permissions": {
+    "discovery": "allowed",
+    "download": "allowed",
+    "internal_research": "allowed_with_attribution",
+    "experiment_campaign": "denied",
+    "business_use": "allowed_with_attribution",
+    "derived_private": "allowed_with_attribution",
+    "publish_aggregates": "allowed_with_attribution",
+    "redistribute_raw": "denied"
+   },
+   "use_restriction": "Collector/measurement-bias study only; its outcome labels may not be used as ground truth in strategy campaigns (project decision).",
+   "suitability": "suitable-with-limits",
+   "priority": "bias_study"
+  },
+  {
+   "id": "DS-006",
+   "name": "Launch Tape free sample",
+   "source": "huggingface",
+   "repo_id": "launchtape/solana-launch-tape",
+   "licence": {
+    "stated": "custom launch-tape-data-licence (unread)",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unknown",
+   "reasons": "custom licence unread",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-007",
+   "name": "pump-fun-sentiment-100k",
+   "source": "huggingface",
+   "repo_id": "Pumpdotstudio/pump-fun-sentiment-100k",
+   "licence": {
+    "stated": "UNVERIFIED",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unsuitable",
+   "reasons": "agent-generated text; synthetic labels; prompt-injection surface",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-008",
+   "name": "MELT / MemeTrans (arXiv 2602.13480)",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "UNVERIFIED",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unknown",
+   "reasons": "release licence not checked",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-009",
+   "name": "SolRPDS (arXiv 2504.07132)",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "UNVERIFIED",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unknown",
+   "reasons": "licence not checked",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-010",
+   "name": "Catching the Rug data (arXiv 2608.20271)",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "UNVERIFIED",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unknown",
+   "reasons": "availability unconfirmed; broad label",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-011",
+   "name": "Meme Coin Factories data (arXiv 2609.10246)",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "UNVERIFIED",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unknown",
+   "reasons": "methods reference",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-012",
+   "name": "Team-following data (arXiv 2611.11436)",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "not public (on request)",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unsuitable",
+   "reasons": "not open; negative-findings reference only",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-020",
+   "name": "Bitquery Data Store",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "commercial (unread)",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unknown",
+   "reasons": "paid; terms unread",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-021",
+   "name": "Bitquery APIs / datashares",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "commercial; Personal plan = personal use",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "suitable-with-limits",
+   "reasons": "historical sold separately",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-022",
+   "name": "Helius archival / getTransactionsForAddress",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "ToS unread",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "suitable-with-limits",
+   "reasons": "own point-in-time capture route; check existing entitlement first",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-023",
+   "name": "Birdeye historical / wallet endpoints",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "ToS unread",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "suitable-with-limits",
+   "reasons": "check existing entitlement first",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-024",
+   "name": "Databento US Equities",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "user agreement: internal business purposes only",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "suitable-with-limits",
+   "reasons": "aggregates only unless Plus/Unlimited",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-025",
+   "name": "Databento ASX",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "n/a",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unsuitable",
+   "reasons": "no ASX price dataset",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-026",
+   "name": "EODHD (incl. ASX)",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "personal plan bans redistribution and published charts",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "suitable-with-limits",
+   "reasons": "private ASX research only",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-027",
+   "name": "Tiingo EOD",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "internal and personal use only",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "suitable-with-limits",
+   "reasons": "US private",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-028",
+   "name": "Stooq bulk",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "personal use only; no redistribution",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "suitable-with-limits",
+   "reasons": "private only",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  },
+  {
+   "id": "DS-029",
+   "name": "Alpha Vantage / Yahoo / EODData",
+   "source": "provider_or_paper",
+   "repo_id": null,
+   "licence": {
+    "stated": "personal/non-commercial; Yahoo restricts automated collection",
+    "spdx": null,
+    "conflict": null,
+    "licence_file_reviewed": false
+   },
+   "permissions": {
+    "discovery": "allowed",
+    "download": "unknown",
+    "internal_research": "unknown",
+    "experiment_campaign": "unknown",
+    "business_use": "unknown",
+    "derived_private": "unknown",
+    "publish_aggregates": "unknown",
+    "redistribute_raw": "unknown"
+   },
+   "suitability": "unsuitable",
+   "reasons": "poor basis for published work",
+   "priority": "later",
+   "data_class": "UNVERIFIED"
+  }
+ ]
+}

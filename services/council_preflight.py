@@ -12,6 +12,18 @@ from __future__ import annotations
 
 import json
 import os
+
+try:  # SL103 paid-provider policy (default: no paid calls)
+    from services import paid_provider_policy as _ppp
+except ImportError:
+    try:
+        import paid_provider_policy as _ppp
+    except ImportError:
+        _ppp = None
+
+
+def _paid_ok(provider: str, fallback: bool = False) -> bool:
+    return bool(_ppp) and _ppp.allowed(provider, fallback)
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -90,6 +102,8 @@ def _status_from(code: int, body: str) -> tuple[str, str]:
 def check_openai(name: str, model: str) -> tuple[str, str, str]:
     if not OPENAI_KEY:
         return name, "MISSING_KEY", model
+    if not _paid_ok("openai"):
+        return name, "PAID_NOT_ENABLED", model
     code, body = _post_json(
         "https://api.openai.com/v1/chat/completions",
         {"Authorization": f"Bearer {OPENAI_KEY}", "Content-Type": "application/json"},
@@ -119,6 +133,8 @@ def check_nim(name: str, model: str) -> tuple[str, str, str]:
 def check_anthropic() -> tuple[str, str, str]:
     if not ANTHROPIC_KEY:
         return "IVARIS fallback", "MISSING_KEY", ANTHROPIC_MODEL
+    if not _paid_ok("anthropic", fallback=True):
+        return "IVARIS fallback", "PAID_FALLBACK_DISABLED", ANTHROPIC_MODEL
     code, body = _post_json(
         "https://api.anthropic.com/v1/messages",
         {"x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"},
@@ -131,6 +147,8 @@ def check_anthropic() -> tuple[str, str, str]:
 def check_xai() -> tuple[str, str, str]:
     if not XAI_KEY:
         return "RHIZA/GROK", "MISSING_KEY", XAI_MODEL
+    if not _paid_ok("xai"):
+        return "RHIZA/GROK", "PAID_NOT_ENABLED", XAI_MODEL
     code, body = _post_json(
         "https://api.x.ai/v1/chat/completions",
         {"Authorization": f"Bearer {XAI_KEY}", "Content-Type": "application/json"},

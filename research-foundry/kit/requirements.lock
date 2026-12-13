@@ -1,0 +1,5 @@
+# Reviewed parser dependency for sandboxed ingestion and the arena. Installed with: pip install --require-hashes -r requirements.lock
+pyarrow==26.0.1 \
+    --hash=sha256:c718bf97a92a6dea97fd1062c3b9f9e2e83cb9cc926e752289fa4ffff41738f9 \
+    --hash=sha256:f71221bbc7707e3fad920d0478db9350791d4714ec445299ee0d56559fbc156c \
+    --hash=sha256:7ae48ab53610b85e004b03bccff593fbdf22186d0ab48ed42c90797915dac814

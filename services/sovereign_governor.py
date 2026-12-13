@@ -76,6 +76,19 @@ would raise TypeError in Python 3 (safe) but "0.8" >= "0.75" passes silently
 
 
 import asyncio
+
+try:  # SL103 paid-provider policy (default: no paid calls)
+    from services import paid_provider_policy as _ppp
+except ImportError:
+    try:
+        import paid_provider_policy as _ppp
+    except ImportError:
+        _ppp = None
+
+
+def _paid_ok(provider: str, fallback: bool = False) -> bool:
+    return bool(_ppp) and _ppp.allowed(provider, fallback)
+
 import json
 import logging
 import os
@@ -1309,7 +1322,7 @@ def apply_proposal_to_config(proposal: dict) -> bool:
 
 def _call_grok_synthesis(speaker: str, thinking_state: str, result: dict):
     """xAI Grok — one Mycelial sentence per debate turn. Fail-open."""
-    if not XAI_API_KEY:
+    if not XAI_API_KEY or not _paid_ok("xai"):
         return None
     verdict = str(result.get("verdict") or result.get("summary") or "")[:200]
     hints = {
@@ -1893,7 +1906,7 @@ def _call_anthropic_direct(
 ) -> Optional[str]:
     """IVARIS via Anthropic Messages API. Returns None on any failure so caller can fallback."""
     _ant_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-    if not _ant_key:
+    if not _ant_key or not _paid_ok("anthropic"):
         return None
     try:
         import json as _j, urllib.request as _ur
@@ -2384,6 +2397,8 @@ adjusted_action AND code_block MUST be complete Python. No prose. Output JSON on
         except ImportError:
             pass  # fall through to legacy direct call below
 
+        if not _paid_ok("openai", fallback=True):   # SL103: the legacy direct OpenAI call is an automatic paid fallback
+            raise RuntimeError("paid provider fallback disabled by policy (SENTINUITY_COUNCIL_PAID_FALLBACK)")
         resp = requests.post(
             "https://api.openai.com/v1/chat/completions",
             headers={
@@ -2672,7 +2687,7 @@ def _rhiza_narrative_turn(proposal: dict, oracle_result: dict, current_state: di
     action = str(proposal.get("suggested_action") or "")[:900]
     oracle_snips = oracle_result.get("evidence_snippets") or []
     source = current_state.get("source_file") or "not-source-grounded"
-    if not XAI_API_KEY:
+    if not XAI_API_KEY or not _paid_ok("xai"):
         return {
             "summary": f"RHIZA unavailable: XAI_API_KEY missing. Source={source}. Debate continues without narrative synthesis.",
             "confidence": 0.0,

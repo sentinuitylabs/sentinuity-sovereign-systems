@@ -19,6 +19,19 @@ import re
 from pathlib import Path
 from typing import Optional
 
+
+try:  # SL103 paid-provider policy (default: no paid calls)
+    from services import paid_provider_policy as _ppp
+except ImportError:
+    try:
+        import paid_provider_policy as _ppp
+    except ImportError:
+        _ppp = None
+
+
+def _paid_ok(provider: str, fallback: bool = False) -> bool:
+    return bool(_ppp) and _ppp.allowed(provider, fallback)
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 try:
     from dotenv import load_dotenv
@@ -75,7 +88,7 @@ def available_providers() -> list[str]:
     _reload_env()
     out=[]
     if os.getenv("NVIDIA_NIM_API_KEY", "").strip(): out.append("nim")
-    if os.getenv("OPENAI_API_KEY", "").strip(): out.append("openai")
+    if os.getenv("OPENAI_API_KEY", "").strip() and _paid_ok("openai"): out.append("openai")
     return out
 
 def _http_error(resp) -> str:
@@ -166,7 +179,12 @@ def polaris_complete(system_prompt: str, user_message: str, *, task_type: str="r
     logger.info("POLARIS_PROVIDER_ROUTE task_type=%s order=%s openai=%s nim=%s",
                 task_type, ",".join(order), bool(openai_key), bool(nim_key))
 
+    tried_free = False
     for provider in order:
+        if provider == "openai" and openai_key and not _paid_ok("openai", fallback=tried_free):
+            errors.append("openai=PAID_PROVIDER_NOT_ENABLED"); logger.info("POLARIS_PROVIDER_SKIP provider=openai reason=paid provider not enabled by owner")
+            continue
+        if provider == "nim" and nim_key: tried_free = True
         if provider == "openai" and openai_key:
             text,err=_post_chat("https://api.openai.com/v1/chat/completions",openai_key,openai_model,
                                 system_prompt,user_message,max_tokens,temperature,"openai")

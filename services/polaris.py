@@ -8,6 +8,19 @@ except Exception:
 # /SENTINUITY_BIRDEYE_QUOTA_GUARD_V2
 import io, json, sys, time, logging, os, sqlite3
 
+try:  # SL103 paid-provider policy (default: no paid calls)
+    from services import paid_provider_policy as _ppp
+except ImportError:
+    try:
+        import paid_provider_policy as _ppp
+    except ImportError:
+        _ppp = None
+
+
+def _paid_ok(provider: str, fallback: bool = False) -> bool:
+    return bool(_ppp) and _ppp.allowed(provider, fallback)
+
+
 # WIRING_FIX_20260723: sqlite3 (except-clause at morning-brief dup check),
 # module logger, and _nim_assignment (NUGGET NIM health path, including its
 # own except handler) were all referenced but never defined here — each one
@@ -29,7 +42,7 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 BRAVE_KEY      = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
 NIM_API_KEY    = os.getenv("NVIDIA_NIM_API_KEY", "").strip()
 # NUGGET routes through NIM/Kimi — no Gemini dependency
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_POLARIS_TOKEN", "").strip()  # POLARIS bot — briefs to Pop+Mum
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_POLARIS_TOKEN", "").strip()  # POLARIS bot — configured notifications
 TELEGRAM_OWNER_ID  = os.getenv("TELEGRAM_OWNER_ID", "").strip()
 OPENAI_MODEL   = "gpt-5.4-mini"   # signed build-lead fallback; router/NIM still handles cheap routine work
 
@@ -746,7 +759,7 @@ class Polaris:
                   stalemate: bool = False, confidence_gap: float = 0.0) -> Optional[str]:
         """Ask GPT to generate narrative proposal text grounded in evidence.
         Routes via services.model_router — nano by default, mini on escalation."""
-        if not OPENAI_API_KEY:
+        if not OPENAI_API_KEY or not _paid_ok("openai"):
             return None
         # Route via centralised LLM client (ensures budget/signoff/critical tier).
         try:
@@ -1321,7 +1334,7 @@ class Polaris:
             logging.info("POLARIS: Brave search returned %d results", len(search_results))
 
         # ── GPT: SYNTHESIZE A NARRATIVE PROPOSAL ─────────────────────────────
-        if not OPENAI_API_KEY:
+        if not OPENAI_API_KEY or not _paid_ok("openai"):
             # Fallback to simple proposal if no GPT
             self.add_proposal(
                 "ECOSYSTEM_EXPANSION",
@@ -1333,11 +1346,11 @@ class Polaris:
             )
             return
 
-        # Load Zaak soul from DB — POLARIS governs by this doctrine
+        # Load maintainer doctrine from DB — POLARIS governs by this doctrine
         # Falls back to clean functional prompt if soul not set
-        _zaak_soul = str(get_config_value("POLARIS_SOUL", "")).strip()
+        _maintainer_doctrine = str(get_config_value("POLARIS_SOUL", "")).strip()
 
-        system_prompt = (_zaak_soul + "\n\n") if _zaak_soul else ""
+        system_prompt = (_maintainer_doctrine + "\n\n") if _maintainer_doctrine else ""
         system_prompt += """You are POLARIS — the Autonomous Architect of the Sentinuity sovereign trading organism.
 
 You analyze the organism's performance data, standing tasks, and external market intelligence.
