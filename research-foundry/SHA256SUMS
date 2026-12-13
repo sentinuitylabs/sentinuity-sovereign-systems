@@ -16,7 +16,7 @@ e28f4cf86e838ff3160362303cab4d8ff7e3626c6cc958563c06831540ce1360  ./foundry/even
 97afc18a3da089e1e7840708d19167e5359bd76ec3dba91d86b805c98f0b36a0  ./foundry/fetch.py
 05897bfa69e1dd457a566df52550fdf43c44ef061d19de6bcaf7132894484cb9  ./foundry/gate.py
 908c4ec97b119ee21491b90d97ab61019c4147ab74e8f16ce31bb09bd39dcafd  ./foundry/ingest.py
-8ac1546816ef0d4402b8b96095d68af24a46e8ee7d9dfba503618ade4eef024f  ./foundry/ingest_worker.py
+98b5e97a71c748b5ee4e4e09e922e417afcfcfac650d1b0ed62f387859e9e582  ./foundry/ingest_worker.py
 dca0fa30ce0df14d937c326688098d9d713993ab2c9f9c54e13e32d753aa643c  ./foundry/lattice.py
 04f789e77dc549b980be9c3c000c854f2cb29532e17468857b57d1a32620c810  ./foundry/overnight.py
 13b4d846b010e3a84fc47d756a313e5b0a26f0d75274676ab0e6e64147a1a0cf  ./foundry/permissions.py
@@ -43,5 +43,5 @@ c96ad64fddd41cf654edbc1ea30e092003a2ece1c3f9c64a6eac9a7cfd02a03f  ./tests/helper
 ffec7a8fc4110f07ae914d872f1f11f9bb7850d68bdfedcfeb0dbde0d5ec93f9  ./tests/test_arena.py
 d0c3f4a6c0925c528fa9e7a95c1f057dac1bd1a2575bb4db21ee91e6b599eb0b  ./tests/test_gate_ingest.py
 71917d7da81c1996568342516d4176f30e7f70f608d9602fe2e965d40a309554  ./tests/test_overnight.py
-1e9a7516733ae3978738d261693d459535774f261d91fb192a3d4f6c2969e5a4  ./tests/test_platform.py
+a4ae66d512cc830a177664591dc28eb2e9c54858193dc85e9f2eb84e20560fb9  ./tests/test_platform.py
 319062e655604900d7f6c38ef909afce560444e73ee61c5cc286f9ebfce0a245  ./tests/test_r2_integration.py

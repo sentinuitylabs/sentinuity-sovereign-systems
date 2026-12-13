@@ -38,7 +38,7 @@ def main():
         isolation = _seccomp()                              # kernel filter first, before any parser code is imported
     except Exception as e:                                  # noqa: BLE001
         print(json.dumps({"ok": False, "error": f"network sandbox unavailable: {e}"})); return
-    job = json.load(open(sys.argv[1]))
+    with open(sys.argv[1]) as _f: job = json.load(_f)
     for extra in job.get("sys_path_extra", []):          # the vetted pyarrow install only (passed by the parent)
         if extra not in sys.path: sys.path.append(extra)
     _no_network(); _limits(job)

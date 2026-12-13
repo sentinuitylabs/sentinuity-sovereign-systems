@@ -30,7 +30,7 @@ class Permissions(unittest.TestCase):
         td = tempfile.mkdtemp()
         self.assertTrue(permissions.check("scout_agent", "run_scout", audit_dir=td))
         with self.assertRaises(permissions.PermissionDenied): permissions.check("scout_agent", "run_experiment", audit_dir=td)
-        rows = [json.loads(l) for l in open(Path(td) / "permission_audit.jsonl")]
+        rows = [json.loads(l) for l in (Path(td) / "permission_audit.jsonl").read_text().splitlines()]
         self.assertEqual([r["decision"] for r in rows], ["allow", "deny"])
 
 

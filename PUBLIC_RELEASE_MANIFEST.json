@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "generated": "2026-12-13",
-  "basis": "Git index for SL103; derived from the reviewed SL100 base; manifest files excluded from self-verification",
-  "base_commit": "df4be2734fa2b961863f1d3e0836f9f8c933374f",
-  "base_tree": "7b957c4a8c0d52bb66cec03215cf35e55dcbe88d",
+  "basis": "Git index for SL104; reviewed SL103 base; manifest files excluded from self-verification",
+  "base_commit": "3b546cd22d86700ac930fc3903b6a3a6ad0aae2e",
+  "base_tree": "5d4a65b4bb93575768fcbe6a6e14c01fc3da8837",
   "excluded": [
     "MANIFEST_SHA256.txt",
     "PUBLIC_RELEASE_MANIFEST.json"
   ],
-  "file_count": 659,
+  "file_count": 663,
   "files": [
     {
       "path": ".env.example",
@@ -77,8 +77,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "a1a603d389554124148f9191aa5bd339e21aa87f6ed97d4e90a1d45a98ce3b30",
-      "bytes": 7724
+      "sha256": "e6737f16259bb9abc4e95d11715c8d712eab6c748502f21a78df810305333262",
+      "bytes": 8265
     },
     {
       "path": "README_FIRST.txt",
@@ -391,6 +391,16 @@
       "bytes": 1322
     },
     {
+      "path": "docs/SL104_RELEASE_NOTES.md",
+      "sha256": "93acd254ac91a47729129f5e6aa53e35bf913fe80fb6158b2927c2da3ebeb762",
+      "bytes": 3935
+    },
+    {
+      "path": "docs/SL104_UNIFIED_ARCHITECTURE.md",
+      "sha256": "b7db06362faa0f579f07477996cd178c1a4a860c7a5e6fa7743864e3b81ef497",
+      "bytes": 932
+    },
+    {
       "path": "docs/SOVEREIGN_DOCTRINE.md",
       "sha256": "79cc30b353d3f651c1096d22df3075ffc8a3e32105f89867f6c56a1592f38a8f",
       "bytes": 15807
@@ -407,8 +417,8 @@
     },
     {
       "path": "genesis/README.md",
-      "sha256": "0e041e48e42a945f8a1ad67e902bc08e58f117e00d9fc7cf7c4d6a8092c145f2",
-      "bytes": 735
+      "sha256": "1abf0e7d39473a72ce51b091c88cdf65ad33d32d6e2ed05ae4766e3633556062",
+      "bytes": 1029
     },
     {
       "path": "genesis/Sentinuity_Genesis_Preview.html",
@@ -461,6 +471,11 @@
       "bytes": 2925
     },
     {
+      "path": "genesis/genesis_core/ecosystem_preview.py",
+      "sha256": "6f89845246108f42ba043ef7c47edcad4047538ad123899ef167e61fc486df02",
+      "bytes": 4937
+    },
+    {
       "path": "genesis/genesis_core/state.py",
       "sha256": "77eae5b91a660248b1590f3467e14cac5d9a134062e33708207f395a3c61048f",
       "bytes": 5054
@@ -469,6 +484,11 @@
       "path": "genesis/prototype_src.html",
       "sha256": "6c0cf84ce115c7f54d8af8ca07c297a367cebdd7abe487ecd2560eac6deb4f83",
       "bytes": 64070
+    },
+    {
+      "path": "genesis/tests/test_ecosystem_preview.py",
+      "sha256": "1976df20a7e886f9770bcc8e6f73f680c32ab9fe3113652abb6fca3e8cf61973",
+      "bytes": 2116
     },
     {
       "path": "genesis/tests/test_genesis_core.py",
@@ -1627,7 +1647,7 @@
     },
     {
       "path": "research-foundry/SHA256SUMS",
-      "sha256": "7a484582c17c4f3932da9eb55985003fa46ea4e62c9f88eb000f6d8a6a239e2f",
+      "sha256": "5ab35b49b1ecc06be2ddadac9b4924698cc6f6b4c255039217e9fc891bf5b85c",
       "bytes": 4264
     },
     {
@@ -1707,8 +1727,8 @@
     },
     {
       "path": "research-foundry/foundry/ingest_worker.py",
-      "sha256": "8ac1546816ef0d4402b8b96095d68af24a46e8ee7d9dfba503618ade4eef024f",
-      "bytes": 4955
+      "sha256": "98b5e97a71c748b5ee4e4e09e922e417afcfcfac650d1b0ed62f387859e9e582",
+      "bytes": 4970
     },
     {
       "path": "research-foundry/foundry/lattice.py",
@@ -1842,8 +1862,8 @@
     },
     {
       "path": "research-foundry/tests/test_platform.py",
-      "sha256": "1e9a7516733ae3978738d261693d459535774f261d91fb192a3d4f6c2969e5a4",
-      "bytes": 12936
+      "sha256": "a4ae66d512cc830a177664591dc28eb2e9c54858193dc85e9f2eb84e20560fb9",
+      "bytes": 12957
     },
     {
       "path": "research-foundry/tests/test_r2_integration.py",

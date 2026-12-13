@@ -11,3 +11,7 @@
 There are **no Windows, macOS or Ubuntu installers yet**. See ../docs/SL103_GENESIS_ARCHITECTURE.md for the plan and acceptance matrix.
 
 Tests: `python3 -m unittest discover -s tests`.
+
+## SL104 offline lifecycle preview
+
+Run `python3 -B -m genesis_core.ecosystem_preview --out /tmp/sl104-preview` from this directory. This models the guided launch and evidence handover with synthetic events only; it installs nothing. See [SL104 release notes](../docs/SL104_RELEASE_NOTES.md).
