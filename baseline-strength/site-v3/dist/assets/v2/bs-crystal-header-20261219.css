@@ -1,0 +1,7 @@
+/* Original signed-off Veo artwork — isolated, reversible hold loop. */
+.crystal-brand,.crystal-static{display:block;width:58px;height:58px;flex:0 0 58px;object-fit:contain}
+.crystal-brand img{display:block;width:100%;height:100%;object-fit:contain}
+.crystal-wordmark{font:600 14px/1.05 var(--sans,Arial,sans-serif);letter-spacing:.12em;color:var(--ivory,#f4efe6);white-space:nowrap}
+.crystal-wordmark span{display:block;margin-top:4px}
+.crystal-footer{display:flex;align-items:center;gap:12px}
+@media(max-width:560px){.crystal-brand,.crystal-static{width:48px;height:48px;flex-basis:48px}.crystal-wordmark{font-size:12px}.wm{gap:8px}}
