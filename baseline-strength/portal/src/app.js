@@ -1,0 +1,182 @@
+import { EXERCISES, FAMILIES, EQUIPMENT, DEMANDS, CATALOGUE_VERSION, byId } from './catalogue.js';
+import * as E from './engine.js';
+import { id, token, sha, hashPw, same, pwProblem, setCookie, readCookie } from './auth.js';
+export const CONSENT_VERSION = '2026-12-23';
+const HOUR = 3600e3, IDLE = 12 * HOUR, LIFE = 14 * 24 * HOUR;
+class Fail extends Error { constructor(status, message, extra) { super(message); this.status = status; this.extra = extra; } }
+const bad = (m, x) => { throw new Fail(400, m, x); }, gone = () => { throw new Fail(404, 'Not found.'); };
+const json = (b, status = 200, h = {}) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h } });
+const str = (v, max, name, req = true) => { if (v == null || v === '') { if (req) bad(`${name} is needed.`); return null; } if (typeof v !== 'string') bad(`${name} isn't valid.`); v = v.trim(); if (req && !v) bad(`${name} is needed.`); if (v.length > max) bad(`${name} is too long.`); return v || null; };
+const one = (v, list, name) => (list.includes(v) ? v : bad(`${name}: choose one of the options.`));
+const num = (v, lo, hi, name, req = true) => { if (v == null || v === '') { if (req) bad(`${name} is needed.`); return null; } if (typeof v !== 'number' || !Number.isFinite(v) || v < lo || v > hi) bad(`${name} should be between ${lo} and ${hi}.`); return v; };
+const int = (v, lo, hi, name, req) => { const n = num(v, lo, hi, name, req); if (n != null && !Number.isInteger(n)) bad(`${name} should be a whole number.`); return n; };
+const date = (v, name) => (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) ? v : bad(`${name} isn't a valid date.`));
+const many = (v, keys, max, name) => { if (v == null) return []; if (!Array.isArray(v) || v.length > max || v.some((x) => !keys.includes(x)) || new Set(v).size !== v.length) bad(`${name}: check your choices.`); return v; };
+const P = (r) => r && { ...r, data: JSON.parse(r.data), overrides: JSON.parse(r.overrides) };
+
+export async function app(request, env) {
+  const db = env.DB, now = Date.now(), iso = new Date(now).toISOString(), url = new URL(request.url), path = url.pathname.replace(/^\/api/, ''), method = request.method;
+  const q = (s, ...a) => db.prepare(s).bind(...a), first = (s, ...a) => q(s, ...a).first(), all = async (s, ...a) => (await q(s, ...a).all()).results, run = (s, ...a) => q(s, ...a).run();
+  const audit = (actor, action, entity, eid) => q('INSERT INTO audit VALUES (?,?,?,?,?,?)', id(), actor, action, entity ?? null, eid ?? null, iso);
+  try {
+    let body = {};
+    if (method !== 'GET') {
+      if (request.headers.get('origin') !== url.origin) throw new Fail(403, 'Request blocked.');
+      if (!(request.headers.get('content-type') || '').startsWith('application/json')) throw new Fail(415, 'Request blocked.');
+      const t = await request.text(); if (t.length > 60000) throw new Fail(413, 'That is too much to save at once.');
+      try { body = JSON.parse(t || '{}'); } catch { bad('Request not understood.'); }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) bad('Request not understood.');
+    }
+    const hit = async (k, max, win) => { // counts first, so parallel guesses can't slip through
+      const key = await sha(k), r = await first('INSERT INTO throttle VALUES (?1,1,?2) ON CONFLICT(k) DO UPDATE SET n = CASE WHEN since < ?3 THEN 1 ELSE n+1 END, since = CASE WHEN since < ?3 THEN ?2 ELSE since END RETURNING n', key, now, now - win);
+      if (r.n > max) throw new Fail(429, 'Too many tries. Wait 15 minutes and try again.'); return key;
+    };
+    const ip = request.headers.get('cf-connecting-ip') || 'local';
+    const start = async (u) => { const t = token(); await db.batch([q('INSERT INTO sessions VALUES (?,?,?,?,?)', await sha(t), u.id, now, now, now + LIFE), audit(u.id, 'sign_in', 'user', u.id)]); return setCookie(t, LIFE / 1000); };
+
+    if (path === '/health' && method === 'GET') { await hit(`health:${ip}`, 10, HOUR / 4); const t = await first('SELECT COUNT(*) n FROM users'); return json({ ok: t.n >= 0 && (await hashPw('health-check', 'health', env.PEPPER)).length === 64, mode: env.MODE || 'demo', rules: E.RULE_VERSION }); }
+    if (path === '/login' && method === 'POST') {
+      const email = str(body.email, 200, 'Email').toLowerCase(), pw = typeof body.password === 'string' ? body.password.slice(0, 200) : '';
+      await hit(`ip:${ip}`, 40, HOUR / 4); const k = await hit(`login:${email}`, 6, HOUR / 4);
+      const u = await first('SELECT * FROM users WHERE email=?', email), h = await hashPw(pw, u?.pw_salt || 'none', env.PEPPER);
+      if (!u || u.status !== 'active' || !u.pw_hash || !same(h, u.pw_hash)) throw new Fail(401, 'That email and password don\'t match.');
+      await run('DELETE FROM throttle WHERE k=?', k); return json({ role: u.role }, 200, { 'set-cookie': await start(u) });
+    }
+    if (path === '/accept' && method === 'POST') {
+      await hit(`accept:${ip}`, 20, HOUR / 4);
+      const h = await sha(String(body.token || '')), t = await first('SELECT t.*, u.email, u.role, u.status FROM tokens t JOIN users u ON u.id=t.user_id WHERE t.hash=?', h);
+      if (!t || t.used_at || t.expires < now || t.status === 'disabled') throw new Fail(410, 'This link has expired or been used. Ask your coach for a new one.');
+      const p = pwProblem(body.password, t.email); if (p) bad(p);
+      const salt = token(), pw = await hashPw(body.password, salt, env.PEPPER);
+      const claim = await run('UPDATE tokens SET used_at=? WHERE hash=? AND used_at IS NULL', now, h); if (!claim.meta.changes) throw new Fail(410, 'This link has expired or been used. Ask your coach for a new one.');
+      await db.batch([q("UPDATE users SET pw_hash=?, pw_salt=?, status='active' WHERE id=?", pw, salt, t.user_id), q('DELETE FROM sessions WHERE user_id=?', t.user_id), q('UPDATE tokens SET used_at=? WHERE user_id=? AND used_at IS NULL', now, t.user_id), audit(t.user_id, `password_set_${t.purpose}`, 'user', t.user_id)]);
+      return json({ role: t.role }, 200, { 'set-cookie': await start({ id: t.user_id }) });
+    }
+    const raw = readCookie(request), sh = raw && await sha(raw), me = sh && await first("SELECT u.id,u.email,u.name,u.role,u.coach_id,u.synthetic,s.seen,s.expires FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.hash=? AND u.status='active'", sh);
+    if (!me || me.expires < now || me.seen < now - IDLE) { if (sh) await run('DELETE FROM sessions WHERE hash=?', sh); return json({ error: 'Please sign in.' }, 401, raw ? { 'set-cookie': setCookie('', 0) } : {}); }
+    if (now - me.seen > 300e3) await run('UPDATE sessions SET seen=? WHERE hash=?', now, sh);
+    if (path === '/logout' && method === 'POST') { await run('DELETE FROM sessions WHERE hash=?', sh); return json({ ok: true }, 200, { 'set-cookie': setCookie('', 0) }); }
+    if (path === '/password' && method === 'POST') {
+      const k = await hit(`pw:${me.id}`, 6, HOUR / 4), u = await first('SELECT * FROM users WHERE id=?', me.id);
+      if (!same(await hashPw(String(body.current || '').slice(0, 200), u.pw_salt, env.PEPPER), u.pw_hash)) throw new Fail(400, 'Your current password doesn\'t match.');
+      const p = pwProblem(body.password, u.email); if (p) bad(p); const salt = token();
+      await db.batch([q('UPDATE users SET pw_hash=?, pw_salt=? WHERE id=?', await hashPw(body.password, salt, env.PEPPER), salt, me.id), q('DELETE FROM sessions WHERE user_id=? AND hash<>?', me.id, sh), q('DELETE FROM throttle WHERE k=?', k), audit(me.id, 'password_change', 'user', me.id)]); return json({ ok: true });
+    }
+    if (path === '/me') return json({ user: { name: me.name, email: me.email, role: me.role }, mode: env.MODE || 'demo', consentVersion: CONSENT_VERSION, catalogue: { version: CATALOGUE_VERSION, exercises: EXERCISES, families: FAMILIES, equipment: EQUIPMENT, demands: DEMANDS }, options: { goals: E.GOALS, experience: E.EXPERIENCE, reasons: E.REASONS } });
+
+    const latest = async (cid) => {
+      const [c, s, i, o] = await Promise.all([first('SELECT version, method, at FROM consents WHERE client_id=? ORDER BY at DESC, rowid DESC', cid), first('SELECT * FROM screenings WHERE client_id=? ORDER BY at DESC, rowid DESC', cid), first('SELECT data, at FROM intakes WHERE client_id=? ORDER BY at DESC, rowid DESC', cid), all('SELECT * FROM observations WHERE client_id=? ORDER BY at DESC, rowid DESC LIMIT 200', cid)]);
+      const seen = new Set(); return { consent: c?.version === CONSENT_VERSION ? c : null, screening: s, intake: i && JSON.parse(i.data), intakeAt: i?.at, observations: o.filter((x) => !seen.has(x.exercise_id) && seen.add(x.exercise_id)) };
+    };
+    const liveLogs = (cid) => all('SELECT * FROM logs WHERE client_id=? AND replaced_by IS NULL ORDER BY day DESC, exercise_id, set_no LIMIT 1500', cid);
+    const flags = (cid) => all('SELECT * FROM checkins WHERE client_id=? AND discomfort=1 AND resolved_at IS NULL ORDER BY at DESC', cid);
+
+    // ---------- Client: every query is keyed to the signed-in user, never to an id from the request ----------
+    if (me.role === 'client') {
+      const prog = P(await first("SELECT * FROM programs WHERE client_id=? AND status='approved'", me.id));
+      const okToTrain = async () => { const l = await latest(me.id); if (!l.consent) throw new Fail(409, 'Please read and accept the privacy notice first.'); const s = E.screeningState(l.screening, now); if (!s.ok) throw new Fail(409, 'Your coach needs to update your screening before you train.'); return l; };
+      if (path === '/client' && method === 'GET') {
+        const l = await latest(me.id), s = E.screeningState(l.screening, now), open = await flags(me.id), coach = await first('SELECT name FROM users WHERE id=?', me.coach_id);
+        return json({ coach: coach?.name, consent: l.consent, trainingOk: s.ok, paused: open.length > 0, program: prog && s.ok && l.consent ? { id: prog.id, version: prog.version, days: prog.data.days, approved_at: prog.approved_at, note: prog.coach_note } : null, logs: (await liveLogs(me.id)).map(({ client_id, replaced_by, ...r }) => r), checkins: await all('SELECT id, day, kind, readiness, discomfort, note, resolved_at, resolution FROM checkins WHERE client_id=? ORDER BY at DESC LIMIT 40', me.id), requests: await all('SELECT id, day_key, exercise_id, to_id, reason, status, at FROM requests WHERE client_id=? ORDER BY at DESC LIMIT 20', me.id) });
+      }
+      if (path === '/client/consent' && method === 'POST') { if (body.version !== CONSENT_VERSION || body.agree !== true) bad('Please read and accept the privacy notice.'); await db.batch([q('INSERT INTO consents VALUES (?,?,?,?,?)', id(), me.id, CONSENT_VERSION, 'client_online', iso), audit(me.id, 'consent', 'user', me.id)]); return json({ ok: true }); }
+      if (path === '/client/export' && method === 'GET') { const l = await latest(me.id); await audit(me.id, 'export_own', 'user', me.id).run(); return json({ exported_at: iso, profile: { name: me.name, email: me.email }, ...l, programs: (await all("SELECT version,status,data,approved_at,coach_note FROM programs WHERE client_id=? AND status<>'draft'", me.id)).map((x) => ({ ...x, data: JSON.parse(x.data) })), logs: await all('SELECT * FROM logs WHERE client_id=?', me.id), checkins: await all('SELECT * FROM checkins WHERE client_id=?', me.id) }); }
+      if (path === '/client/logs' && method === 'POST') {
+        await okToTrain(); if (!prog || body.program_id !== prog.id) throw new Fail(409, 'Your program has changed. Reload to see the latest version.');
+        const d = prog.data.days.find((x) => x.key === body.day_key), e = d?.entries.find((x) => x.id === body.exercise_id); if (!e) bad('That exercise isn\'t in this session.');
+        if ((await flags(me.id)).length) throw new Fail(409, 'You reported discomfort. Your coach will check in before you log more training.');
+        const ex = byId[e.id], day = date(body.day, 'Date'); if (Date.parse(day) > now + 14 * HOUR || Date.parse(day) < now - 60 * 24 * HOUR) bad('Choose a date in the last 60 days.');
+        const set = int(body.set_no, 1, 8, 'Set'), reps = int(body.reps, 0, 600, e.unit === 'reps' ? 'Reps' : 'Time'), load = ['kg', 'assist'].includes(ex.unit) ? num(body.load, 0, 500, 'Weight', false) : null, rir = int(body.rir, 0, 10, 'Reps left', false), tech = one(body.technique ?? 'good', ['good', 'ok', 'off'], 'Form'), nid = id();
+        const old = await first('SELECT id FROM logs WHERE client_id=? AND program_id=? AND day=? AND day_key=? AND exercise_id=? AND set_no=? AND replaced_by IS NULL', me.id, prog.id, day, d.key, e.id, set);
+        await db.batch([...(old ? [q('UPDATE logs SET replaced_by=? WHERE id=? AND client_id=?', nid, old.id, me.id)] : []), q('INSERT INTO logs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,0,NULL,NULL,?)', nid, me.id, prog.id, d.key, day, e.id, set, reps, load, ex.unit, rir, tech, iso)]);
+        return json({ id: nid, corrected: !!old });
+      }
+      if (path === '/client/checkin' && method === 'POST') {
+        const l = await latest(me.id); if (!l.consent) throw new Fail(409, 'Please read and accept the privacy notice first.');
+        const kind = one(body.kind, ['ready', 'finish', 'discomfort', 'missed'], 'Check-in'), dis = kind === 'discomfort';
+        await db.batch([q('INSERT INTO checkins VALUES (?,?,?,?,?,?,?,?,?,NULL,NULL,?)', id(), me.id, prog?.id ?? null, date(body.day, 'Date'), body.day_key ? one(body.day_key, ['A', 'B', 'C', 'D'], 'Day') : null, kind, kind === 'ready' ? one(body.readiness, ['good', 'tired', 'rough'], 'Readiness') : null, dis ? 1 : 0, str(body.note, 500, 'Note', false), iso), audit(me.id, `checkin_${kind}`, 'user', me.id)]); return json({ ok: true, paused: dis });
+      }
+      if (path === '/client/requests' && method === 'POST') {
+        if (!prog || body.program_id !== prog.id) throw new Fail(409, 'Your program has changed. Reload to see the latest version.');
+        const e = prog.data.days.find((x) => x.key === body.day_key)?.entries.find((x) => x.id === body.exercise_id); if (!e) bad('That exercise isn\'t in this session.');
+        const to = body.to_id ? one(body.to_id, e.alts, 'Swap') : null; if (await first("SELECT id FROM requests WHERE client_id=? AND program_id=? AND day_key=? AND exercise_id=? AND status='open'", me.id, prog.id, body.day_key, e.id)) throw new Fail(409, 'You\'ve already asked about this one.');
+        await run('INSERT INTO requests VALUES (?,?,?,?,?,?,?,?,?)', id(), me.id, prog.id, body.day_key, e.id, to, str(body.reason, 300, 'Reason', false), 'open', iso); return json({ ok: true });
+      }
+      gone();
+    }
+
+    // ---------- Coach: every client is loaded through coach_id ----------
+    if (path === '/clients' && method === 'GET') return json({ clients: await all("SELECT u.id,u.name,u.email,u.status,u.synthetic,(SELECT COUNT(*) FROM checkins c WHERE c.client_id=u.id AND c.discomfort=1 AND c.resolved_at IS NULL) flags,(SELECT COUNT(*) FROM requests r WHERE r.client_id=u.id AND r.status='open') requests,(SELECT MAX(day) FROM logs l WHERE l.client_id=u.id) last_day,(SELECT version FROM programs p WHERE p.client_id=u.id AND p.status='approved') version FROM users u WHERE u.coach_id=? AND u.role='client' ORDER BY u.name", me.id) });
+    if (path === '/clients' && method === 'POST') {
+      const name = str(body.name, 80, 'Name'), email = str(body.email, 200, 'Email').toLowerCase(), demo = (env.MODE || 'demo') !== 'live'; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad('Check the email address.');
+      if (body.adult !== true) bad('Confirm that the client is 18 or older.');
+      if (demo && !email.endsWith('@example.com')) bad('This is a demo. Use a made-up person with an @example.com address.');
+      if (await first('SELECT id FROM users WHERE email=?', email)) throw new Fail(409, 'That email is already in use.');
+      const cid = id(); await db.batch([q("INSERT INTO users VALUES (?,?,?,'client',?,'invited',?,NULL,NULL,?)", cid, email, name, me.id, demo ? 1 : 0, iso), audit(me.id, 'client_create', 'user', cid)]); return json({ id: cid }, 201);
+    }
+    const m = path.match(/^\/clients\/([\w-]{36})(?:\/(\w+)(?:\/([\w-]{36}))?)?$/); if (!m) gone();
+    const c = await first("SELECT id,name,email,status,synthetic,created_at FROM users WHERE id=? AND coach_id=? AND role='client'", m[1], me.id); if (!c) gone();
+    const act = m[2], sub = m[3], L = await latest(c.id), draft = P(await first("SELECT * FROM programs WHERE client_id=? AND status='draft'", c.id)), live = P(await first("SELECT * FROM programs WHERE client_id=? AND status='approved'", c.id));
+    const needConsent = () => { if (!L.consent) throw new Fail(409, 'Record the client\'s privacy consent first.'); };
+    const nextV = async () => ((await first('SELECT MAX(version) v FROM programs WHERE client_id=?', c.id)).v || 0) + 1;
+    if (!act && method === 'GET') {
+      const logs = await liveLogs(c.id), fl = await flags(c.id); await audit(me.id, 'client_view', 'user', c.id).run();
+      const props = live ? [...new Map(live.data.days.flatMap((d) => d.entries).filter((e) => e.unit === 'reps').map((e) => [e.id, E.progression(e, logs, { flagged: fl.length > 0, now })])).values()] : [];
+      return json({ client: c, ...L, screeningState: E.screeningState(L.screening, now), draft: draft && { ...draft, check: E.validate(draft.data, L.intake || {}, draft.overrides) }, program: live, history: await all('SELECT id,version,status,rule,approved_at,coach_note FROM programs WHERE client_id=? ORDER BY version DESC', c.id), logs, checkins: await all('SELECT * FROM checkins WHERE client_id=? ORDER BY at DESC LIMIT 60', c.id), requests: await all('SELECT * FROM requests WHERE client_id=? ORDER BY at DESC LIMIT 30', c.id), proposals: props });
+    }
+    if (method !== 'POST' && method !== 'PUT') gone();
+    if (act === 'invite') { if (c.status === 'disabled') throw new Fail(409, 'Turn the account back on first.'); const t = token(); await db.batch([q('UPDATE tokens SET used_at=? WHERE user_id=? AND used_at IS NULL', now, c.id), q('INSERT INTO tokens VALUES (?,?,?,?,NULL)', await sha(t), c.id, c.status === 'active' ? 'reset' : 'invite', now + 72 * HOUR), audit(me.id, 'invite', 'user', c.id)]); return json({ link: `${url.origin}/#set=${t}`, hours: 72 }); }
+    if (act === 'status') { const on = body.enabled === true; const has = await first('SELECT pw_hash FROM users WHERE id=?', c.id); await db.batch([q('UPDATE users SET status=? WHERE id=?', on ? (has.pw_hash ? 'active' : 'invited') : 'disabled', c.id), q('DELETE FROM sessions WHERE user_id=?', c.id), ...(on ? [] : [q('UPDATE tokens SET used_at=? WHERE user_id=? AND used_at IS NULL', now, c.id)]), audit(me.id, on ? 'client_enable' : 'client_disable', 'user', c.id)]); return json({ ok: true }); }
+    if (act === 'consent') { if (body.agree !== true || body.version !== CONSENT_VERSION) bad('Confirm that the client has read the notice and agreed.'); await db.batch([q('INSERT INTO consents VALUES (?,?,?,?,?)', id(), c.id, CONSENT_VERSION, 'in_person_recorded_by_coach', iso), audit(me.id, 'consent_recorded', 'user', c.id)]); return json({ ok: true }); }
+    if (act === 'screening') {
+      needConsent(); const st = one(body.status, ['clear', 'referral_needed', 'guidance_received', 'unresolved'], 'Result'), on = date(body.screened_on, 'Screening date'), rev = date(body.review_by, 'Review date'), g = str(body.guidance, 600, 'Guidance', st === 'guidance_received');
+      if (body.official !== true) bad('Confirm that the full official APSS form was used.'); if (Date.parse(on) > now + 14 * HOUR) bad('The screening date is in the future.'); if (Date.parse(rev) <= Date.parse(on) || Date.parse(rev) > Date.parse(on) + 366 * 24 * HOUR) bad('Set the review date within 12 months of screening.');
+      await db.batch([q('INSERT INTO screenings VALUES (?,?,?,?,?,?,?,?,?)', id(), c.id, 'APSS V2 (2019)', st, g, on, rev, me.id, iso), audit(me.id, `screening_${st}`, 'user', c.id)]); return json({ ok: true });
+    }
+    if (act === 'intake') {
+      needConsent(); const prefs = {}, ids = Object.keys(byId); if (body.prefs && (typeof body.prefs !== 'object' || Object.keys(body.prefs).length > ids.length)) bad('Check the preferences.');
+      for (const [k, v] of Object.entries(body.prefs || {})) { if (!byId[k] || !Object.hasOwn(byId, k)) bad('Unknown exercise.'); prefs[k] = { level: one(v?.level, E.PREFS, 'Preference'), reason: v?.reason ? one(v.reason, Object.keys(E.REASONS), 'Reason') : null }; }
+      const data = { goals: many(body.goals, Object.keys(E.GOALS), 5, 'Goals'), success: str(body.success, 300, 'What success looks like', false), experience: body.experience ? one(body.experience, Object.keys(E.EXPERIENCE), 'Experience') : null, freq: int(body.freq, 2, 4, 'Days per week', false), days: many(body.days, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 7, 'Days'), minutes: int(body.minutes, 20, 90, 'Session length', false), place: body.place ? one(body.place, ['gym', 'home', 'both'], 'Place') : null, equipment: many(body.equipment, Object.keys(EQUIPMENT), 20, 'Equipment'), leaveOut: many(body.leaveOut, Object.keys(DEMANDS), 20, 'Leave out'), limits: str(body.limits, 400, 'Current limits', false), prefs };
+      await db.batch([q('INSERT INTO intakes VALUES (?,?,?,?)', id(), c.id, JSON.stringify(data), iso), audit(me.id, 'intake_save', 'user', c.id)]); return json({ ok: true });
+    }
+    if (act === 'observations') {
+      needConsent(); const s = E.screeningState(L.screening, now); if (!s.ok) throw new Fail(409, s.why); const ex = byId[body.exercise_id]; if (!ex) bad('Unknown exercise.');
+      await db.batch([q('INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', id(), c.id, ex.id, ['kg', 'assist'].includes(ex.unit) ? num(body.load, 0, 500, 'Weight', false) : null, int(body.reps, 0, 100, 'Reps', false), int(body.rir, 0, 10, 'Reps left', false), one(body.technique, ['good', 'ok', 'off'], 'Control'), body.tolerated === false ? 0 : 1, int(body.confidence, 1, 5, 'Confidence', false), str(body.limiter, 300, 'What limits this movement', false), me.id, iso), audit(me.id, 'observation', 'user', c.id)]); return json({ ok: true });
+    }
+    const gate = () => { needConsent(); const s = E.screeningState(L.screening, now); if (!s.ok) throw new Fail(409, s.why); if (!L.intake) throw new Fail(409, 'Complete the goals and preferences first.'); };
+    const clean = (d) => { // rebuild from known fields only, so nothing unexpected reaches the client
+      if (!Array.isArray(d?.days) || d.days.length > 4) bad('Check the program.');
+      const data = { ...(draft?.data || {}), rule: E.RULE_VERSION, days: d.days.map((x, i) => { if (!Array.isArray(x?.entries) || x.entries.length > 12) bad('Check the program.'); const entries = x.entries.map((e) => { const ex = Object.hasOwn(byId, e?.id) ? byId[e.id] : bad('Unknown exercise.'), b = E.makeEntry(ex, E.normalise(L.intake), L.observations), t = e.target && e.target.load != null ? { load: num(e.target.load, 0, 500, 'Weight'), unit: ex.unit, from: ['baseline', 'log', 'coach'].includes(e.target.from) ? e.target.from : 'coach' } : null; return { ...b, sets: e.sets, lo: e.lo, hi: e.hi, rir: b.unit === 'reps' ? e.rir : null, rest: b.unit === 'min' ? 0 : e.rest, target: t, cue: str(e.cue, 200, 'Cue', false) }; }); const day = { key: 'ABCD'[i], name: `Day ${'ABCD'[i]}`, entries }; day.prep = E.prep(day); day.minutes = E.dayMinutes(day); return day; }) };
+      data.coverage = E.coverage(data.days); return data;
+    };
+    const saveDraft = async (data, note = null) => { const did = id(); await db.batch([q("DELETE FROM programs WHERE client_id=? AND status='draft'", c.id), q("INSERT INTO programs VALUES (?,?,?,'draft',?,?,?,'{}',1,?,NULL,NULL,?,?)", did, c.id, await nextV(), E.RULE_VERSION, JSON.stringify(data), note, me.id, iso, iso), audit(me.id, 'draft_create', 'program', did)]); return did; };
+    if (act === 'generate') { gate(); if (draft && body.replace !== true) throw new Fail(409, 'There is already a draft. Confirm that you want to replace it.'); const g = E.generate(L.intake, L.observations); if (!g.days.every((d) => d.entries.length)) throw new Fail(422, 'No safe session fits these answers. Check the equipment, time and exercises to leave out.', { gaps: g.gaps }); return json({ id: await saveDraft(g) }, 201); }
+    if (act === 'revise') { gate(); if (!live) gone(); if (draft && body.replace !== true) throw new Fail(409, 'There is already a draft. Confirm that you want to replace it.'); return json({ id: await saveDraft(live.data, live.coach_note) }, 201); }
+    if (act === 'draft') {
+      gate(); if (!draft) gone(); if (body.rev !== draft.rev) throw new Fail(409, 'This draft changed in another window. Reload to see the latest.');
+      const data = clean(body.data), ov = {}; for (const [k, v] of Object.entries(body.overrides || {}).slice(0, 40)) if (/^[ABCD]:[\w-]{1,40}$/.test(k) && typeof v === 'string' && v.trim().length >= 5) ov[k] = v.trim().slice(0, 200);
+      const r = await run("UPDATE programs SET data=?, overrides=?, coach_note=?, rev=rev+1, updated_at=? WHERE id=? AND rev=? AND status='draft'", JSON.stringify(data), JSON.stringify(ov), str(body.coach_note, 600, 'Note', false), iso, draft.id, draft.rev); if (!r.meta.changes) throw new Fail(409, 'This draft changed in another window. Reload to see the latest.');
+      return json({ rev: draft.rev + 1, check: E.validate(data, L.intake, ov), data });
+    }
+    if (act === 'approve') {
+      gate(); if (!draft) gone(); if (body.rev !== draft.rev) throw new Fail(409, 'This draft changed in another window. Reload to see the latest.'); if (body.confirm !== true) bad('Confirm that you have reviewed the program.');
+      const v = E.validate(draft.data, L.intake, draft.overrides); if (v.errors.length) throw new Fail(422, 'Fix these before approving.', v); if ((await flags(c.id)).length) throw new Fail(409, 'Resolve the discomfort report first.');
+      const res = await db.batch([q("UPDATE programs SET status='archived', updated_at=? WHERE client_id=? AND status='approved' AND EXISTS (SELECT 1 FROM programs WHERE id=? AND rev=? AND status='draft')", iso, c.id, draft.id, draft.rev), q("UPDATE programs SET status='approved', approved_by=?, approved_at=?, updated_at=? WHERE id=? AND rev=? AND status='draft'", me.id, iso, iso, draft.id, draft.rev), q("UPDATE requests SET status='closed' WHERE client_id=? AND status='open'", c.id), audit(me.id, 'program_approve', 'program', draft.id)]);
+      if (!res[1].meta.changes) throw new Fail(409, 'This draft changed in another window. Reload to see the latest.'); return json({ version: draft.version });
+    }
+    if (act === 'apply') { // turn reviewed progression suggestions into a new draft
+      gate(); if (!live) gone(); if (draft && body.replace !== true) throw new Fail(409, 'There is already a draft. Confirm that you want to replace it.');
+      const logs = await liveLogs(c.id), fl = await flags(c.id), pick = many(body.ids, Object.keys(byId), 40, 'Exercises'), data = structuredClone(live.data); let n = 0;
+      for (const d of data.days) for (const e of d.entries) if (pick.includes(e.id)) { const p = E.progression(e, logs, { flagged: fl.length > 0, now }); if (p.target && ['increase', 'reduce', 'ease'].includes(p.action)) { e.target = { ...p.target, from: 'log' }; if (p.action === 'ease' && e.sets > 1) e.sets--; n++; } }
+      if (!n) bad('Nothing to change yet.'); return json({ id: await saveDraft(data, live.coach_note) }, 201);
+    }
+    if (act === 'resolve' && sub) { const r = await run('UPDATE checkins SET resolved_at=?, resolution=? WHERE id=? AND client_id=? AND resolved_at IS NULL', iso, str(body.resolution, 400, 'What was agreed'), sub, c.id); if (!r.meta.changes) gone(); await audit(me.id, 'flag_resolve', 'user', c.id).run(); return json({ ok: true }); }
+    if (act === 'request' && sub) { const r = await run("UPDATE requests SET status=? WHERE id=? AND client_id=? AND status='open'", one(body.status, ['declined', 'closed'], 'Status'), sub, c.id); if (!r.meta.changes) gone(); return json({ ok: true }); }
+    if (act === 'erase') { if (!c.synthetic) throw new Fail(409, 'Real client records are kept for the retention period.'); if (body.confirm !== c.name) bad('Type the client\'s name to confirm.'); await db.batch([...['logs', 'checkins', 'requests', 'programs', 'observations', 'intakes', 'screenings', 'consents'].map((t) => q(`DELETE FROM ${t} WHERE client_id=?`, c.id)), q('DELETE FROM sessions WHERE user_id=?', c.id), q('DELETE FROM tokens WHERE user_id=?', c.id), q('DELETE FROM users WHERE id=?', c.id), audit(me.id, 'client_erase', 'user', c.id)]); return json({ ok: true }); }
+    gone();
+  } catch (e) {
+    if (e instanceof Fail) return json({ error: e.message, ...(e.extra || {}) }, e.status);
+    if (/UNIQUE constraint/.test(String(e?.message))) return json({ error: 'That was already saved. Reload to see the latest.' }, 409);
+    console.error('portal_error', path.replace(/[\w-]{36}/g, ':id'), String(e?.message || e).slice(0, 160)); return json({ error: 'Something went wrong. Please try again.' }, 500);
+  }
+}
