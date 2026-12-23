@@ -1,3 +1,11 @@
 name = "baselinestrength-portal"
 pages_build_output_dir = "public"
 compatibility_date = "2026-09-08"
+
+[vars]
+MODE = "demo"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "baselinestrength-portal-demo"
+database_id = "6203dd16-cb90-4aa8-ae03-99f9e818018a"
