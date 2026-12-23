@@ -1,7 +1,16 @@
 // Pages router. /api/* form posts go to the baselinestrength-forms Worker (service binding FORMS), as before.
-// "/" and "/open" get the new links and gold header emblem added to the unchanged stored page.
-const html = { html: true };
-const extra = '<a href="/methodology">Method</a><a href="/foundation-01">Foundation 01</a>';
+// "/" and "/open" get the new links and gold header emblem added to the unchanged stored page. "/" also gets the
+// "Built to adapt" section (#built-to-adapt), a summary of /methodology in the same wording. All pages get its nav link.
+const html = { html: true }, css = '/assets/v2/bs-adapt-20261224.css';
+const adaptLink = '<a href="/#built-to-adapt">Built to Adapt</a>';
+const adapt = `<section id="built-to-adapt" aria-labelledby="adapt-title"><div class="wrap">
+<div class="head"><div><p class="kick">The method</p><h2 id="adapt-title">Built <em>to adapt.</em></h2></div><p class="lead">Your program starts with your history, your schedule and how you recover. As those change, the program changes too.</p></div>
+<div class="pair"><article><h3>Establish your baseline</h3><p>We talk through your goals, training history and what gets in the way. Then we look at how you move now and which positions and loads you can control.</p><p class="look">You finish with a starting point, not a pass or fail.</p></article>
+<article><h3>Adapt with purpose</h3><p>We compare what was planned with what happened. If the plan still fits, it stays. If it doesn't, we change the part that needs changing.</p><p class="look">Review, adjust, progress. Then repeat.</p></article></div>
+<ul class="aclo" aria-label="What can change in your program"><li><b>Load</b><span>add, hold or take some off</span></li><li><b>Volume</b><span>more or fewer hard sets</span></li><li><b>Exercise</b><span>a variation that suits you better</span></li><li><b>Pace</b><span>a longer or shorter build</span></li></ul>
+<div class="acts"><a class="btn solid" href="#enquire">Book a free consultation <span aria-hidden="true">→</span></a><a class="btn" href="/methodology">See the full method</a></div>
+</div></section>`;
+const extra = adaptLink + '<a href="/methodology">Method</a>', f01 = '<a href="/foundation-01">Foundation 01</a>';
 const mark = "<span class=\"gold-mark\" data-gold><img src=\"/assets/v2/brand/bs-crystal-header-poster.webp\" alt=\"\" width=\"192\" height=\"192\" decoding=\"async\"></span>";
 export default {
   async fetch(request, env) {
@@ -12,10 +21,17 @@ export default {
     }
     const res = await env.ASSETS.fetch(request);
     if (!read || res.status !== 200 || pathname.startsWith('/api/')) return res;
-    return new HTMLRewriter()
-      .on('head', { element(e) { e.append('<link rel="stylesheet" href="/assets/v2/bs-adapt-20261223.css"><script src="/assets/v2/bs-adapt-20261223.js" defer></script>', html); } })
+    const rw = new HTMLRewriter();
+    if (pathname === '/methodology' || pathname === '/foundation-01') return rw
+      .on('link[href="/assets/v2/bs-adapt-20261223.css"]', { element(e) { e.setAttribute('href', css); } })
+      .on('header nav a[href="/methodology"]', { element(e) { e.before(adaptLink, html); } })
+      .transform(res);
+    if (pathname === '/') rw.on('div.dark-cut', { element(e) { e.before(adapt, html); } });
+    return rw
+      .on('head', { element(e) { e.append(`<link rel="stylesheet" href="${css}"><script src="/assets/v2/bs-adapt-20261223.js" defer></script>`, html); } })
       .on('header picture.crystal-brand', { element(e) { e.replace(mark, html); } })
-      .on('header nav a[href="/open"]', { element(e) { e.before(extra, html); } })
+      .on('header nav a[href$="#how"]', { element(e) { e.after(extra, html); } })
+      .on('header nav a[href$="#coaching"]', { element(e) { e.after(f01, html); } })
       .on('footer a[href="/open"]', { element(e) { e.before('<a href="/methodology">Method</a> · <a href="/foundation-01">Foundation 01</a> · ', html); } })
       .transform(res);
   }

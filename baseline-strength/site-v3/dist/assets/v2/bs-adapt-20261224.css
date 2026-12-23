@@ -1,0 +1,36 @@
+/* Built to Adapt pages, extended nav and gold-only header emblem. 23 Dec 2026 */
+.gold-mark{position:relative;display:block;width:58px;height:58px;flex:0 0 58px;overflow:hidden}
+.gold-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.gold-mark video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2);opacity:0;transition:opacity .45s linear}
+.gold-mark.live{mix-blend-mode:screen}
+.gold-mark.live img{visibility:hidden}
+.gold-mark video.on{opacity:1}
+.nav{gap:22px}
+.nav a[aria-current]{color:var(--gold)}
+@media (min-width:901px) and (max-width:1160px){.top .nav.main{display:none}.menu{display:block}}
+.page-hero{background:radial-gradient(ellipse at 80% 30%,#1b1d1f,#050508 62%);border-bottom:1px solid #453b2d;padding-block:clamp(56px,9vw,120px)}
+.page-hero h1{font-size:clamp(54px,9vw,132px);line-height:.88}
+.page-hero h1 em{font-style:normal;color:#e4c88b}
+.page-hero .lead{margin:24px 0 0;max-width:52ch}
+.pair,.trio{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pair article,.trio article{background:#14171c;border:1px solid #2d3036;border-radius:6px;padding:clamp(22px,3vw,40px)}
+.pair h3,.trio h3{font-size:clamp(30px,3.2vw,44px);margin-bottom:14px;color:#f1e8d5}
+.pair p,.trio p{color:var(--muted);margin-bottom:0}
+.trio .kick{color:var(--goldtext);margin-bottom:12px}
+.pair .look{margin-top:16px;color:#dfd8c6}
+.notes a{color:var(--goldtext)}
+.open-band{margin-top:clamp(32px,5vw,56px)}
+.open-band p:last-child{margin:10px 0 0;color:var(--muted)}
+.enq .lead+.fnote{margin-top:16px}
+@media (max-width:760px){.pair,.trio{grid-template-columns:1fr}}
+@media (max-width:560px){.gold-mark{width:48px;height:48px;flex-basis:48px}.page-hero .btn{width:100%;justify-content:center}}
+/* Homepage "Built to adapt" section. 24 Dec 2026 */
+#built-to-adapt{background:radial-gradient(ellipse at 82% 8%,#1b1d1f,#0a0b0e 58%);border-block:1px solid #453b2d}
+#built-to-adapt h2{font-size:clamp(50px,7.4vw,104px);line-height:.9}
+#built-to-adapt h2 em{font-style:normal;color:#e4c88b}
+#built-to-adapt .pair+.aclo{margin-top:12px}
+#built-to-adapt .acts{margin-top:clamp(24px,3vw,36px)}
+@media (min-width:901px) and (max-width:1320px){.top .nav.main{display:none}.menu{display:block}}
+@media (max-width:560px){#built-to-adapt .btn{width:100%;justify-content:center}}
+@media (min-width:1000px){#built-to-adapt .head{grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,96px)}#built-to-adapt h2{white-space:nowrap}}
