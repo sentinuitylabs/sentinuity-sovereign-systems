@@ -28,7 +28,7 @@ export async function app(request, env) {
       if (!body || typeof body !== 'object' || Array.isArray(body)) bad('Request not understood.');
     }
     const hit = async (k, max, win) => { // counts first, so parallel guesses can't slip through
-      const key = await sha(k), r = await first('INSERT INTO throttle VALUES (?1,1,?2) ON CONFLICT(k) DO UPDATE SET n = CASE WHEN since < ?3 THEN 1 ELSE n+1 END, since = CASE WHEN since < ?3 THEN ?2 ELSE since END RETURNING n', key, now, now - win);
+      const key = await sha(k), r = await first('INSERT INTO throttle VALUES (?,1,?) ON CONFLICT(k) DO UPDATE SET n = CASE WHEN since < ? THEN 1 ELSE n+1 END, since = CASE WHEN since < ? THEN excluded.since ELSE since END RETURNING n', key, now, now - win, now - win);
       if (r.n > max) throw new Fail(429, 'Too many tries. Wait 15 minutes and try again.'); return key;
     };
     const ip = request.headers.get('cf-connecting-ip') || 'local';
