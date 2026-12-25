@@ -1,0 +1,12 @@
+/* Principles page. 26 Dec 2026 */
+.prins{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.prin{background:#14171c;border:1px solid #2d3036;border-radius:6px;padding:clamp(22px,2.6vw,36px);scroll-margin-top:12px}
+.prin figure{margin:0 0 20px;background:radial-gradient(ellipse,#20282e,transparent 74%);display:grid;place-items:center}
+.prin figure svg{width:100%;max-width:300px;height:auto}
+.prin .kick{margin:0 0 6px}.prin h2{line-height:1.05;font-size:clamp(28px,2.8vw,40px);color:#f1e8d5;margin-bottom:12px}
+.prin .what{font-size:19px;margin-bottom:18px}.prin dl{margin:0;display:grid;gap:14px}.prin dt{color:#e2c68b;font-weight:600;font-size:15px}.prin dd{margin:2px 0 0;color:#c9cbd0}.prin a,.notes a{color:#e2c68b}
+.tw{overflow-x:auto;border:1px solid #303238;border-radius:6px;background:#14171c}.tw table{width:100%;border-collapse:collapse;min-width:480px}.tw caption{position:absolute;left:-9999px}
+.tw th,.tw td{text-align:left;padding:16px 20px;border-top:1px solid #303238;vertical-align:top}.tw thead th{border-top:0;color:#e2c68b;font-size:15px}.tw tbody th{color:#f1e8d5;font-weight:600}.tw td{color:#c9cbd0}
+.fine{margin:16px 0 0;color:#b9bbc2}.chart{margin:0;padding:clamp(12px,3vw,32px);background:#101216;border:1px solid #303238;border-radius:6px}.chart svg{display:block;width:100%;height:auto}.chart figcaption{margin-top:14px;color:#c9cbd0}
+main+footer a{white-space:nowrap}
+@media(max-width:760px){.prins{grid-template-columns:1fr}.tw table{min-width:0}.tw th,.tw td{padding:12px}}

@@ -10,6 +10,7 @@ const adapt = `<section id="built-to-adapt" aria-labelledby="adapt-title"><div c
 <ul class="aclo" aria-label="What can change in your program"><li><b>Load</b><span>add, hold or take some off</span></li><li><b>Volume</b><span>more or fewer hard sets</span></li><li><b>Exercise</b><span>a variation that suits you better</span></li><li><b>Pace</b><span>a longer or shorter build</span></li></ul>
 <div class="acts"><a class="btn solid" href="#enquire">Book a free consultation <span aria-hidden="true">→</span></a><a class="btn" href="/methodology">See the full method</a></div>
 </div></section>`;
+const principles = '<a href="/principles">Principles</a> · ';
 const extra = adaptLink + '<a href="/methodology">Method</a>', f01 = '<a href="/foundation-01">Foundation 01</a>';
 const mark = "<span class=\"gold-mark\" data-gold><img src=\"/assets/v2/brand/bs-crystal-header-poster.webp\" alt=\"\" width=\"192\" height=\"192\" decoding=\"async\"></span>";
 export default {
@@ -22,7 +23,9 @@ export default {
     const res = await env.ASSETS.fetch(request);
     if (!read || res.status !== 200 || pathname.startsWith('/api/')) return res;
     const rw = new HTMLRewriter();
-    if (pathname === '/methodology' || pathname === '/foundation-01') return rw
+    if (pathname === '/methodology') rw.on('.page-hero .acts', { element(e) { e.append('<a class="btn" href="/principles">Read the 12 principles</a>', html); } });
+    if (['/methodology', '/foundation-01', '/principles'].includes(pathname)) return rw
+      .on('footer a[href="/methodology"]', { element(e) { e.before(principles, html); } })
       .on('link[href="/assets/v2/bs-adapt-20261223.css"]', { element(e) { e.setAttribute('href', css); } })
       .on('header nav a[href="/methodology"]', { element(e) { e.before(adaptLink, html); } })
       .transform(res);
@@ -32,7 +35,7 @@ export default {
       .on('header picture.crystal-brand', { element(e) { e.replace(mark, html); } })
       .on('header nav a[href$="#how"]', { element(e) { e.after(extra, html); } })
       .on('header nav a[href$="#coaching"]', { element(e) { e.after(f01, html); } })
-      .on('footer a[href="/open"]', { element(e) { e.before('<a href="/methodology">Method</a> · <a href="/foundation-01">Foundation 01</a> · ', html); } })
+      .on('footer a[href="/open"]', { element(e) { e.before(principles + '<a href="/methodology">Method</a> · <a href="/foundation-01">Foundation 01</a> · ', html); } })
       .transform(res);
   }
 };
