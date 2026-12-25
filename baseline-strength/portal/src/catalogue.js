@@ -1,14 +1,15 @@
 // Exercise catalogue. `need` is a list of equipment sets: any one complete set makes the exercise available.
 // `tags` describe what a movement asks for, so a coach can leave a demand out without naming a condition.
 // level: 1 suits most beginners, 2 needs some control first, 3 experienced only.
-export const CATALOGUE_VERSION = '2026-12-23.1';
+import { DETAILS } from './details.js';
+export const CATALOGUE_VERSION = '2026-12-26.1';
 export const FAMILIES = {
   knee: 'Legs: knee bend', hinge: 'Legs: hips and back of leg', hpull: 'Pull: rows', vpull: 'Pull: from above',
   hpush: 'Push: chest level', vpush: 'Push: overhead', trunk: 'Trunk', accessory: 'Arms, shoulders and lower leg', aerobic: 'Easy cardio'
 };
 export const EQUIPMENT = { machine: 'Weight machines', cable: 'Cable station', dumbbell: 'Dumbbells', bench: 'Bench', barbell: 'Barbell and rack', band: 'Resistance bands', step: 'Step or stairs', cardio: 'Bike or cross trainer' };
 export const DEMANDS = { overhead: 'Arms overhead', deepknee: 'Deep knee bend', hinge: 'Loaded hip hinge', floor: 'Getting to the floor', wrist: 'Weight on the hands', grip: 'Hard gripping', flexion: 'Curling the trunk', balance: 'Balance on one leg', unsupported: 'Holding the trunk unsupported' };
-const X = (id, name, family, need, level, unit, tags, cue, o = {}) => ({ id, name, family, need, level, unit, tags, cue, supported: !!o.s, timed: !!o.t, side: !!o.side, area: o.a || null });
+const X = (id, name, family, need, level, unit, tags, cue, o = {}) => ({ id, name, family, need, level, unit, tags, cue, supported: !!o.s, timed: !!o.t, side: !!o.side, area: o.a || null, muscles: DETAILS[id][0], setup: DETAILS[id][1], error: DETAILS[id][2] });
 const M = [['machine']], C = [['cable']], D = [['dumbbell']], DB = [['dumbbell', 'bench']], N = [[]];
 export const EXERCISES = [
   X('sit-to-stand', 'Sit to stand', 'knee', N, 1, 'bodyweight', [], 'Stand tall, then lower slowly until you touch the seat.', { s: 1 }),
