@@ -10,6 +10,8 @@ A separate Cloudflare Pages project. The public website doesn't depend on it.
 - `src/app.js`: sessions, roles, ownership checks, consent, screening gate, approval, logging.
 - `src/engine.js`: programming rules, validation, progression. Deterministic, no AI.
 - `src/catalogue.js`, `src/details.js`: exercises, equipment, demands, set-up, common errors, preparation and coach checks.
+- `src/transfer.js`: the Baseline Transfer Framework (exercise links, evidence labels, profiles). The public exercise map is built from it.
+- `src/resources.js`: the Movement Preparation Library and check-in wording. To publish a video, set `status: 'ready'`, `url`, `reviewed_by` and `reviewed_on`. All four are needed.
 - `src/mfa.js`: the coach's second sign-in step (authenticator app codes and recovery codes).
 - `migrations/`: D1 schema.
 

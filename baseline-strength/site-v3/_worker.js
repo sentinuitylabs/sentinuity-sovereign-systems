@@ -10,7 +10,7 @@ const adapt = `<section id="built-to-adapt" aria-labelledby="adapt-title"><div c
 <ul class="aclo" aria-label="What can change in your program"><li><b>Load</b><span>add, hold or take some off</span></li><li><b>Volume</b><span>more or fewer hard sets</span></li><li><b>Exercise</b><span>a variation that suits you better</span></li><li><b>Pace</b><span>a longer or shorter build</span></li></ul>
 <div class="acts"><a class="btn solid" href="#enquire">Book a free consultation <span aria-hidden="true">→</span></a><a class="btn" href="/methodology">See the full method</a></div>
 </div></section>`;
-const principles = '<a href="/principles">Principles</a> · ';
+const principles = '<a href="/principles">Principles</a> · <a href="/exercise-map">Exercise map</a> · ';
 const extra = adaptLink + '<a href="/methodology">Method</a>', f01 = '<a href="/foundation-01">Foundation 01</a>';
 const mark = "<span class=\"gold-mark\" data-gold><img src=\"/assets/v2/brand/bs-crystal-header-poster.webp\" alt=\"\" width=\"192\" height=\"192\" decoding=\"async\"></span>";
 export default {
@@ -24,7 +24,7 @@ export default {
     if (!read || res.status !== 200 || pathname.startsWith('/api/')) return res;
     const rw = new HTMLRewriter();
     if (pathname === '/methodology') rw.on('.page-hero .acts', { element(e) { e.append('<a class="btn" href="/principles">Read the 12 principles</a>', html); } });
-    if (['/methodology', '/foundation-01', '/principles'].includes(pathname)) return rw
+    if (['/methodology', '/foundation-01', '/principles', '/exercise-map'].includes(pathname)) return rw
       .on('footer a[href="/methodology"]', { element(e) { e.before(principles, html); } })
       .on('link[href="/assets/v2/bs-adapt-20261223.css"]', { element(e) { e.setAttribute('href', css); } })
       .on('header nav a[href="/methodology"]', { element(e) { e.before(adaptLink, html); } })

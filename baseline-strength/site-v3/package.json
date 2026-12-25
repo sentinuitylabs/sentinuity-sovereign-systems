@@ -1,1 +1,1 @@
-{ "name": "baselinestrength-site", "private": true, "type": "module", "scripts": { "build": "node build-principles.mjs && cp _worker.js _routes.json dist/" } }
+{ "name": "baselinestrength-site", "private": true, "type": "module", "scripts": { "build": "node build-principles.mjs && node build-map.mjs && cp _worker.js _routes.json dist/" } }

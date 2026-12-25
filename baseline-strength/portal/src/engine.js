@@ -2,10 +2,11 @@
 // These are Baseline Strength's starting policies for a coach to review. They are not a clinical standard.
 import { EXERCISES, FAMILIES, DEMANDS, EQUIPMENT, byId } from './catalogue.js';
 import { PREP, PAUSES } from './details.js';
-export const RULE_VERSION = 'bs-rules-1.1';
+import { supports, lowBack } from './transfer.js';
+export const RULE_VERSION = 'bs-rules-1.2';
 export const GOALS = { strength: 'General strength', muscle: 'Build muscle', composition: 'General fitness and body composition', function: 'Move well and feel confident', lift: 'A specific lift or sport' };
 export const EXPERIENCE = { beginner: 'New to strength training', returning: 'Coming back after a break', some: 'Training regularly', experienced: 'Several years of training' };
-export const PREFS = ['enjoy', 'willing', 'unsure', 'avoid'];
+export const PREFS = ['enjoy', 'develop', 'willing', 'unsure', 'avoid'];
 export const REASONS = { preference: 'Just prefer not to', confidence: 'Not confident yet', equipment: 'No equipment', fatigue: 'Too tiring', discomfort: 'Uncomfortable', advice: 'Told to avoid it' };
 const isNew = (x) => x !== 'some' && x !== 'experienced';
 const levelCap = (x) => (x === 'experienced' ? 3 : x === 'some' ? 2 : 1);
@@ -70,6 +71,16 @@ const PLAN = {
   3: [['knee', 'hpull', 'hpush', 'trunk', 'accessory', 'hinge'], ['hinge', 'vpull', 'vpush', 'trunk', 'knee', 'accessory'], ['knee', 'hpull', 'hpush', 'hinge', 'trunk', 'accessory']],
   4: [['knee', 'hpull', 'hpush', 'trunk', 'accessory'], ['hinge', 'vpull', 'vpush', 'accessory', 'trunk'], ['knee', 'hpush', 'hpull', 'trunk', 'accessory'], ['hinge', 'vpull', 'hpush', 'accessory', 'trunk']]
 };
+// Named layouts. A slot can ask for an area, such as accessory:triceps.
+export const SPLITS = {
+  full: { name: 'Full body', freq: [2, 3, 4], focus: null },
+  upperlower: { name: 'Upper and lower', freq: [4], focus: ['Upper, pressing first', 'Lower, knee bend first', 'Upper, overhead first', 'Lower, hips first'], days: [['hpush', 'hpull', 'accessory:triceps', 'vpull', 'accessory:shoulders'], ['knee', 'hinge', 'trunk', 'accessory:lower leg'], ['vpush', 'vpull', 'accessory:shoulders', 'hpull', 'accessory:biceps'], ['hinge', 'knee', 'trunk', 'accessory:lower leg']] },
+  five: { name: 'Five shorter sessions', freq: [5], focus: ['Chest and triceps', 'Back and biceps', 'Legs', 'Shoulders and trunk', 'Priorities, if recovered'], days: [['hpush', 'hpush', 'accessory:triceps', 'accessory:chest'], ['hpull', 'vpull', 'accessory:biceps', 'accessory:forearms'], ['knee', 'hinge', 'accessory:lower leg', 'trunk'], ['vpush', 'accessory:shoulders', 'trunk', 'accessory:triceps'], ['hinge', 'hpull', 'accessory:shoulders', 'trunk']] }
+};
+export function layout(intake) { // what the answers allow, and why it changed if it did
+  let f = intake.freq, note = null; if (f > 4 && isNew(intake.experience)) { f = 4; note = 'Five sessions suits people who already train regularly. Used four.'; }
+  let k = f === 5 ? 'five' : intake.split || 'full'; if (!SPLITS[k].freq.includes(f)) { note ??= `${SPLITS[k].name} needs ${SPLITS[k].freq.join(' or ')} sessions a week. Used full body.`; k = 'full'; } return { key: k, freq: f, note, days: SPLITS[k].days || PLAN[Math.min(4, Math.max(2, f))] };
+}
 const GOAL_NOTE = { strength: 'supports your strength goal', muscle: 'gives you useful work for building muscle', composition: 'adds to your overall training', function: 'carries over to everyday movement', lift: 'builds towards your chosen lift or sport' };
 const FAM_NOTE = { knee: 'Trains your thighs and hips', hinge: 'Trains your hips and the back of your legs', hpull: 'Trains your upper back', vpull: 'Trains your back and arms', hpush: 'Trains your chest, shoulders and arms', vpush: 'Trains your shoulders', trunk: 'Builds control through your trunk', accessory: 'Adds direct work for a smaller area', aerobic: 'Adds easy conditioning' };
 
@@ -83,14 +94,17 @@ export function assumptions(intake, obs = []) {
   if (!obs.length) a.push('No baseline observed: no weights are suggested. Choose a load that can be completed cleanly with the reps in reserve shown.');
   return a;
 }
-export const normalise = (i = {}) => ({ ...i, goals: i.goals?.length ? i.goals : ['strength'], experience: i.experience || 'beginner', minutes: i.minutes || 30, freq: i.freq || 2, equipment: i.equipment || [], prefs: i.prefs || {}, leaveOut: i.leaveOut || [] });
+export const normalise = (i = {}) => ({ ...i, goals: i.goals?.length ? i.goals : ['strength'], experience: i.experience || 'beginner', minutes: i.minutes || 30, freq: i.freq || 2, equipment: i.equipment || [], prefs: i.prefs || {}, leaveOut: i.leaveOut || [], priority: i.priority || [], split: i.split || 'full' });
 
 export function makeEntry(ex, intake, obs = []) {
   const d = dose(ex, intake), o = obs.find((x) => x.exercise_id === ex.id && x.tolerated !== 0 && x.load != null), p = intake.prefs[ex.id]?.level;
   const why = [`${FAM_NOTE[ex.family]} and ${GOAL_NOTE[intake.goals[0]]}.`];
+  const link = intake.priority.flatMap((t) => supports(t)).find((l) => l.from === ex.id && l.kind !== 'uncertain');
+  if (intake.priority.includes(ex.id)) why.push('It is one of your priority lifts.'); else if (link) why.push(`It may support your ${byId[link.to].name.toLowerCase()}: ${link.why.charAt(0).toLowerCase()}${link.why.slice(1)}`);
+  if (p === 'develop') why.push('You want to get better at it, so start easy and build.');
   if (p === 'enjoy') why.push('You said you enjoy it.');
   else if (ex.supported && isNew(intake.experience)) why.push('The support helps you focus on control.');
-  return { id: ex.id, ...d, target: o ? { load: o.load, unit: ex.unit, from: 'baseline' } : null, why: why.join(' '), ...((l) => ({ alts: l.map((e) => e.id), altWhy: Object.fromEntries(l.map((e) => [e.id, swapWhy(ex, e)])) }))(eligible(ex.family, intake).filter((e) => e.id !== ex.id).slice(0, 3)) };
+  return { id: ex.id, ...d, target: o ? { load: o.load, unit: ex.unit, from: 'baseline' } : null, why: why.join(' '), ...((l) => ({ alts: l.map((e) => e.id), altWhy: Object.fromEntries(l.map((e) => [e.id, swapWhy(ex, e)])) }))(eligible(ex.family, intake).filter((e) => e.id !== ex.id && (!ex.area || e.area === ex.area)).slice(0, 3)) };
 }
 // Why an alternative suits, in terms of the movement. Never a claim that one lift equals another.
 export function swapWhy(from, to) {
@@ -102,18 +116,20 @@ export function swapWhy(from, to) {
 export function generate(rawIntake, obs = []) {
   const intake = normalise(rawIntake), fresh = isNew(intake.experience), used = {}, vol = {}, gaps = new Set(), cap = weeklyCap(intake.experience);
   const maxEx = intake.minutes <= 35 ? 4 : intake.minutes <= 45 ? 5 : fresh ? 6 : 7;
-  const score = (e) => {
+  const lay = layout(intake), helps = new Set(intake.priority.flatMap((t) => supports(t).filter((l) => l.kind !== 'uncertain').map((l) => l.from)));
+  const score = (e, back = 0) => {
     const p = intake.prefs[e.id]?.level, o = obs.find((x) => x.exercise_id === e.id);
-    return ({ enjoy: 4, willing: 2, unsure: -1 }[p] ?? 0.5) + (e.supported && fresh ? 1.5 : 0) + (loaded(e) ? 1 : 0) + (o ? (o.tolerated === 0 ? -6 : 1) : 0) - (used[e.id] || 0) * 2.5;
+    return (intake.priority.includes(e.id) ? 6 : helps.has(e.id) ? 1.5 : 0) - (lowBack(e.id) === 2 && back >= 2 ? 6 : 0) + ({ enjoy: 4, develop: 3, willing: 2, unsure: -1 }[p] ?? 0.5) + (e.supported && fresh ? 1.5 : 0) + (loaded(e) ? 1 : 0) + (o ? (o.tolerated === 0 ? -6 : 1) : 0) - (used[e.id] || 0) * 2.5;
   };
-  const days = PLAN[Math.min(4, Math.max(2, intake.freq))].map((slots, i) => {
-    const day = { key: 'ABCD'[i], name: `Day ${'ABCD'[i]}`, entries: [] };
-    for (const fam of slots) {
+  const days = lay.days.map((slots, i) => {
+    const day = { key: 'ABCDE'[i], name: `Day ${'ABCDE'[i]}`, focus: SPLITS[lay.key].focus?.[i] || null, entries: [] };
+    for (const slot of slots) {
+      const [fam, area] = slot.split(':');
       if (day.entries.length >= maxEx) break;
       if (fam === 'vpush' && fresh && intake.minutes < 45) continue; // optional for newer clients in short sessions
-      const pool = eligible(fam, intake).filter((e) => !day.entries.some((x) => x.id === e.id));
-      if (!pool.length) { gaps.add(fam); continue; }
-      const ex = pool.map((e, k) => [score(e), -k, e]).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0][2];
+      const pool = eligible(fam, intake).filter((e) => !day.entries.some((x) => x.id === e.id) && (!area || e.area === area));
+      if (!pool.length) { if (!area) gaps.add(fam); continue; }
+      const ex = pool.map((e, k) => [score(e, day.entries.reduce((a, x) => a + lowBack(x.id), 0)), -k, e]).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0][2];
       const e = makeEntry(ex, intake, obs);
       if ((vol[fam] || 0) + e.sets > cap) continue;
       if (dayMinutes({ entries: [...day.entries, e] }) > intake.minutes) { if (e.sets > 1 && dayMinutes({ entries: [...day.entries, { ...e, sets: e.sets - 1 }] }) <= intake.minutes) e.sets--; else continue; }
@@ -125,7 +141,7 @@ export function generate(rawIntake, obs = []) {
     }
     day.prep = prep(day); day.minutes = dayMinutes(day); return day;
   });
-  return { rule: RULE_VERSION, days, coverage: coverage(days), gaps: [...gaps].map((f) => `${FAMILIES[f]}: nothing suitable with the current equipment and choices.`), assumptions: assumptions(rawIntake, obs), notes: '', review_weeks: 4 };
+  return { rule: RULE_VERSION, split: lay.key, days, coverage: coverage(days), gaps: [...gaps].map((f) => `${FAMILIES[f]}: nothing suitable with the current equipment and choices.`), assumptions: [...assumptions(rawIntake, obs), ...(lay.note ? [lay.note] : [])], notes: '', review_weeks: 4 };
 }
 export function prep(day) {
   const f = [...new Set(day.entries.map((e) => byId[e.id]?.family))], out = ['Walk or cycle easily for 3 minutes.'];
@@ -139,8 +155,9 @@ export function coverage(days) { const c = {}; for (const d of days) for (const 
 export function validate(program, rawIntake, overrides = {}) {
   const intake = normalise(rawIntake), errors = [], warnings = [], ov = (k, m) => (overrides[k]?.trim() ? warnings : errors).push({ key: k, msg: m, overridable: true, overridden: !!overrides[k]?.trim() });
   const hard = (m) => errors.push({ msg: m, overridable: false });
-  if (!Array.isArray(program?.days) || !program.days.length || program.days.length > 4) { hard('A program needs one to four days.'); return { errors, warnings }; }
+  if (!Array.isArray(program?.days) || !program.days.length || program.days.length > 5) { hard('A program needs one to five days.'); return { errors, warnings }; }
   const int = (v, [a, b]) => Number.isInteger(v) && v >= a && v <= b;
+  if (program.days.length === 5 && isNew(intake.experience)) hard('Five sessions a week is for clients who already train regularly.');
   for (const d of program.days) {
     if (!Array.isArray(d.entries) || !d.entries.length) { hard(`${d.name}: add at least one exercise.`); continue; }
     if (d.entries.length > 10) hard(`${d.name}: too many exercises.`);
@@ -172,7 +189,7 @@ export function validate(program, rawIntake, overrides = {}) {
     else if (m > intake.minutes) ov(`${d.key}:time`, `${d.name}: about ${m} minutes, over the ${intake.minutes} available.`);
   }
   for (const [f, s] of Object.entries(coverage(program.days))) if (s > weeklyCap(intake.experience)) hard(`${FAMILIES[f]}: ${s} sets a week is over the limit of ${weeklyCap(intake.experience)}.`);
-  return { errors, warnings };
+  return { errors, warnings, info: insights(program.days.filter((d) => Array.isArray(d.entries)), intake) };
 }
 
 // Compares only the same exercise in the same unit. Returns a suggestion for the coach, never an automatic change.
@@ -223,3 +240,43 @@ export function diff(a, b) {
 export const crowded = (items) => [...new Set(items.filter((x) => x.id && items.filter((y) => y.id === x.id && y.day === x.day).length > 1).map((x) => byId[x.id]?.name))];
 export const STAGES = { day0: 'Day 0: start', s1: 'After session 1', s2: 'After session 2', w1: 'Week 1: early feedback', w2: 'Week 2: compare sessions', w3: 'Week 3: fatigue and recovery', w4: 'Week 4: progress and next steps' };
 export function stagesDue(approvedAt, sessions, done, now = Date.now()) { if (!approvedAt) return []; const days = (now - Date.parse(approvedAt)) / 864e5, due = ['day0']; if (sessions >= 1) due.push('s1'); if (sessions >= 2) due.push('s2'); [7, 14, 21, 28].forEach((n, i) => { if (days >= n) due.push('w' + (i + 1)); }); return due.filter((x) => !done.includes(x)); }
+
+// Things worth thinking about. These never block a save: a coach may have a good reason.
+const backLoad = (d) => d.entries.reduce((a, e) => a + (byId[e.id] ? lowBack(e.id) : 0), 0);
+export const clash = (a, b) => backLoad(a) >= 2 && backLoad(b) >= 2;
+export function insights(days, rawIntake) {
+  const intake = normalise(rawIntake), out = [], nm = (i) => byId[i].name, used = new Set(days.flatMap((d) => d.entries.map((e) => e.id)));
+  const swap = (id) => eligible(byId[id].family, intake).filter((x) => lowBack(x.id) < 2 && x.id !== id && x.unit === byId[id].unit).sort((x, y) => (lowBack(x.id) - lowBack(y.id)) || (y.level - x.level))[0];
+  for (const d of days) { const hot = d.entries.filter((e) => lowBack(e.id) === 2); if (hot.length > 1) { const last = hot.at(-1).id, s = swap(last); out.push(`${d.name}: ${hot.map((e) => nm(e.id)).join(' and ')} both ask a lot of the lower back.${s ? ` ${nm(s.id)} would do a similar job in place of ${nm(last)}.` : ''}`); } }
+  days.forEach((d, i) => { const n = days[(i + 1) % days.length]; if (days.length > 1 && n !== d && clash(d, n) && (i + 1 < days.length || days.length > 2)) out.push(`${d.name} and ${n.name} both work the lower back hard. The week planner keeps a rest day between them.`); });
+  for (const t of intake.priority) { if (!byId[t]) continue; if (!used.has(t)) out.push(`${nm(t)} is a priority but isn't in this program.`); const s = supports(t); if (s.length && !s.some((l) => used.has(l.from))) { const e = s.find((l) => byId[l.from] && !exclusion(byId[l.from], intake)); if (e) out.push(`Nothing here supports ${nm(t)} yet. ${nm(e.from)} is one option.`); } }
+  return out;
+}
+// The order of sessions stays the same. The dates move around rest days.
+const addDay = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+export function week(days, trained, rests, from, count = 10) { // trained: [{ day, key }]
+  const run = days.length <= 3 ? 1 : days.length === 4 ? 2 : 3, seen = new Map(trained.map((t) => [t.day, t.key])), off = new Set(rests), last = [...seen.keys()].filter((d) => d <= from).sort().at(-1);
+  let i = last ? (days.findIndex((d) => d.key === seen.get(last)) + 1) % days.length : 0, streak = 0, prev = null, out = []; const by = (k) => days.find((d) => d.key === k);
+  for (let b = 1; b <= run && seen.has(addDay(from, -b)); b++) streak++; prev = seen.has(addDay(from, -1)) ? by(seen.get(addDay(from, -1))) : null;
+  for (let n = 0; n < count; n++) {
+    const day = addDay(from, n), next = days[i];
+    if (seen.has(day)) { out.push({ day, key: seen.get(day), state: 'done' }); streak++; prev = by(seen.get(day)); continue; }
+    if (off.has(day)) { out.push({ day, key: null, state: 'rest', chosen: true }); streak = 0; prev = null; continue; }
+    if (streak >= run || (prev && clash(prev, next))) { out.push({ day, key: null, state: 'rest', why: prev && clash(prev, next) ? 'back' : 'run' }); streak = 0; prev = null; continue; }
+    out.push({ day, key: next.key, state: 'plan' }); streak++; prev = next; i = (i + 1) % days.length;
+  }
+  return out;
+}
+// Progress that isn't only weight. Every line comes from logged sets.
+export function milestones(days, logs, { flagged = false, tired = false, now = Date.now() } = {}) {
+  const out = [], seen = new Set();
+  for (const e of days.flatMap((d) => d.entries)) {
+    const x = byId[e.id]; if (seen.has(e.id) || e.unit !== 'reps') continue; seen.add(e.id);
+    const by = {}; for (const l of logs) if (l.exercise_id === e.id && l.unit === x.unit) (by[l.day] ??= []).push(l); const ds = Object.keys(by).sort().reverse(); if (!ds.length) continue;
+    const [a, b] = [by[ds[0]], by[ds[1]]], clean = (s) => s.every((l) => l.technique !== 'off'), inRange = (s) => s.every((l) => l.reps >= e.lo), top = (s) => Math.max(...s.map((l) => l.load ?? 0));
+    const got = []; if (a && b && clean(a) && clean(b)) got.push('Good form two sessions in a row'); if (a && b && top(a) === top(b) && inRange(a) && inRange(b)) got.push('Repeated the same work'); if (a && b && top(a) === top(b) && a.reduce((n, l) => n + l.reps, 0) > b.reduce((n, l) => n + l.reps, 0)) got.push('More good reps at the same weight'); if (x.unit === 'kg' && a && b && top(a) > top(b) && clean(a)) got.push('A little more weight with good form');
+    const help = supports(e.id).filter((l) => logs.some((y) => y.exercise_id === l.from && now - Date.parse(y.day) < 14 * 864e5)), checks = [['Form held for two sessions', !!b && clean(a) && clean(b)], ['The same weight done twice', !!b && top(a) === top(b) && inRange(a) && inRange(b)], ['Recovering well, with no discomfort', !flagged && !tired]]; if (supports(e.id).length) checks.push(['Supporting work done in the last two weeks', help.length > 0]);
+    out.push({ id: e.id, earned: got, checks, ready: checks.every((c) => c[1]) });
+  }
+  return out;
+}
