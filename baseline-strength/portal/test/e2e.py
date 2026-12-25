@@ -56,5 +56,6 @@ with sync_playwright() as p:
     M = ctx(390, 844); go(M, BASE); M.fill('[name=email]', 'coach@example.com') if 'localhost' in BASE else None
     if 'localhost' in BASE: M.fill('[name=password]', PW); M.click('main button'); expect(M.locator('h1')).to_have_text('Second step'); chk(M, '14a_second_step_mobile'); M.fill('[name=code]', totp(SEC, 0)); M.click('main button.gold'); expect(M.locator('h1')).to_have_text('Clients'); ok(True, 'new device asks for the second step'); go(M, A + '/build'); expect(M.locator('.asm + .row h2')).to_contain_text('Draft'); chk(M, '14_coach_mobile_draft')
     go(R, BASE + '/#/program'); R.emulate_media(media='print'); R.pdf(path=f'{OUT}/program_print.pdf') ; R.emulate_media(media='screen'); R.click('#out'); expect(R.locator('h1')).to_have_text('Client sign in'); R.go_back(); R.wait_for_timeout(300); ok('Leg press' not in R.content(), 'nothing left on screen after sign-out and Back')
+    [c.close() for c in b.contexts]
     b.close()
 print(n, 'checks;', 'problems:', errs or 'none'); sys.exit(1 if errs else 0)
