@@ -9,3 +9,16 @@ MODE = "demo"
 binding = "DB"
 database_name = "baselinestrength-portal-demo"
 database_id = "6203dd16-cb90-4aa8-ae03-99f9e818018a"
+
+# Preview: its own empty database and private video bucket. Never the demo or live ones.
+[env.preview.vars]
+MODE = "demo"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "baselinestrength-portal-preview"
+database_id = "f1e8c5cb-4d03-4f64-9db9-a9f9a441dc11"
+
+[[env.preview.r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "baselinestrength-portal-preview-videos"
