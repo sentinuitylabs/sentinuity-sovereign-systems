@@ -2,8 +2,8 @@
 // These are Baseline Strength's starting policies for a coach to review. They are not a clinical standard.
 import { EXERCISES, FAMILIES, DEMANDS, EQUIPMENT, byId } from './catalogue.js';
 import { PREP, PAUSES } from './details.js';
-import { supports, lowBack } from './transfer.js';
-export const RULE_VERSION = 'bs-rules-1.2';
+import { supports, lowBack, profile } from './transfer.js';
+export const RULE_VERSION = 'bs-rules-1.3';
 export const GOALS = { strength: 'General strength', muscle: 'Build muscle', composition: 'General fitness and body composition', function: 'Move well and feel confident', lift: 'A specific lift or sport' };
 export const EXPERIENCE = { beginner: 'New to strength training', returning: 'Coming back after a break', some: 'Training regularly', experienced: 'Several years of training' };
 export const PREFS = ['enjoy', 'develop', 'willing', 'unsure', 'avoid'];
@@ -104,7 +104,12 @@ export function makeEntry(ex, intake, obs = []) {
   if (p === 'develop') why.push('You want to get better at it, so start easy and build.');
   if (p === 'enjoy') why.push('You said you enjoy it.');
   else if (ex.supported && isNew(intake.experience)) why.push('The support helps you focus on control.');
-  return { id: ex.id, ...d, target: o ? { load: o.load, unit: ex.unit, from: 'baseline' } : null, why: why.join(' '), ...((l) => ({ alts: l.map((e) => e.id), altWhy: Object.fromEntries(l.map((e) => [e.id, swapWhy(ex, e)])) }))(eligible(ex.family, intake).filter((e) => e.id !== ex.id && (!ex.area || e.area === ex.area)).slice(0, 3)) };
+  return { id: ex.id, ...d, target: o ? { load: o.load, unit: ex.unit, from: 'baseline' } : null, why: why.join(' '), ...((l) => ({ alts: l.map((e) => e.id), altWhy: Object.fromEntries(l.map((e) => [e.id, swapWhy(ex, e)])) }))(eligible(ex.family, intake).filter((e) => e.id !== ex.id && (e.area || '') === (ex.area || '')).slice(0, 3)), cost: tradeoff(ex) };
+}
+// The price of each choice, so a benefit is never shown alone.
+export function tradeoff(ex) {
+  const p = profile(ex.id), a = []; if (lowBack(ex.id) === 2) a.push('asks a lot of your lower back'); if (p.technique === 3) a.push('takes practice to learn'); if (p.recovery === 3) a.push('needs more recovery'); if (ex.supported && ex.family !== 'accessory' && ex.family !== 'aerobic') a.push('gives you less practice at balancing the weight yourself');
+  if (ex.area) a.push('works one small area'); const s = a.slice(0, 2).join(' and '); return s ? s.charAt(0).toUpperCase() + s.slice(1) + '.' : null;
 }
 // Why an alternative suits, in terms of the movement. Never a claim that one lift equals another.
 export function swapWhy(from, to) {
@@ -119,8 +124,9 @@ export function generate(rawIntake, obs = []) {
   const lay = layout(intake), helps = new Set(intake.priority.flatMap((t) => supports(t).filter((l) => l.kind !== 'uncertain').map((l) => l.from)));
   const score = (e, back = 0) => {
     const p = intake.prefs[e.id]?.level, o = obs.find((x) => x.exercise_id === e.id);
-    return (intake.priority.includes(e.id) ? 6 : helps.has(e.id) ? 1.5 : 0) - (lowBack(e.id) === 2 && back >= 2 ? 6 : 0) + ({ enjoy: 4, develop: 3, willing: 2, unsure: -1 }[p] ?? 0.5) + (e.supported && fresh ? 1.5 : 0) + (loaded(e) ? 1 : 0) + (o ? (o.tolerated === 0 ? -6 : 1) : 0) - (used[e.id] || 0) * 2.5;
+    return (intake.priority.includes(e.id) ? 6 : helps.has(e.id) ? 1.5 : 0) - (lowBack(e.id) === 2 && back >= 2 ? 6 : 0) + ({ enjoy: 4, develop: 3, willing: 2, unsure: -1 }[p] ?? 0.5) + (e.supported && fresh ? 1.5 : 0) + (loaded(e) ? 1 : 0) + (o ? (o.tolerated === 0 ? -6 : 1) : 0) - (used[e.id] || 0) * 2.5 - (fam(e) ? 3 : 0);
   };
+  const fam = (e) => !!e.area && e.family !== 'accessory'; // a curl supports a hip hinge. It doesn't replace one while another option suits.
   const days = lay.days.map((slots, i) => {
     const day = { key: 'ABCDE'[i], name: `Day ${'ABCDE'[i]}`, focus: SPLITS[lay.key].focus?.[i] || null, entries: [] };
     for (const slot of slots) {
@@ -188,19 +194,27 @@ export function validate(program, rawIntake, overrides = {}) {
     if (m > intake.minutes * 1.25) hard(`${d.name}: about ${m} minutes, well over the ${intake.minutes} available.`);
     else if (m > intake.minutes) ov(`${d.key}:time`, `${d.name}: about ${m} minutes, over the ${intake.minutes} available.`);
   }
+  if (program.deload && stress(program.days) > program.deload.before * 0.85) hard('This is marked as a lighter week, but it isn\'t lighter. Swapping to machines doesn\'t lower the work by itself. Take off sets, weight or effort.');
   for (const [f, s] of Object.entries(coverage(program.days))) if (s > weeklyCap(intake.experience)) hard(`${FAMILIES[f]}: ${s} sets a week is over the limit of ${weeklyCap(intake.experience)}.`);
   return { errors, warnings, info: insights(program.days.filter((d) => Array.isArray(d.entries)), intake) };
 }
 
 // Compares only the same exercise in the same unit. Returns a suggestion for the coach, never an automatic change.
-export function progression(entry, logs, { flagged = false, now = Date.now(), step = 2.5, tired = false } = {}) {
+export function progression(entry, logs, { flagged = false, now = Date.now(), step = 2.5, tired = false, places = null, light = false } = {}) {
   if (entry.blocks) { // top sets and back-off sets progress separately
-    const part = (kind) => { const ix = entry.blocks.map((b, i) => (b.kind === kind ? i + 1 : 0)).filter(Boolean); if (!ix.length) return null; const b = entry.blocks[ix[0] - 1]; const p = progression({ ...entry, blocks: null, sets: ix.length, lo: Math.min(...ix.map((i) => entry.blocks[i - 1].reps)), hi: Math.min(...ix.map((i) => entry.blocks[i - 1].reps)), rir: b.rir }, logs.filter((l) => l.exercise_id !== entry.id || ix.includes(l.set_no)), { flagged, now, step, tired }); return { ...p, part: kind }; };
+    const part = (kind) => { const ix = entry.blocks.map((b, i) => (b.kind === kind ? i + 1 : 0)).filter(Boolean); if (!ix.length) return null; const b = entry.blocks[ix[0] - 1]; const p = progression({ ...entry, blocks: null, sets: ix.length, lo: Math.min(...ix.map((i) => entry.blocks[i - 1].reps)), hi: Math.min(...ix.map((i) => entry.blocks[i - 1].reps)), rir: b.rir }, logs.filter((l) => l.exercise_id !== entry.id || ix.includes(l.set_no)), { flagged, now, step, tired, places, light }); return p && { ...p, part: kind }; };
     return part('work');
   }
-  const ex = byId[entry.id], rows = logs.filter((l) => l.exercise_id === entry.id && l.unit === ex.unit), out = (action, why, target = null) => ({ id: entry.id, action, why, target, rule: RULE_VERSION });
+  const ex = byId[entry.id], all = logs.filter((l) => l.exercise_id === entry.id && l.unit === ex.unit), out = (action, why, target = null) => ({ id: entry.id, action, why, target, rule: RULE_VERSION });
+  let rows = all; const here = places?.[entry.id];
   if (flagged || rows.some((l) => l.discomfort)) return out('review', 'Discomfort was reported. Talk to the client before they do this exercise again.');
   if (!rows.length) return out('wait', 'Nothing logged yet.');
+  if (light) return out('hold', 'This is a lighter week. Keep it easy and don\'t add anything.');
+  if (here?.length) { // a lift done first and the same lift done third are two different records
+    const same = all.filter((l) => l.place == null || here.includes(l.place)), old = all.find((l) => l.place != null && !here.includes(l.place));
+    if (!same.length) return out('fresh', `This lift is now ${NTH[here[0]]} in the session. It was ${NTH[old.place]}. Earlier numbers don't compare, so start lighter and set a new baseline.`);
+    const last = [...same].sort((a, b) => (a.day < b.day ? 1 : -1)).find((l) => l.place != null); rows = last ? same.filter((l) => l.place == null || l.place === last.place) : same;
+  }
   if (tired) return out('ease', 'Recovery has been low in the last two check-ins. Take one set off this week, then review.', null);
   const by = {}; for (const l of rows) (by[l.day] ??= []).push(l);
   const days = Object.keys(by).sort().reverse(), last = by[days[0]], prev = by[days[1]];
@@ -231,6 +245,7 @@ export function diff(a, b) {
     for (const [i, e] of B) { const p = A.get(i); if (!p) continue; const t = (what, text) => out.push({ day: d.key, id: i, what, text: `${nm(i)}: ${text}` });
       if ((p.target?.load ?? null) !== (e.target?.load ?? null)) t('load', `${p.target?.load ?? 'no'} to ${e.target?.load ?? 'no'} kg suggested`);
       if (p.sets !== e.sets && !e.blocks) t('sets', `${p.sets} to ${e.sets} sets`); if ((p.lo !== e.lo || p.hi !== e.hi) && !e.blocks) t('reps', `${p.lo}-${p.hi} to ${e.lo}-${e.hi}`); if (p.rir !== e.rir && !e.blocks) t('effort', `${p.rir} to ${e.rir} reps left`); if (p.rest !== e.rest) t('recovery', `rest ${p.rest} to ${e.rest} seconds`);
+      const w = place(o, i), v = place(d, i); if (w && v && w !== v) t('order', `now ${NTH[v]} among the main lifts, was ${NTH[w]}`);
       if ((p.pause?.secs || 0) !== (e.pause?.secs || 0)) t('variant', e.pause ? `${e.pause.secs} second pause added` : 'pause removed'); if (JSON.stringify(p.blocks || null) !== JSON.stringify(e.blocks || null)) t('scheme', 'set plan changed'); }
   }
   for (const d of a.days) if (!b.days.some((x) => x.key === d.key)) out.push({ day: d.key, what: 'day', text: `${d.name} removed` });
@@ -240,6 +255,34 @@ export function diff(a, b) {
 export const crowded = (items) => [...new Set(items.filter((x) => x.id && items.filter((y) => y.id === x.id && y.day === x.day).length > 1).map((x) => byId[x.id]?.name))];
 export const STAGES = { day0: 'Day 0: start', s1: 'After session 1', s2: 'After session 2', w1: 'Week 1: early feedback', w2: 'Week 2: compare sessions', w3: 'Week 3: fatigue and recovery', w4: 'Week 4: progress and next steps' };
 export function stagesDue(approvedAt, sessions, done, now = Date.now()) { if (!approvedAt) return []; const days = (now - Date.parse(approvedAt)) / 864e5, due = ['day0']; if (sessions >= 1) due.push('s1'); if (sessions >= 2) due.push('s2'); [7, 14, 21, 28].forEach((n, i) => { if (days >= n) due.push('w' + (i + 1)); }); return due.filter((x) => !done.includes(x)); }
+
+// Where a lift sits among the day's main lifts. Order changes how tired someone is, so it changes what the numbers mean.
+export const NTH = [null, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+const mains = (d) => d.entries.filter((e) => byId[e.id] && !['trunk', 'accessory', 'aerobic'].includes(byId[e.id].family));
+export const place = (d, id) => { const n = d ? mains(d).findIndex((e) => e.id === id) : -1; return n < 0 ? null : n + 1; };
+export const placesOf = (days) => { const o = {}; for (const d of days) for (const e of mains(d)) { const p = place(d, e.id); (o[e.id] ??= []).includes(p) || o[e.id].push(p); } return o; };
+export const orderNotes = (a, b) => b.days.flatMap((d) => { const o = a.days.find((x) => x.key === d.key); return o ? mains(d).filter((e) => { const w = place(o, e.id), v = place(d, e.id); return w && v > w; }).map((e) => `${byId[e.id].name} moves later in ${d.name}.${e.target ? ' Its suggested weight came from doing it earlier, so lower it or clear it.' : ''} It will start a new set of numbers.`) : []; });
+// A rough guide to planned work: hard sets, reps and closeness to the limit. It isn't a measure of fatigue.
+export function stress(days) {
+  const one = (sets, reps, rir) => sets * reps * (10 - (rir ?? 4)) / 10; let n = 0;
+  for (const e of days.flatMap((d) => d.entries)) { if (e.unit === 'min') continue; if (e.blocks) for (const b of e.blocks) { if (b.kind !== 'ramp') n += one(1, b.reps, b.rir); } else n += one(e.sets, e.unit === 'sec' ? e.hi / 3 : (e.lo + e.hi) / 2, e.rir) * (e.eased || 1); }
+  return Math.round(n * 10) / 10;
+}
+export const DELOADS = { sets: 'Fewer sets', effort: 'Stop further from the limit', load: 'Lighter weights', short: 'Shorter sessions' };
+export function deload(data, how) {
+  const d = structuredClone(data), before = stress(data.days); if (!Object.hasOwn(DELOADS, how)) return null;
+  for (const day of d.days) {
+    if (how === 'short') { const keep = day.entries.filter((e) => !['accessory', 'aerobic'].includes(byId[e.id].family)); day.entries = keep.length > 2 ? keep.slice(0, Math.max(2, Math.ceil(keep.length * 0.7))) : keep.length ? keep : day.entries; }
+    for (const e of day.entries) {
+      if (e.unit === 'min') continue; const up = (n) => { if (e.blocks) e.blocks = e.blocks.map((b) => ({ ...b, rir: Math.min(8, b.rir + n) })); else if (e.rir != null) e.rir = Math.min(6, e.rir + n); };
+      if (how === 'sets') { if (e.blocks) { const w = e.blocks.filter((b) => b.kind !== 'ramp'), k = new Set(w.slice(0, Math.max(1, Math.floor(w.length * 0.6)))); e.blocks = e.blocks.filter((b) => b.kind === 'ramp' || k.has(b)); } else e.sets = Math.max(1, Math.floor(e.sets * 0.67)); }
+      if (how === 'effort') up(2);
+      if (how === 'load') { const cut = (x) => Math.round(x * 0.9 / 2.5) * 2.5; up(1); if (e.target?.load && byId[e.id].unit === 'kg') { e.target = { ...e.target, load: cut(e.target.load), from: 'coach' }; if (!e.blocks) e.eased = 0.9; } if (e.blocks) e.blocks = e.blocks.map((b) => (b.load ? { ...b, load: cut(b.load) } : b)); }
+    }
+    day.prep = prep(day); day.minutes = dayMinutes(day);
+  }
+  d.coverage = coverage(d.days); const after = stress(d.days); d.deload = { how, before, after }; return after <= before * 0.85 ? d : null;
+}
 
 // Things worth thinking about. These never block a save: a coach may have a good reason.
 const backLoad = (d) => d.entries.reduce((a, e) => a + (byId[e.id] ? lowBack(e.id) : 0), 0);
